@@ -16,6 +16,7 @@ import json
 import re
 import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -30,32 +31,29 @@ import content
 ROOT = Path(__file__).parent.parent
 LAYOUT, DIST = ROOT / "layout", ROOT / "dist"
 SITE = "https://chrisdonahue.com"
+TUNE = [1, 6, 2, 5, 2, 7]                             # where faces sit on the staff, left to right: 0 is the bottom line, 8 the top. Repeats if the lab grows.
 SCRAMBLE = "a094095e0cf7d9cf3472431e643ba7b86cda45c6f3c289f1c428294de7c665ae"      # jeffdonahue.com/scramble.js, to the byte
 
 
 def bibtex(p, venues, taken):
     """One BibTeX entry. Keys look like kim2027decomposer."""
     names = ["{" + a["name"] + "}" if a["name"].endswith(" Team") else a["name"] for a in p["byline"]]     # braces: not a first and last name
-    authors = " and ".join(names[: names.index("…")] + ["others"] if "…" in names else names)
     word = next((w for w in re.findall(r"[a-z0-9]+", p["title"].lower()) if w not in {"a", "an", "the", "on", "to", "do", "it", "s", "what"}), "paper")
     plain = unicodedata.normalize("NFKD", names[0].split()[-1]).encode("ascii", "ignore").decode().lower()                               # Ré -> re
     key = re.sub(r"[^a-z]", "", plain) + str(p["year"]) + word
     key = next(k for k in (key + x for x in ["", *"bcdefghijk"]) if k not in taken)
     taken.add(key)
     pub, pre = p.get("published"), p.get("preprint")
-    where = venues[pub["venue"]]["name"] if pub else None
     kind, fields = "misc", {}
-    if p["kind"] in ("conference", "workshop"):
-        kind, fields = "inproceedings", {"booktitle": where}
-    elif p["kind"] == "journal":
-        kind, fields = "article", {"journal": where}
-    elif p["kind"] in ("thesis", "patent"):
-        fields = {"howpublished": where}
+    if p["type"] == "journal":
+        kind, fields = "article", {"journal": venues[pub["venue"]]}
+    elif pub:
+        kind, fields = "inproceedings", {"booktitle": venues[pub["venue"]]}
     if p["track"]:
         fields["note"] = p["track"]
     if pre:
         fields |= {"eprint": pre["arxiv"], "archivePrefix": "arXiv"}
-    fields = {"title": "{" + p["title"] + "}", "author": authors, **fields, "year": p["year"]}
+    fields = {"title": "{" + p["title"] + "}", "author": " and ".join(names), **fields, "year": p["year"]}
     esc = lambda v: re.sub(r"(?<!\\)([&%#_$])", r"\\\1", str(v))
     return f"@{kind}{{{key},\n" + "".join(f"  {k} = {{{esc(v)}}},\n" for k, v in fields.items()) + "}\n"
 
@@ -67,11 +65,11 @@ def structured_data(profile, papers, about):
           "worksFor": [{"@type": "Organization", "name": r["where"]} for r in profile["roles"]],
           "alumniOf": [{"@type": "CollegeOrUniversity", "name": b["where"]} for b in profile.get("before", []) if b["title"].startswith("PhD")],
           "sameAs": [x["url"] for x in profile["links"] if x["name"] != "Lab"]}
-    works = [{"@type": "Thesis" if p["kind"] == "thesis" else "ScholarlyArticle", "headline": p["title"],
+    works = [{"@type": "ScholarlyArticle", "headline": p["title"],
               "url": p["links"].get("arxiv") or next(iter(p["links"].values()), f"{SITE}/#{p['id']}"),
               "datePublished": str(p["preprint"]["date"] if p.get("preprint") else p["year"]),
-              "author": [{"@id": SITE + "/#me", "@type": "Person", "name": a["name"]} if a["me"] else {"@type": "Person", "name": a["name"]} for a in p["byline"] if a["name"] != "…"]}
-             for p in papers if p["kind"] != "patent"]
+              "author": [{"@id": SITE + "/#me", "@type": "Person", "name": a["name"]} if a["me"] else {"@type": "Person", "name": a["name"]} for a in p["byline"]]}
+             for p in papers]
     text = json.dumps({"@context": "https://schema.org", "@graph": [me, *works]}, ensure_ascii=False, separators=(",", ":"))
     return text.replace("</", "<\\/")
 
@@ -88,9 +86,12 @@ def build():
         title = re.search(r"<title[^>]*>(.*?)</title>", svg.read_text(), re.S)
         content.need(title, f"spotlights/{s['animation']}.svg needs a <title> that describes it")
         s["alt"] = html.unescape(title[1].strip())
+        s["sound"] = f"spotlights/{s['animation']}.mp3" if svg.with_suffix(".mp3").exists() else None
+    staff = [s | {"step": TUNE[i % len(TUNE)]} for i, s in enumerate(s for s in c["people"] if s["on_staff"])]
+    commit = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     about = html.unescape(re.sub(r"<[^>]+>", "", profile["about_html"][0]))                 # the first paragraph, for search results and shared links
     c |= {"site": SITE, "today": today, "description": about, "structured": structured_data(profile, papers, about),
-          "staff": [s for s in c["people"] if s["on_staff"]],
+          "staff": staff, "updated": dt.date.fromisoformat(commit or str(today)), "code": "https://github.com/chrisdonahue/chrisdonahue.github.io",
           "news_recent": [n for n in c["news"] if months_ago(n) < 4], "news_older": [n for n in c["news"] if 4 <= months_ago(n) <= 12],
           "paper_url": lambda id: next(iter(c["by_id"][id]["links"].values()), f"{SITE}/#{id}")}
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(LAYOUT), autoescape=lambda name: "html" in name, undefined=jinja2.StrictUndefined, trim_blocks=True, lstrip_blocks=True)
@@ -118,7 +119,7 @@ def build():
     shutil.copytree(content.CONTENT / "people", DIST / "people", ignore=shutil.ignore_patterns(".DS_Store"))
     if (content.CONTENT / "files").exists():
         shutil.copytree(content.CONTENT / "files", DIST, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
-    shutil.copytree(ROOT / "spotlights", DIST / "spotlights", ignore=shutil.ignore_patterns("*.md", ".DS_Store"))
+    shutil.copytree(ROOT / "spotlights", DIST / "spotlights", ignore=shutil.ignore_patterns("*.md", "sound", ".DS_Store"))
     for path, text in out.items():
         (DIST / path).parent.mkdir(parents=True, exist_ok=True)
         (DIST / path).write_text(text)

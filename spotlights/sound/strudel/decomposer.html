@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Render the three lines of decomposer.svg with Strudel</title>
+<p>Plays nothing. Renders the code below with Strudel's own offline export and downloads one WAV per line (48 kHz, 16 bit).</p>
+<script id="code" type="text/plain" style="display: block; white-space: pre">
+$: note("[e4 g4 a4 g4]*2")
+$: note("<[a3,c4] [b3,d4]>")
+$: note("<f3 g3>(3,8)")
+</script>
+<button>Render</button>
+<script src="https://unpkg.com/@strudel/web@1.4.0/dist/index.js"></script>
+<script>
+  const CPS = 0.5     // Strudel's default tempo: a cycle is 2 seconds
+  const PASSES = 4    // the roll shows 2 cycles, and the playhead crosses it twice
+  const RING = 1      // one more cycle, empty, for the last chord to ring out
+
+  // The default triangle's own envelope, except that each line's last note is let go slowly instead of in 10 ms.
+  const RELEASE = [
+    '<.01 .01 .01 [.01@7 1.05]>',
+    '<.01 .01 .01 1.05>',
+    '<.01 .01 .01 [.01@6 1.3@2]>',
+  ]
+  const lines = document.querySelector('#code').textContent.trim().split('\n')
+  const ready = initStrudel()
+
+  async function line(i) {
+    const pattern = await evaluate(lines[i], false)
+    return pattern.filterHaps(hap => hap.whole.begin < PASSES)
+  }
+
+  async function save(pattern, name) {
+    setAudioContext(new AudioContext())    // the export wants an open one to close
+    await renderPatternAudio(pattern, CPS, 0, PASSES + RING, 48000, 128, false, name)
+  }
+
+  async function render() {
+    await ready
+    for (const i of lines.keys()) {
+      const exact = await line(i)
+      const ringing = exact.attack(.001).decay(.05).sustain(.6).release(mini(RELEASE[i]))
+      await save(exact, `line-${i + 1}-exact`)
+      await save(ringing, `line-${i + 1}`)
+    }
+  }
+  document.querySelector('button').onclick = render
+</script>

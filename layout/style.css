@@ -29,10 +29,10 @@ summary::-webkit-details-marker { display: none; }
 a, summary, .email button, .refs button { color: inherit; text-decoration: underline 1px var(--rule); text-underline-offset: .2em; }
 :is(a, button, summary):hover { text-decoration-color: currentColor; }
 /* Things to choose between. The chosen one is black, semibold and underlined. */
-label span, .topics button, .people button, .pager button { color: var(--gray); }
-:is(label:hover span, .topics button:hover, .people button:hover, .pager button:hover) { color: var(--ink); }
+label span, .words button, .people button, .pager button { color: var(--gray); }
+:is(label:hover span, .words button:hover, .people button:hover, .pager button:hover) { color: var(--ink); }
 :checked + span, [aria-pressed=true], .pager [aria-current] { color: var(--ink) !important; font-weight: 600; }
-:checked + span, .topics [aria-pressed=true], .people [aria-pressed=true] .who, .pager [aria-current] { text-decoration: underline 2px; text-underline-offset: .3em; }
+:checked + span, .words [aria-pressed=true], .people [aria-pressed=true] .who, .pager [aria-current] { text-decoration: underline 2px; text-underline-offset: .3em; }
 :focus-visible, label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
 .row, .name { max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
@@ -85,7 +85,7 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 .lab { container-type: inline-size; }
 .staff {
   --space: round(down, min(44px, 100cqw / (3.6 + var(--notes) * 2.5)), 1px); --bubble: calc(var(--space) * 2.2); --room: calc(var(--space) * 1.4 + 20px);
-  grid-column: 1 / -1; display: flex; height: calc(var(--space) * 4 + var(--room) * 2); margin-block: 8px -20px;
+  grid-column: 1 / -1; display: flex; height: calc(var(--space) * 5.4 + var(--room)); margin-top: 8px;
   background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px var(--space)) 0 var(--room) / 100% calc(var(--space) * 4 + 1px) no-repeat;
 }
 .staff > * { position: relative; flex: 1; text-decoration: none; text-align: center; }
@@ -93,12 +93,12 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 .staff svg { position: absolute; left: 0; top: calc(var(--room) - var(--space) * .3); height: calc(var(--space) * 5.55); width: auto; }
 .note { --y: calc(var(--room) + var(--space) * (4 - var(--step) / 2)); font-size: clamp(12px, 10px + var(--space) * .14, var(--s)); }    /* --y is the middle of the picture */
 .note .bubble { position: absolute; left: calc(50% - var(--bubble) / 2); top: calc(var(--y) - var(--bubble) / 2); }
-.note .who { position: absolute; inset-inline: -8px; line-height: 1; top: calc(var(--room) + var(--space) * 4.6 + 10px); }    /* where the lyrics go */
+.note .who { position: absolute; inset-inline: -8px; line-height: 1; top: calc(var(--room) - var(--space) * .6 - 10px - 1em); }    /* one line above, clear of the highest face */
 .note:hover .who { text-decoration: underline 1px; text-underline-offset: .2em; }
 
 .papers, .paper { scroll-margin-top: 40px; }
 .filters { position: sticky; top: 40px; align-self: start; }
-.topics { display: flex; gap: 16px; margin-bottom: 16px; }
+.words { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 16px; }
 .people { --bubble: 32px; display: grid; justify-items: start; }
 .people button { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
 .papers ul:focus { outline: none; }
@@ -113,14 +113,15 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 .summary { margin-top: 10px; }
 .where p { text-wrap: balance; }
 .pager button { margin-right: 20px; }
-main { padding-bottom: 120px; }
+footer { margin-top: 64px; padding-bottom: 48px; color: var(--gray); }
+footer a { margin-right: 20px; }
 
 /* "Not human?" shows this instead of the page. */
 body > pre { max-width: 88ch; padding: 24px 20px; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 body.raw > :not(pre), body:not(.raw) > pre { display: none; }
 
 @media (min-width: 641px) { .news a { white-space: nowrap; } }
-@media (scripting: none) { .email button, .refs button, .topics, .people { display: none !important; } }
+@media (scripting: none) { .email button, .refs button, .words, .people { display: none !important; } }
 @media (forced-colors: active) { :root { --ink: CanvasText; } .string, .staff { forced-color-adjust: none; } }
 
 /* Three pictures across need the whole width. */
@@ -150,15 +151,15 @@ body.raw > :not(pre), body:not(.raw) > pre { display: none; }
 
 /* Fingers need 44px. The words stay where they are. */
 @media (max-width: 960px), (pointer: coarse) {
-  .roles a, .email button, .lab p a, .news summary { display: inline-block; padding-block: 10px; margin-block: -10px; }
-  .roles li a, .refs :is(a, button), label, .topics button, .pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-block: 0; padding: 0; }
+  .roles a, .email button, .lab p a, .news summary, footer a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .roles li a, .refs :is(a, button), label, .words button, .pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-block: 0; padding: 0; }
   .roles ul { margin-top: -10px; }
   .roles li a { justify-content: start; }
   .refs { column-gap: 0; margin-inline: -8px; }
   .refs :is(a, button) { padding-inline: 8px; }
-  .topics, .pager { gap: 0; margin-inline: -10px; }
-  .topics button, .pager button { padding-inline: 10px; margin: 0; }
-  .topics { margin-bottom: 8px; }
+  .words, .pager { gap: 0; margin-inline: -10px; }
+  .words button, .pager button { padding-inline: 10px; margin: 0; }
+  .words { margin-bottom: 8px; }
   .pager { margin-inline: -18px; }
   .people button { min-height: 44px; }
   .research h2, .filters h2 { margin-bottom: 0; }
@@ -178,6 +179,7 @@ body.raw > :not(pre), body:not(.raw) > pre { display: none; }
   .news summary { margin-left: 36px; }
   .research ul { grid-template-columns: minmax(0, 1fr); }
   .authors { text-wrap: wrap; }
+  footer span { display: block; }
 }
 @media (max-width: 340px) {
   .note { font-size: 11px; }

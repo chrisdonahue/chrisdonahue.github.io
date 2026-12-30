@@ -1,6 +1,6 @@
 # The research pictures
 
-One SVG file per project, each 6 to 8 seconds long. They have their own look and know nothing about the website, so they survive a redesign.
+One SVG file per project, each 6 to 10 seconds long. They have their own look and know nothing about the website, so they survive a redesign.
 
 **The rules**
 
@@ -11,5 +11,9 @@ One SVG file per project, each 6 to 8 seconds long. They have their own look and
 - Animate `transform`, `opacity`, `stroke-dashoffset` and `clip-path`. They are smooth everywhere.
 - `<title>` describes the picture. The page uses it as the text for people who can't see it.
 - Claims in a picture must be true. No made-up percentages.
+
+**Sound**
+
+A picture can have a sound track: `name.mp3` next to `name.svg`, exactly as long as `--len`. The page plays it only while someone watches that picture, from wherever the story is, and fades it when they look away. The track starts and ends in silence, sits around -23 LUFS, and follows the keyframes. Browsers keep a page silent until the first click, tap or key press, so the picture has to work without it. `sound/` holds how each one is made, and where the clips come from.
 
 To add one: put `name.svg` here, then point to it with `animation: name` in `content/spotlights.yaml`.

@@ -19,4 +19,4 @@ The header of the file lists the types, and each has its own icon. If the day do
 - Is it public? Funding, gifts and acceptances are often known before they're announced. If Chris hasn't said, ask. Never write grant amounts. The file is public, comments included.
 - The site shows the last 12 months. Older lines stay in the file and in /AGENTS.md.
 
-Run `uv run render/build.py` to check it.
+Run `uv run render/build.py` to check it. Don't commit it. Chris commits everything in `content/`.

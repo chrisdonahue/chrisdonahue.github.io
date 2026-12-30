@@ -4,8 +4,8 @@ const papers = [...root.querySelectorAll('.paper')], filters = [...root.querySel
 const list = papers[0].parentElement, pager = root.querySelector('.pager');
 let picked = {}, page = 0;
 
-const has = (p, names, key) => !picked[key] || p.dataset[names].split(' ').includes(picked[key]);
-const matches = p => has(p, 'topics', 'topic') && has(p, 'people', 'person');
+// picked is like {topic: 'MIR', person: 'yewon'}, and a paper has data-topic="MIR AI" and data-person="yewon alex".
+const matches = p => Object.entries(picked).every(([key, value]) => p.dataset[key]?.split(' ').includes(value));
 
 function draw() {
   const hits = papers.filter(matches);
@@ -16,7 +16,7 @@ function draw() {
     p.ariaHidden = shown.has(p) ? null : 'true';
   }
   root.querySelector('.none').textContent = hits.length ? '' : 'No papers match.';
-  for (const b of filters) b.setAttribute('aria-pressed', b.dataset.topic ? b.dataset.topic === picked.topic : b.dataset.person === picked.person);
+  for (const b of filters) b.setAttribute('aria-pressed', picked[b.dataset.filter] === b.value);
   pager.hidden = hits.length <= PER_PAGE;
   pager.replaceChildren(...Array.from({ length: Math.ceil(hits.length / PER_PAGE) }, (_, i) => {
     const b = document.createElement('button');
@@ -37,8 +37,8 @@ function reveal() {
 }
 
 for (const b of filters) b.onclick = () => {
-  const key = b.dataset.topic ? 'topic' : 'person', value = b.dataset[key];
-  picked[key] = picked[key] === value ? null : value;
+  const key = b.dataset.filter;
+  if (picked[key] === b.value) delete picked[key]; else picked[key] = b.value;
   page = 0; draw();
   const n = papers.filter(matches).length;
   root.querySelector('.count').textContent = n + (n === 1 ? ' paper' : ' papers');               // for screen readers

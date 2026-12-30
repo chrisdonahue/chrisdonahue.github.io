@@ -100,7 +100,7 @@
     <ul class="{{ era }}">
       {% for s in spotlights[era] %}
       <li>
-        <a class="spot" href="#{{ s.papers[0] }}">
+        <a class="spot" href="#{{ s.papers[0] }}"{% if s.sound %} data-sound="{{ s.sound }}"{% endif %}>
           <img src="spotlights/{{ s.animation }}.svg" width="640" height="400" alt="{{ s.alt }}">
           <h3>{{ s.name }}</h3>
           <p>{{ s.tagline }}</p>
@@ -119,7 +119,7 @@
   <div class="staff" style="--notes:{{ staff|length }}">
     <a class="clef" href="{{ profile.lab.url }}" aria-label="{{ profile.lab.name }}, {{ profile.lab.long }}">{% include "gclef.svg" %}</a>
     {% for s in staff %}
-    <a class="note" style="--step:{{ s.step }}"{% if s.url %} href="{{ s.url }}"{% endif %}>{{ bubble(s) }}<span class="who">{{ s.short }}</span></a>
+    <a class="note" style="--step:{{ s.step }}"{% if s.url %} href="{{ s.url }}"{% endif %}><span class="who">{{ s.short }}</span>{{ bubble(s) }}</a>
     {% endfor %}
   </div>
 </section>
@@ -127,34 +127,39 @@
 <section class="row papers">
   <div class="filters">
     <h2>Papers</h2>
-    <div class="topics" role="group" aria-label="Filter by topic">
-      {% for t in tags %}<button type="button" data-topic="{{ t }}" aria-pressed="false">{{ t }}</button>
+    <div class="words" role="group" aria-label="Filter by topic">
+      {% for t in tags %}<button type="button" data-filter="topic" value="{{ t }}" aria-pressed="false">{{ t }}</button>
       {% endfor %}
     </div>
+    <div class="words" role="group" aria-label="Filter by type">
+      {% for t in types %}<button type="button" data-filter="type" value="{{ t }}" aria-pressed="false">{{ t|capitalize }}</button>
+      {% endfor %}
+      <button type="button" data-filter="honored" value="yes" aria-pressed="false">Honored</button>
+    </div>
     <div class="people" role="group" aria-label="Filter by student">
-      {% for s in people if s.in_filter %}<button type="button" data-person="{{ s.key }}" aria-pressed="false">{{ bubble(s) }}<span class="who">{{ s.short }}</span></button>
+      {% for s in people if s.filter %}<button type="button" data-filter="person" value="{{ s.key }}" aria-pressed="false">{{ bubble(s) }}<span class="who">{{ s.short }}</span></button>
       {% endfor %}
     </div>
   </div>
   <div>
     <ul>
       {% for p in papers %}
-      <li class="paper" id="{{ p.id }}" data-topics="{{ p.tags|join(" ") }}" data-people="{{ p.people|map(attribute="key")|join(" ") }}">
+      <li class="paper" id="{{ p.id }}" data-topic="{{ p.tags|join(" ") }}" data-type="{{ p.type }}" data-person="{{ p.people|map(attribute="key")|join(" ") }}"{% if p.honor %} data-honored="yes"{% endif %}>
         {% if p.led_by %}
         <div class="led">{% for s in p.led_by %}{{ bubble(s) }}{% endfor %}</div>
         {% endif %}
         <div class="what">
-          <h3>{{ p.catch|md }}</h3>
+          <h3>{{ p.gist|md }}</h3>
           <p>{{ p.title|md }}</p>
           <p class="authors">
-            {% for a in p.byline %}
-            {% set who %}{% if a.me %}<b>{{ a.name }}</b>{% elif a.person and a.person.url %}<a href="{{ a.person.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% endset %}
-            <span>{{ who }}{{ a.marks }}{{ "," if not loop.last }}</span>
+            {% for a in p.authors_shown %}
+            {% set who %}{% if a.get("more") %}({{ a.more }} other authors)…{% elif a.me %}<b>{{ a.name }}</b>{% elif a.person and a.person.url %}<a href="{{ a.person.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% endset %}
+            <span>{{ who }}{{ a.mark }}{{ "," if not loop.last }}</span>
             {% endfor %}
           </p>
         </div>
         <div class="where">
-          <p{% if p.kind != "preprint" %} class="venue"{% endif %}>{{ p.venue }} {{ p.year }}{% if p.track %}, {{ p.track }}{% endif %}{% if p.note %}. {{ p.note }}{% endif %}</p>
+          <p{% if p.type != "preprint" %} class="venue"{% endif %}>{{ p.venue }} {{ p.year }}{% if p.track %}, {{ p.track }}{% endif %}{% if p.honor %}. {{ p.honor }}{% endif %}</p>
           <p class="tags">{{ p.tags|join(", ") }}</p>
           <div class="refs">
             {% for k, url in p.links.items() %}
@@ -178,6 +183,11 @@
   </div>
 </section>
 </main>
+
+<footer class="row">
+  <p>Last updated {{ updated.strftime("%b %-d %Y") }}</p>
+  <p><a href="{{ code }}">Code</a> <span>AI disclosure: Design by Chris, code by Claude, reviewed by Chris</span></p>
+</footer>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 
 [Human-friendly website](https://chrisdonahue.com)
 
-You are reading the same website humans get, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except some names from two very long author lists, marked "...". In author lists, * marks equal first authors and † equal senior authors.
+You are reading the same website humans get, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except names from very long author lists, which papers.bib has in full: {{ site }}/papers.bib. In author lists, * marks equal first authors and † equal senior authors.
 
 > {{ profile.goal }}
 
@@ -53,9 +53,10 @@ PhD students:
 {% for p in papers %}
 ### {{ p.title }}
 
-- {{ p.catch }}{{ "" if p.catch[-1] in "?!" else "." }}
-- {{ p.authors }}
-- {{ "Preprint" if p.kind == "preprint" else venues[p.venue].name ~ (" (" ~ p.venue ~ ")" if p.kind in ("conference", "journal") and p.venue != venues[p.venue].name) }}, {{ p.year }}{{ ", " ~ p.track ~ (" track" if p.kind != "patent") if p.track }}{{ ". " ~ p.note if p.note }}
+- {{ p.gist }}{{ "" if p.gist[-1] in "?!" else "." }}
+- {% for a in p.authors_shown %}{{ "(" ~ a.more ~ " other authors)..." if a.get("more") else a.name ~ a.mark }}{{ ", " if not loop.last }}{% endfor %}
+
+- {{ "Preprint" if p.type == "preprint" else venues[p.venue] ~ (" (" ~ p.venue ~ ")" if p.type != "workshop" and p.venue != venues[p.venue]) }}, {{ p.year }}{{ ", " ~ p.track ~ " track" if p.track }}{{ ". " ~ p.honor if p.honor }}
 - Topics: {{ p.tags | join(", ") }}
 {% if p.links %}
 - {% for k, v in p.links.items() %}[{{ k }}]({{ v }}){{ ", " if not loop.last }}{% endfor %}
@@ -67,4 +68,7 @@ PhD students:
 {% endif %}
 
 {% endfor %}
+---
+
+Design by Chris, code by Claude, reviewed by Chris. The code is at {{ code }}.
 {% endautoescape %}

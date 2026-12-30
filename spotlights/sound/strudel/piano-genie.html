@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Render the notes of piano-genie.svg with Strudel</title>
+<p>Plays nothing. Renders the code below with Strudel's own offline export and downloads one WAV (48 kHz, 16 bit).</p>
+<script id="code" type="text/plain" style="display: block; white-space: pre">
+// One cycle is the whole animation in 25 steps, so a step is 4%. Each note is note:velocity@length.
+"~@5 a4:.72@2.6 ~@0.4 c5:.6@0.75 ~@0.25 e5:.78@3.2 ~@0.8 g3:.62@1.4 ~@0.6 f4:.68@2.4 ~@0.6 b4:.6@0.75 ~@0.25 d5:.74@1.4 ~@0.6 [c3:.7,g4:.6,e6:.55]@4"
+  .as("note:velocity").s("piano").clip(1).release(.35)
+</script>
+<button>Render</button>
+<script src="https://unpkg.com/@strudel/web@1.4.0/dist/index.js"></script>
+<script>
+  const LEN = 7.5    // seconds, --len in piano-genie.svg
+  const ready = initStrudel({
+    // The piano that strudel.cc loads: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0
+    prebake: () => samples('https://strudel.b-cdn.net/piano.json', 'https://strudel.b-cdn.net/piano/'),
+  })
+
+  async function render() {
+    await ready
+    const pattern = await evaluate(document.querySelector('#code').textContent, false)
+    setAudioContext(new AudioContext())    // the export wants an open one to close
+    await renderPatternAudio(pattern.filterHaps(hap => hap.whole.begin < 1), 1 / LEN, 0, 1, 48000, 128, false, 'piano')
+  }
+  document.querySelector('button').onclick = render
+</script>
