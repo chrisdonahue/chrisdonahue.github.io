@@ -20,6 +20,6 @@ One line per sound. `make.py` puts it inside the MP3, and the site shows it at t
 - `decomposer`: Rendered with Strudel (https://strudel.cc).
 - `interaction`: Synthesized in code.
 - `piano-genie`: Salamander Grand Piano V3 by Alexander Holm (https://archive.org/details/SalamanderGrandPianoV3), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Played by Strudel (https://strudel.cc), shortened and mixed.
-- `wavegan`: Real bird recorded by Peter Boesman, xeno-canto (https://www.xeno-canto.org/contributor/OOECIWCSWV), CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Shortened and faded. Generated bird by WaveGAN.
+- `wavegan`: Real bird recorded by Peter Boesman, xeno-canto (https://www.xeno-canto.org/contributor/OOECIWCSWV), used with permission, shortened and faded. Generated bird by WaveGAN.
 
-**Not settled:** Peter Boesman's license doesn't allow sharing a recording that is timed to a moving picture, so `wavegan.mp3` and `clips/wavegan-real.flac` stay out of this public repo until he agrees. Without them the WaveGAN picture is silent, and `make.py` stops when it gets there.
+Peter Boesman's recordings are otherwise CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/), which doesn't allow timing them to a moving picture. The permission is Chris's, for this site, so don't reuse the clip elsewhere.

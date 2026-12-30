@@ -38,7 +38,12 @@ async function start(watching) {
   tracks[address] ??= fetch(address).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(data => audio.decodeAudioData(data));
   let track;
   try { [track] = await Promise.all([tracks[address], audio.resume()]); } catch { delete tracks[address]; return; }
-  if (watching !== wanted || watching.stop) return;                    // they moved on while it loaded
+  // The device can take a second to wake. Until then audio claims to run but its clock stands still, and a sound that joins is late for good.
+  for (let before = Infinity; watching === wanted && audio.currentTime - before < .02;) {
+    before = audio.currentTime;
+    await new Promise(r => setTimeout(r, 40));
+  }
+  if (watching !== wanted || watching.stop) return;                    // they moved on meanwhile
   const at = Math.max(0, clock() + (audio.outputLatency || 0));         // what they hear should match what they see
   if (at >= track.duration) return;
   const source = new AudioBufferSourceNode(audio, { buffer: track }), volume = new GainNode(audio, { gain: 0 });
