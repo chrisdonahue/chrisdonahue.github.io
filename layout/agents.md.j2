@@ -56,7 +56,7 @@ PhD students:
 - {{ p.gist }}{{ "" if p.gist[-1] in "?!" else "." }}
 - {% for a in p.authors_shown %}{{ "(" ~ a.more ~ " other authors)..." if a.get("more") else a.name ~ a.mark }}{{ ", " if not loop.last }}{% endfor %}
 
-- {{ "Preprint" if p.type == "preprint" else venues[p.venue] ~ (" (" ~ p.venue ~ ")" if p.type != "workshop" and p.venue != venues[p.venue]) }}, {{ p.year }}{{ ", " ~ p.track ~ " track" if p.track }}{{ ". " ~ p.honor if p.honor }}
+- {{ "Preprint" if p.type == "preprint" else venues[p.venue].name ~ (" (" ~ p.venue ~ ")" if p.type != "workshop" and p.venue != venues[p.venue].name) }}, {{ p.year }}{{ ", " ~ p.track ~ " track" if p.track }}{{ ". " ~ p.honor if p.honor }}
 - Topics: {{ p.tags | join(", ") }}
 {% if p.links %}
 - {% for k, v in p.links.items() %}[{{ k }}]({{ v }}){{ ", " if not loop.last }}{% endfor %}

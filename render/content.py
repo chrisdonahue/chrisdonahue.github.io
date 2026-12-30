@@ -13,7 +13,7 @@ TAGS = ["MIR", "AI", "HCI", "DSP", "Society"]
 TYPES = ["conference", "journal", "workshop"]
 KINDS = ["phd", "masters", "visitor", "undergrad", "collaborator"]
 LONG = 20                                            # author lists longer than this are shortened on the page
-NEWS_TYPES = "paper award press release talk funding people teaching service milestone".split()
+NEWS_TYPES = "paper preprint award press release talk funding people teaching service milestone book".split()
 NEWS_LINE = re.compile(r"^- (\d{4}-\d{2}(?:-\d{2})?) (\w+): (.+?)\s*(?:<!--\s*(.*?)\s*-->)?$")
 PAPER_KEYS = set("id title authors gist tags preprint published links summary draft check hide".split())
 PERSON_KEYS = set("name short kind active start end url photo filter".split())
@@ -22,7 +22,7 @@ LINK_NAMES = {"pdf": "PDF", "arxiv": "arXiv", "paper": "Paper", "project": "Proj
 
 md = MarkdownIt("commonmark", {"typographer": True, "html": False}).enable(["replacements", "smartquotes"])
 
-FIELDS = PAPER_KEYS | PERSON_KEYS | set(LINK_NAMES) | set("venue year type submitted track honor arxiv date".split())
+FIELDS = PAPER_KEYS | PERSON_KEYS | set(LINK_NAMES) | set("venue year type submitted track honor arxiv date submissions accepted rate".split())
 
 
 class ContentError(Exception):
@@ -122,6 +122,27 @@ def load_people():
     return people
 
 
+def load_venues():
+    venues = read("venues.yaml", dict)
+    for short, v in venues.items():
+        where = f"venues.yaml: {short}"
+        fields(where, v, ["name", "type"], ["acceptance"])
+        need(isinstance(v["name"], str), f"{where}: put the name in quotes")
+        need(v["type"] in TYPES, f"{where}: type is one of {', '.join(TYPES)}")
+        years = v.get("acceptance") or {}
+        need(isinstance(years, dict), f"{where}: acceptance goes by year, like 2026: {{submissions: 200, accepted: 50}}")
+        for year, n in years.items():
+            need(isinstance(year, int) and 1900 < year < 2100, f"{where}: acceptance goes by year, and {year} isn't one")
+            need(isinstance(n, dict) and n, f"{where} {year}: write {{submissions: 200, accepted: 50}}, or {{rate: 25%}}")
+            fields(f"{where} {year}", n, [], ["submissions", "accepted", "rate"])
+            for k in {"submissions", "accepted"} & set(n):
+                need(type(n[k]) is int and n[k] > 0, f"{where} {year}: {k} is a whole number without a comma, like 1250")
+            need(n.get("accepted", 0) <= n.get("submissions", 1e9), f"{where} {year}: more accepted than submitted")
+            need(re.fullmatch(r"\d\d?(\.\d+)?%", str(n.get("rate", "1%"))), f"{where} {year}: rate is a percentage, like 25% or 25.3%")
+            need(len(n) < 3, f"{where} {year}: leave out the rate, because the two numbers give it")
+    return venues
+
+
 def shorten(byline):
     """A very long author list keeps the first author, me and the last. In between go the numbers left out."""
     if len(byline) <= LONG:
@@ -168,17 +189,16 @@ def load_papers(people, venues):
             ids_arxiv[pre["arxiv"]] = p["id"]
             need(isinstance(pre.get("date"), dt.date), f"{where}: preprint needs a date like 2026-07-02")
         if pub:
-            fields(f"{where}: published", pub, ["venue", "year", "type"], ["submitted", "track", "honor"])
+            fields(f"{where}: published", pub, ["venue", "year"], ["submitted", "track", "honor"])
             need(pub["venue"] in venues, f"{where}: add {pub['venue']} to venues.yaml")
             need(isinstance(pub["year"], int), f"{where}: year is a number like 2026")
-            need(pub["type"] in TYPES, f"{where}: type is one of {', '.join(TYPES)}")
             if "submitted" in pub:
                 need(isinstance(pub["submitted"], dt.date), f"{where}: submitted is a date like 2026-01-28")
                 need(0 <= pub["year"] - pub["submitted"].year <= 3, f"{where}: submitted {pub['submitted']} doesn't fit with {pub['year']}")
             else:
                 todo.append(f"{p['id']}: no submitted date for {pub['venue']} {pub['year']}")
         p["venue"] = pub["venue"] if pub else "Preprint"
-        p["type"] = pub["type"] if pub else "preprint"
+        p["type"] = venues[pub["venue"]]["type"] if pub else "preprint"
         p["year"] = pub["year"] if pub else pre["date"].year
         p["honor"], p["track"] = (pub or {}).get("honor"), (pub or {}).get("track")
         p["gist"] = p.get("gist") or p["title"]
@@ -251,9 +271,7 @@ def load_news(papers, all_ids):
 
 def load():
     """All of content/, checked, with the relationships between files worked out."""
-    venues, people = read("venues.yaml", dict), load_people()
-    for name, v in venues.items():
-        need(v and isinstance(v, str), f"venues.yaml: {name} needs its full name after the colon")
+    venues, people = load_venues(), load_people()
     papers, ids, todo = load_papers(people, venues)
     news, news_todo = load_news(papers, ids)
     profile, spotlights = read("profile.yaml", dict), read("spotlights.yaml", dict)

@@ -46,9 +46,9 @@ def bibtex(p, venues, taken):
     pub, pre = p.get("published"), p.get("preprint")
     kind, fields = "misc", {}
     if p["type"] == "journal":
-        kind, fields = "article", {"journal": venues[pub["venue"]]}
+        kind, fields = "article", {"journal": venues[pub["venue"]]["name"]}
     elif pub:
-        kind, fields = "inproceedings", {"booktitle": venues[pub["venue"]]}
+        kind, fields = "inproceedings", {"booktitle": venues[pub["venue"]]["name"]}
     if p["track"]:
         fields["note"] = p["track"]
     if pre:

@@ -26,6 +26,7 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 - Chris may have a file open in an editor. Read it again right before changing it, and change only the lines you need.
 - The build is strict on purpose. A mistake stops it with the file, the entry and what to do, and nothing is published. If you find one that slips through, teach `render/content.py` to catch it.
 - Relationships are worked out, not written down. Whose picture sits by a paper, whose papers a filter button shows and who is on the lab's staff all follow from names in `papers.yaml` matching names in `people.yaml`. The rules are at the top of `people.yaml`.
+- The acceptance numbers in `venues.yaml` are Chris's to fill in. Don't look them up or estimate them. Nothing shows them yet.
 - `news.md` keeps every item. Only the page is cut to the last 12 months. The same goes for long author lists: the file has everyone, and the page shortens them.
 - Write plainly. No hype, no em dashes, no lists of three for rhythm. Chris is an established professor: say less, and let the work show it.
 
