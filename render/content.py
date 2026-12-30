@@ -12,6 +12,7 @@ ME = "Chris Donahue"
 TAGS = ["MIR", "AI", "HCI", "DSP", "Society"]
 TYPES = ["conference", "journal", "workshop"]
 KINDS = ["phd", "masters", "visitor", "undergrad", "collaborator"]
+ERAS = ["recent", "formative"]
 LONG = 20                                            # author lists longer than this are shortened on the page
 NEWS_TYPES = "paper preprint award press release talk funding people teaching service milestone book".split()
 NEWS_LINE = re.compile(r"^- (\d{4}-\d{2}(?:-\d{2})?) (\w+): (.+?)\s*(?:<!--\s*(.*?)\s*-->)?$")
@@ -65,7 +66,7 @@ class Loader(yaml.SafeLoader):
             if not isinstance(key, yaml.ScalarNode):
                 raise yaml.MarkedYAMLError(problem="there are brackets here where a name should be", problem_mark=key.start_mark)
             if key.value in seen:
-                raise yaml.MarkedYAMLError(problem=f"{key.value} is here twice. Is a line like '- id: ...' missing above it?", problem_mark=key.start_mark)
+                raise yaml.MarkedYAMLError(problem=f"{key.value} is here twice. If a new entry starts here, its first line needs a '- ' in front", problem_mark=key.start_mark)
             seen.add(key.value)
         return super().construct_mapping(node, deep)
 
@@ -76,7 +77,7 @@ Loader.add_constructor("tag:yaml.org,2002:timestamp", Loader.construct_yaml_time
 def read(name, kind):
     try:
         text = (CONTENT / name).read_text("utf-8")
-        lost = re.search(r"^ {0,2}(?:- )?(title|authors|gist|name|tagline|goal|check): (?![\"'|>{\[]).*?\S (#\S.*)", text, re.M)
+        lost = re.search(r"^ {0,2}(?:- )?(title|authors|gist|name|short|tagline|goal|check): (?![\"'|>{\[]).*?\S (#\S.*)", text, re.M)
         need(not lost, lost and f"{name}: put this {lost[1]} in quotes, or everything from the # on is lost\n  {lost[0].strip()}")
         data = yaml.load(text, Loader)
     except (yaml.YAMLError, ValueError) as e:
@@ -123,11 +124,14 @@ def load_people():
 
 
 def load_venues():
-    venues = read("venues.yaml", dict)
-    for short, v in venues.items():
-        where = f"venues.yaml: {short}"
-        fields(where, v, ["name", "type"], ["acceptance"])
-        need(isinstance(v["name"], str), f"{where}: put the name in quotes")
+    venues = {}
+    for i, v in enumerate(read("venues.yaml", list)):
+        where = f"venues.yaml: {isinstance(v, dict) and v.get('short') or f'entry {i + 1}'}"
+        fields(where, v, ["short", "name", "type"], ["acceptance"])
+        for k in ("short", "name"):
+            need(isinstance(v[k], str), f"{where}: put the {k} in quotes")
+        need(v["short"] not in venues, f"{where}: this venue is here twice")
+        venues[v["short"]] = v
         need(v["type"] in TYPES, f"{where}: type is one of {', '.join(TYPES)}")
         years = v.get("acceptance") or {}
         need(isinstance(years, dict), f"{where}: acceptance goes by year, like 2026: {{submissions: 200, accepted: 50}}")
@@ -222,7 +226,7 @@ def load_papers(people, venues):
 
         need(all(a["name"] for a in p["byline"]), f"{where}: there's an extra comma in authors")
         links = p.get("links") or {}
-        need(isinstance(links, dict), f'{where}: links look like {{code: "https://..."}}')
+        need(isinstance(links, dict), f"{where}: links go one per line, like  code: https://...")
         need(set(links) <= set(LINK_NAMES), f"{where}: don't know the link {', '.join(set(links) - set(LINK_NAMES))}. Links are any of {', '.join(LINK_NAMES)}")
         web(where, *(v or "an empty link" for v in links.values()))
         if "pdf" not in links:
@@ -274,7 +278,7 @@ def load():
     venues, people = load_venues(), load_people()
     papers, ids, todo = load_papers(people, venues)
     news, news_todo = load_news(papers, ids)
-    profile, spotlights = read("profile.yaml", dict), read("spotlights.yaml", dict)
+    profile, projects = read("profile.yaml", dict), read("spotlights.yaml", list)
     fields("profile.yaml", profile, ["name", "photo", "goal", "roles", "lab", "about", "links", "email"], ["values", "before"])
     for x in profile["roles"]:
         fields("profile.yaml: roles", x, ["title", "where", "unit", "url", "since"])
@@ -286,17 +290,20 @@ def load():
         fields("profile.yaml: links", x, ["name", "url"], ["label"])
     web("profile.yaml", *(x["url"] for x in [*profile["roles"], *profile["links"], profile["lab"]]))
     need((CONTENT / "people" / profile["photo"]).exists(), f"profile.yaml: no picture at content/people/{profile['photo']}")
-    need(set(spotlights) == {"recent", "formative"}, "spotlights.yaml: the two groups are recent and formative")
     by_id = {p["id"]: p for p in papers}
     for s in people:
         s["papers"] = sum(s in p["people"] for p in papers)
         if s["filter"] and not s["papers"]:
             todo.append(f"people.yaml: {s['name']} has a filter button but no papers. Is the name spelled like it is on the papers?")
-    for era, items in spotlights.items():
-        need(isinstance(items, list) and items, f"spotlights.yaml: {era} needs at least one project")
-        for s in items:
-            fields(f"spotlights.yaml: {isinstance(s, dict) and s.get('name') or era}", s, ["name", "tagline", "papers", "animation"])
-            need(set(s["papers"]) <= set(by_id), f"spotlights.yaml: {s['name']}: {', '.join(set(s['papers']) - set(by_id))} is gone or hidden in papers.yaml")
+    for i, s in enumerate(projects):
+        where = f"spotlights.yaml: {isinstance(s, dict) and s.get('name') or f'entry {i + 1}'}"
+        fields(where, s, ["name", "tagline", "era", "papers", "animation"])
+        need(s["era"] in ERAS, f"{where}: era is {' or '.join(ERAS)}")
+        need(isinstance(s["papers"], list), f"{where}: papers is a list of ids, like [{s['papers']}]")
+        need(set(s["papers"]) <= set(by_id), f"{where}: {', '.join(set(s['papers']) - set(by_id))} is gone or hidden in papers.yaml")
+    spotlights = {era: [s for s in projects if s["era"] == era] for era in ERAS}
+    for era, some in spotlights.items():
+        need(some, f"spotlights.yaml: there is no {era} project")
     profile["about_html"] = [md.renderInline(x.replace("\n", " ")) for x in profile["about"].strip().split("\n\n")]
     web("profile.yaml: about", *re.findall(r'href="([^"]*)"', "".join(profile["about_html"])))
     return {"profile": profile, "people": people, "papers": papers, "by_id": by_id, "news": news, "spotlights": spotlights,

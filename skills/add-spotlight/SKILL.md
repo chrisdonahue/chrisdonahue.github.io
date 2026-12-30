@@ -9,7 +9,7 @@ A project is an entry in `content/spotlights.yaml` plus an animated picture in `
 
 1. The paper has to be in `content/papers.yaml` first. Use the `add-paper` skill if it isn't.
 2. Ask Chris for the tagline if they didn't give one. It is a short noun phrase, like "Post-training for music decompilation".
-3. Each group ("recent", "formative") shows three. Ask which one to retire. Leave its picture in `spotlights/`.
+3. Each `era` (recent, formative) shows three. Ask which one to retire. Leave its picture in `spotlights/`.
 4. Read `spotlights/README.md`, the contract for the pictures, and look at the existing ones. Then make `spotlights/name.svg`.
 
 ## Making the picture
