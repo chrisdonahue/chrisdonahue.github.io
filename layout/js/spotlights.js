@@ -27,11 +27,12 @@ for (const card of cards) {
 
 async function play(card) {
   if (card === current) return;
-  current?.svg?.getAnimations({ subtree: true }).forEach(a => a.updatePlaybackRate(6));      // hurry to the end rather than cut
+  pace(current, 6);                                            // hurry to the end rather than cut
   current = card;
   hush();
   if (!card || calm.matches) return;
   await card.ready;
+  if (card === current && card.svg?.classList.contains('play')) { pace(card, 1); listen(); }    // back before it ended: carry on from there
   while (card === current && card.svg && !calm.matches && !card.svg.classList.contains('play')) {
     card.svg.classList.add('play');
     listen();
@@ -40,6 +41,10 @@ async function play(card) {
     await new Promise(r => setTimeout(r, 900));
     if (card === current && !hover.matches && !card.svg.classList.contains('play')) play(beside(card));
   }
+}
+
+function pace(card, rate) {
+  card?.svg?.getAnimations({ subtree: true }).forEach(a => a.updatePlaybackRate(rate));
 }
 
 // Its sound, if it has one, joins wherever the story is. The story's own currentTime is as old as the last frame, so ask the clock.
