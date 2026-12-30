@@ -36,7 +36,7 @@
   papers: [piano-genie]
   animation: piano-genie
 
-- name: Infilling by language modeling
+- name: Fill-in-the-middle with language models
   tagline: Incorporated into industry LLM pre-training procedures
   era: formative
   papers: [ilm]
