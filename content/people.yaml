@@ -7,7 +7,7 @@
 # start:   the year we started working together, or a month like 2025-08
 # end:     the same, for when we stopped. Leave it out while they are active.
 # filter:  true gives them a button that filters the papers. Leave it out for no button.
-# photo:   a square picture in content/people/. Leave it out and they get their initials.
+# photo:   a square picture in content/people/. Leave it out and they get a plain icon. Collaborators without one are only shown next to papers they led.
 
 # PhD students
 
@@ -154,6 +154,8 @@
   kind: collaborator
   active: true
   start: 2025
+  filter: true
+  photo: yonghyun.jpg
 
 - name: Zachary Novack
   short: Zachary
@@ -194,6 +196,7 @@
   active: false
   start: 2022
   end: 2026
+  url: https://mfeffer.github.io
 
 - name: Michael Freeman
   short: Michael

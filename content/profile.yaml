@@ -2,7 +2,7 @@
 
 name: Chris Donahue
 photo: chris.jpg            # in content/people/
-goal: Empowering human creativity with AI.
+goal: Empowering human creativity with AI
 values: [fast, smart, fun]
 
 roles:
@@ -41,9 +41,12 @@ about: |
 
   Before CMU I was a postdoc at Stanford with [Percy Liang](https://cs.stanford.edu/~pliang/), and completed my PhD at UC San Diego with [Miller Puckette](https://msp.ucsd.edu/) and [Julian McAuley](https://cseweb.ucsd.edu/~jmcauley/).
 
+# For introducing me at a talk. Only AGENTS.md shows it. Markdown.
+bio: |
+  Chris Donahue is the Dannenberg Assistant Professor in the Computer Science Department (CSD) at Carnegie Mellon University, and a part-time Research Scientist at Google DeepMind. At CMU, Chris leads the Generative Creativity Lab (G-CLef), with a mission to *understand and shape the role that AI will play in the human creative process*. This primarily involves work at the intersection of **music and AI**, though also includes work on other applications such as code, gaming, and language. Chris’s research has also translated to real-world impact in music, from integration into performances by professional bands (The Flaming Lips) to consumer music AI tools (Beat Sage, Hookpad Aria, Music Arena) that have been used hundreds of thousands of times. His work has also received coverage from MIT Tech Review, The Verge, Business Insider, and Pitchfork. Before CMU, Chris was a postdoctoral scholar in the CS department at Stanford advised by Percy Liang. Chris holds a PhD from UC San Diego where he was jointly advised by Miller Puckette (music) and Julian McAuley (CS).
+
 links:
   - name: Lab
-    label: G-CLef
     url: https://gclef-cmu.org
   - name: Google Scholar
     url: https://scholar.google.com/citations?user=MgzHAPQAAAAJ

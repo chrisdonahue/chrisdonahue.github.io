@@ -2,7 +2,7 @@
 
 One line per item, newest first:  `- DATE TYPE: text`
 
-This file keeps everything. The page shows the last 12 months, and AGENTS.md shows it all.
+This file keeps everything, and so does the page, a dozen items at a time.
 
 - DATE is `2026-10-22`, or `2026-10` if the day doesn't matter.
 - TYPE is one of: paper, preprint, award, press, release, talk, funding, people, teaching, service, milestone, book, personal.
@@ -89,6 +89,7 @@ This file keeps everything. The page shows the last 12 months, and AGENTS.md sho
 - 2023-10 teaching: Guest lecture for [CMU LLM Course](https://cmu-llms.org/) ([slides](https://docs.google.com/presentation/d/1AS10aoPDCNjDAaHFYi2yHDm41HF7NyP5r5Vvr7nzp5k/edit)).
 - 2023-10 people: New PhD students: Irmak Bukey and Wayne Chi.
 - 2023-09 milestone: Started as Assistant Professor at CMU.
+- 2023-07 personal: Got married to [Maggie Henderson](https://www.hendersonneurolab.com/about/)!
 - 2023-06 preprint: New preprint led by [John Thickstun](https://johnthickstun.com/): [Anticipatory Music Transformer](paper:anticipatory).
 - 2023-04 talk: Invited talk at CMU Music Technology Seminar ([slides](https://docs.google.com/presentation/d/19tz0oUQf9fD1VRKFG_NPJWHQZ-OXZzp889bgLxKyu_s/edit#slide=id.p)).
 - 2023-04 teaching: Guest lecture for CMU Electronic Music course ([slides](https://docs.google.com/presentation/d/1nGHcqDFx6ahhTzOSjAFpmn_1symIIoJ1pN4zaMw2uEk/edit#slide=id.p)).
