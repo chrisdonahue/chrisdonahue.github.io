@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>The scientist was blank by the results! Of shocked, hungry and traveling, only shocked fits.</title>
+<style>
+/* Shocked drops into the blank. Then we start over: without the future, three words are equally possible (#maybe).
+   The future arrives, rules two of them out, and the picture is the still again.
+   The still itself only moves aside to make room. Covers in the background color hide parts of it, and #maybe is drawn on top. */
+svg { --len: 8s; --glide: cubic-bezier(.4, 0, .3, 1) }
+.cover, #answer, #maybe > * { opacity: 0 }
+svg.play * { animation-duration: var(--len); animation-timing-function: cubic-bezier(.3, 0, .2, 1) }
+svg.play #past { animation-name: past }
+svg.play #future { animation-name: future }
+svg.play #answer { animation-name: over; animation-timing-function: var(--glide) }
+svg.play #answer text { animation-name: down; animation-timing-function: var(--glide) }
+svg.play #cover-blank { animation-name: cover-blank }
+svg.play #cover-words { animation-name: cover-words }
+svg.play #maybe path { stroke-dasharray: 1 }
+svg.play #maybe-blank { animation-name: maybe-blank }
+svg.play #maybe-line-1 { animation-name: line-1 }
+svg.play #maybe-line-2 { animation-name: line-2 }
+svg.play #maybe-line-3 { animation-name: line-3 }
+svg.play #maybe-word-1 { animation-name: word-1 }
+svg.play #maybe-word-2 { animation-name: word-2 }
+svg.play #maybe-word-3 { animation-name: word-3 }
+@keyframes past { 0%, 3% { transform: none } 8%, 27% { transform: translateX(-36px) } 32%, 100% { transform: none } }
+@keyframes future {
+  0%, 3% { transform: none; opacity: 1; clip-path: inset(0) } 8%, 24% { transform: translateX(36px); opacity: 1; clip-path: inset(0) } 27% { transform: translateX(36px); opacity: 0; clip-path: inset(0) }
+  28% { transform: none; opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: step-end } 60% { transform: none; opacity: 1; clip-path: inset(0 81% 0 0); animation-timing-function: step-end }
+  62% { transform: none; opacity: 1; clip-path: inset(0 54% 0 0); animation-timing-function: step-end } 64%, 100% { transform: none; opacity: 1; clip-path: inset(0) } }
+@keyframes over { 0%, 4% { opacity: 0; transform: translateX(-176px) } 4.1% { opacity: 1; transform: translateX(-176px) } 9.5%, 24% { opacity: 1; transform: none } 27%, 100% { opacity: 0; transform: none } }
+@keyframes down { 0%, 4% { transform: translateY(-172px) } 11.5%, 100% { transform: none } }
+@keyframes cover-blank { 0%, 3% { opacity: 0 } 5%, 32% { opacity: 1 } 32.1%, 100% { opacity: 0 } }
+@keyframes cover-words { 0%, 24% { opacity: 0 } 27%, 72% { opacity: 1 } 72.1%, 100% { opacity: 0 } }
+@keyframes maybe-blank { 0%, 29% { opacity: 0 } 32%, 67% { opacity: 1 } 70%, 100% { opacity: 0 } }
+@keyframes line-1 { 0%, 35% { opacity: 1; stroke-dashoffset: 1 } 39%, 77% { opacity: 1; stroke-dashoffset: 0 } 82%, 100% { opacity: 1; stroke-dashoffset: -1 } }
+@keyframes line-2 { 0%, 40% { opacity: 1; stroke-dashoffset: 1 } 44%, 72% { opacity: 1; stroke-dashoffset: 0 } 76%, 100% { opacity: 0; stroke-dashoffset: 0 } }
+@keyframes line-3 { 0%, 45% { opacity: 1; stroke-dashoffset: 1 } 49%, 72% { opacity: 1; stroke-dashoffset: 0 } 76%, 100% { opacity: 0; stroke-dashoffset: 0 } }
+@keyframes word-1 { 0%, 37% { opacity: 0 } 40%, 80% { opacity: 1 } 83%, 100% { opacity: 0 } }
+@keyframes word-2 { 0%, 42% { opacity: 0 } 45%, 72% { opacity: 1 } 76%, 100% { opacity: 0 } }
+@keyframes word-3 { 0%, 47% { opacity: 0 } 50%, 72% { opacity: 1 } 76%, 100% { opacity: 0 } }
+</style>
+<rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
+<g id="lines"><path d="M344 270L168 136" stroke="#0c8a4d" stroke-width="3" id="line-shocked"/><path d="M344 270L344 136" stroke="#d3d3cf" stroke-width="3" id="line-hungry"/><path d="M344 270L520 136" stroke="#d3d3cf" stroke-width="3" id="line-traveling"/></g>
+<g id="blank"><rect x="320" y="270" width="48" height="50" rx="6" fill="#ffffff" stroke="#0c8a4d" stroke-width="3"/><text x="344" y="306" font-size="32" fill="#222222" text-anchor="middle" font-weight="700">?</text></g>
+<rect class="cover" id="cover-blank" x="317" y="267" width="54" height="56" fill="#f4f4f3"/>
+<g id="word-shocked"><rect x="93" y="74" width="150" height="60" rx="8" fill="#ffffff" stroke="#0c8a4d" stroke-width="3"/><text x="168" y="114" font-size="32" fill="#0c8a4d" text-anchor="middle">shocked</text></g>
+<g id="word-hungry"><rect x="279" y="74" width="130" height="60" rx="8" fill="#ffffff" stroke="#d3d3cf" stroke-width="3"/><text x="344" y="114" font-size="32" fill="#6d6d69" text-anchor="middle">hungry</text></g>
+<g id="word-traveling"><rect x="440" y="74" width="160" height="60" rx="8" fill="#ffffff" stroke="#d3d3cf" stroke-width="3"/><text x="520" y="114" font-size="32" fill="#6d6d69" text-anchor="middle">traveling</text></g>
+<clipPath id="below-words"><rect y="135.5" width="640" height="264.5"/></clipPath>
+<g clip-path="url(#below-words)"><g id="answer"><text x="344" y="306" font-size="32" fill="#0c8a4d" text-anchor="middle" stroke="#f4f4f3" stroke-width="8" paint-order="stroke">shocked</text></g></g>
+<rect class="cover" id="cover-words" x="80" y="60" width="540" height="208" fill="#f4f4f3"/>
+<g id="past"><text x="310" y="306" font-size="32" fill="#222222" text-anchor="end">The scientist was</text></g>
+<g id="future"><text x="378" y="306" font-size="32" fill="#0c8a4d">by the results!</text></g>
+<g id="maybe" stroke="#6d6d69" stroke-width="3.6" font-size="32" text-anchor="middle">
+<path pathLength="1" d="M340.7 267.5L168 136" id="maybe-line-1"/><path pathLength="1" d="M344 268L344 136" id="maybe-line-2"/><path pathLength="1" d="M347.3 267.5L520 136" id="maybe-line-3"/>
+<g id="maybe-word-1"><rect x="93" y="74" width="150" height="60" rx="8" fill="#ffffff"/><text x="168" y="114" fill="#222222" stroke="none">shocked</text></g>
+<g id="maybe-word-2"><rect x="279" y="74" width="130" height="60" rx="8" fill="#ffffff"/><text x="344" y="114" fill="#222222" stroke="none">hungry</text></g>
+<g id="maybe-word-3"><rect x="440" y="74" width="160" height="60" rx="8" fill="#ffffff"/><text x="520" y="114" fill="#222222" stroke="none">traveling</text></g>
+<g id="maybe-blank"><rect x="320" y="270" width="48" height="50" rx="6" fill="#ffffff"/><text x="344" y="306" fill="#222222" stroke="none" font-weight="700">?</text></g>
+</g>
+</svg>

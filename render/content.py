@@ -1,0 +1,254 @@
+"""Reads content/ and checks it. Everything the views need comes out of load()."""
+import datetime as dt
+import difflib
+import re
+from pathlib import Path
+
+import yaml
+from markdown_it import MarkdownIt
+
+CONTENT = Path(__file__).parent.parent / "content"
+ME = "Chris Donahue"
+TAGS = ["MIR", "AI", "HCI", "Society"]
+VENUE_KINDS = "conference journal workshop thesis patent".split()
+KINDS = ["phd", "masters", "visitor", "undergrad"]
+NEWS_TYPES = "paper award press release talk funding people teaching service milestone".split()
+NEWS_LINE = re.compile(r"^- (\d{4}-\d{2}(?:-\d{2})?) (\w+): (.+?)\s*(?:<!--\s*(.*?)\s*-->)?$")
+PAPER_KEYS = set("id title authors catch tags preprint published links summary draft check hide".split())
+PERSON_KEYS = set("name short kind active url photo note filter".split())
+LINK_NAMES = {"pdf": "PDF", "arxiv": "arXiv", "paper": "Paper", "project": "Project", "demo": "Demo", "code": "Code", "data": "Data", "video": "Video"}
+
+md = MarkdownIt("commonmark", {"typographer": True, "html": False}).enable(["replacements", "smartquotes"])
+
+FIELDS = PAPER_KEYS | PERSON_KEYS | set(LINK_NAMES) | set("venue year track arxiv date".split())
+
+
+class ContentError(Exception):
+    """Something in content/ needs fixing. The message says where."""
+
+
+def need(ok, message):
+    if not ok:
+        raise ContentError(message)
+
+
+class Loader(yaml.SafeLoader):
+    """YAML, minus two ways it quietly loses what someone typed."""
+
+    def construct_yaml_timestamp(self, node):
+        try:
+            return super().construct_yaml_timestamp(node)
+        except ValueError as e:
+            raise yaml.MarkedYAMLError(problem=f"{node.value} isn't a real date ({e})", problem_mark=node.start_mark) from None
+
+    def construct_mapping(self, node, deep=False):
+        # {note: Oral, Best paper} means a note with a comma in it, not a second field called "Best paper".
+        pairs = []
+        for key, value in node.value:
+            text, start, end = key.start_mark.buffer, key.start_mark.pointer, value.start_mark.pointer
+            before = pairs[-1][1] if pairs else None
+            plain = isinstance(before, yaml.ScalarNode) and isinstance(key, yaml.ScalarNode) and not before.style and not key.style
+            if node.flow_style and plain and value.value == "" and ":" not in text[start:end]:
+                word = re.match(r"\w*", key.value)[0]
+                if word in FIELDS:                      # {note: Oral, track Creative AI}
+                    raise yaml.MarkedYAMLError(problem=f"is a colon missing after {word}? If not, put the whole value in quotes", problem_mark=key.start_mark)
+                whole = " ".join(re.sub(r"\s#.*", "", text[before.start_mark.pointer:key.end_mark.pointer]).split())
+                pairs[-1] = pairs[-1][0], yaml.ScalarNode("tag:yaml.org,2002:str", whole, before.start_mark, key.end_mark)
+            else:
+                pairs.append((key, value))
+        node.value = pairs
+        # A field that is there twice is a mistake. Plain YAML lets the last one win.
+        seen = set()
+        for key, _ in node.value:
+            if not isinstance(key, yaml.ScalarNode):
+                raise yaml.MarkedYAMLError(problem="there are brackets here where a name should be", problem_mark=key.start_mark)
+            if key.value in seen:
+                raise yaml.MarkedYAMLError(problem=f"{key.value} is here twice. Is a line like '- id: ...' missing above it?", problem_mark=key.start_mark)
+            seen.add(key.value)
+        return super().construct_mapping(node, deep)
+
+
+Loader.add_constructor("tag:yaml.org,2002:timestamp", Loader.construct_yaml_timestamp)
+
+
+def read(name, kind):
+    try:
+        text = (CONTENT / name).read_text("utf-8")
+        lost = re.search(r"^ {0,2}(?:- )?(title|authors|catch|name|tagline|goal|check): (?![\"'|>{\[]).*?\S (#\S.*)", text, re.M)
+        need(not lost, lost and f"{name}: put this {lost[1]} in quotes, or everything from the # on is lost\n  {lost[0].strip()}")
+        data = yaml.load(text, Loader)
+    except (yaml.YAMLError, ValueError) as e:
+        raise ContentError(f"{name}: {e}".replace(' in "<unicode string>",', "")) from None
+    need(isinstance(data, kind) and data, f"{name}: this file is empty, or not laid out like its header says")
+    return data
+
+
+def fields(where, entry, needed, optional=()):
+    """An entry has every name it needs, filled in, and none we don't know."""
+    need(isinstance(entry, dict), f"{where}: this should be a list of names and values, like {{{', '.join(needed)}}}")
+    odd, missing = set(entry) - {*needed, *optional}, [k for k in needed if entry.get(k) in (None, "", [])]
+    need(not odd, f"{where}: don't know {', '.join(map(str, odd))}. It can have {', '.join([*needed, *sorted(set(optional) - set(needed))])}")
+    need(not missing, f"{where}: needs {', '.join(missing)}")
+
+
+def web(where, *urls):
+    for url in urls:
+        need(url is None or str(url).startswith(("https://", "http://")), f"{where}: {url} should start with https://")
+
+
+def load_people():
+    people = read("people.yaml", list)
+    for i, s in enumerate(people):
+        where = f"people.yaml: {isinstance(s, dict) and s.get('name') or f'entry {i + 1}'}"
+        fields(where, s, ["name", "short", "kind", "active"], PERSON_KEYS)
+        for k in ("name", "short", "photo", "note"):
+            need(isinstance(s.get(k) or "", str), f"{where}: put the {k} in quotes")
+        web(where, s.get("url"))
+        need(s["kind"] in KINDS, f"{where}: kind is one of {', '.join(KINDS)}")
+        need(isinstance(s["active"], bool), f"{where}: active is true or false")
+        need(not s.get("photo") or (CONTENT / "people" / s["photo"]).exists(), f"{where}: no picture at content/people/{s.get('photo')}")
+        s["photo"], s["url"] = s.get("photo"), s.get("url")
+        s["key"] = re.sub(r"\W+", "-", s["short"].lower())
+        s["initials"] = "".join(w[0] for w in s["name"].split())
+        s["on_staff"] = s["kind"] == "phd" and s["active"]
+        note = s.get("note") or ["G4", "D5"][i % 2]
+        need(re.fullmatch(r"[A-G]\d", note), f"{where}: note looks like G4")
+        s["step"] = "CDEFGAB".index(note[0]) + 7 * int(note[1]) - 30      # E4, the bottom line, is 0. F5, the top line, is 8.
+        need(0 <= s["step"] <= 8, f"{where}: {note} is off the staff (E4 to F5)")
+    need(len({s["key"] for s in people}) == len(people), "people.yaml: two people have the same short name")
+    return people
+
+
+def load_papers(people, venues):
+    by_name, papers, todo = {s["name"]: s for s in people}, [], []
+    ids, ids_arxiv, titles = set(), {}, {}
+    for i, p in enumerate(read("papers.yaml", list)):
+        where = f"papers.yaml: {p.get('id') if isinstance(p, dict) and p.get('id') else f'entry {i + 1}'}"
+        fields(where, p, ["id", "title", "authors", "tags"], PAPER_KEYS)
+        for k in ("id", "title", "authors", "catch", "summary"):
+            need(isinstance(p.get(k) or "", str), f"{where}: put the {k} in quotes")
+        for k in ("draft", "hide"):
+            need(isinstance(p.get(k, True), bool), f"{where}: {k} is true, or delete the line")
+        need(re.fullmatch(r"[\w-]+", p["id"]), f"{where}: an id is letters, numbers and hyphens")
+        need(p["id"] not in ids, f"{where}: this id is used twice")
+        plain = re.sub(r"\W+", " ", p["title"].lower()).strip()
+        need(plain not in titles, f"{where}: this title is already here, as {titles.get(plain)}")
+        titles[plain] = p["id"]
+        ids.add(p["id"])
+        if p.get("check"):
+            todo.append(f"{p['id']}: {p['check']}")
+        if p.get("hide"):
+            continue
+        pre, pub = p.get("preprint"), p.get("published")
+        need(pre or pub, f"{where}: needs a preprint or published block")
+        need(isinstance(p["tags"], list) and set(p["tags"]) <= set(TAGS), f"{where}: tags are any of {', '.join(TAGS)}")
+        if pre:
+            fields(f"{where}: preprint", pre, ["arxiv", "date"])
+            need(isinstance(pre["arxiv"], str), f"{where}: put the arxiv id in quotes")
+            need(re.fullmatch(r"(0\d|1[0-4])\d\d\.\d{4}|(1[5-9]|[2-9]\d)\d\d\.\d{5}", pre["arxiv"]), f"{where}: {pre['arxiv']} isn't an arXiv id like 2607.01849")
+            need(pre["arxiv"] not in ids_arxiv, f"{where}: arXiv {pre['arxiv']} is already here, as {ids_arxiv.get(pre['arxiv'])}")
+            ids_arxiv[pre["arxiv"]] = p["id"]
+            need(isinstance(pre.get("date"), dt.date), f"{where}: preprint needs a date like 2026-07-02")
+        if pub:
+            fields(f"{where}: published", pub, ["venue", "year"], ["track", "note"])
+            need(pub.get("venue") in venues, f"{where}: add {pub.get('venue')} to venues.yaml")
+            need(isinstance(pub.get("year"), int), f"{where}: published needs a year")
+        p["venue"] = pub["venue"] if pub else "Preprint"
+        p["kind"] = venues[pub["venue"]]["kind"] if pub else "preprint"
+        p["year"] = pub["year"] if pub else pre["date"].year
+        p["note"], p["track"] = (pub or {}).get("note"), (pub or {}).get("track")
+        p["catch"] = p.get("catch") or p["title"]
+        p["summary"] = (p.get("summary") or "").strip()
+
+        p["byline"] = []                             # one {name, marks, me, person} per author, in order
+        for a in p["authors"].split(","):
+            name = " ".join(a.split()).rstrip("*†")
+            p["byline"].append({"name": "…" if name == "..." else name, "marks": re.sub(r"[^*†]", "", a), "me": name == ME, "person": by_name.get(name)})
+        need(any(a["me"] for a in p["byline"]), f"{where}: {ME} isn't among the authors")
+        for a in p["byline"]:
+            close = difflib.get_close_matches(a["name"], by_name, 1, .85)
+            if close and not a["person"]:
+                todo.append(f"{p['id']}: is {a['name']} the same person as {close[0]} in people.yaml?")
+        first_equal = "*" in p["byline"][0]["marks"]
+        p["people"] = [a["person"] for a in p["byline"] if a["person"]]
+        p["led_by"] = [a["person"] for i, a in enumerate(p["byline"]) if a["person"] and (i == 0 or first_equal and "*" in a["marks"])]
+
+        need(all(a["name"] for a in p["byline"]), f"{where}: there's an extra comma in authors")
+        links = p.get("links") or {}
+        need(isinstance(links, dict), f'{where}: links look like {{code: "https://..."}}')
+        need(set(links) <= set(LINK_NAMES), f"{where}: don't know the link {', '.join(set(links) - set(LINK_NAMES))}. Links are any of {', '.join(LINK_NAMES)}")
+        web(where, *(v or "an empty link" for v in links.values()))
+        if pre:
+            links = {"pdf": f"https://arxiv.org/pdf/{pre['arxiv']}", "arxiv": f"https://arxiv.org/abs/{pre['arxiv']}"} | links
+        p["links"] = links                           # in the order they have in the file
+        papers.append(p)
+    papers.sort(key=lambda p: -p["year"])            # stable, so the file's order holds within a year
+    return papers, ids, todo
+
+
+def load_news(papers, all_ids):
+    shown, items, todo = {p["id"] for p in papers}, [], []
+    try:
+        text = (CONTENT / "news.md").read_text("utf-8")
+    except UnicodeDecodeError as e:
+        raise ContentError(f"news.md: save this file as UTF-8 ({e.reason})") from None
+    need("\n---\n" in text, "news.md: the --- line between the instructions and the news is missing")
+    first = text[: text.index("\n---\n")].count("\n") + 3
+    for n, line in enumerate(text.split("\n---\n", 1)[1].splitlines(), first - 1):
+        if not line.strip():
+            continue
+        m = NEWS_LINE.match(line)
+        need(m, f"news.md line {n}: can't read this\n  {line}\n  It should look like:  - 2026-10-22 press: What happened.")
+        need("<!--" not in m[3] + (m[4] or ""), f"news.md line {n}: this needs some text, then at most one note at the very end, like  <!-- note -->\n  {line}")
+        need(m[2] in NEWS_TYPES, f"news.md line {n}: {m[2]} isn't a type. Use one of {', '.join(NEWS_TYPES)}")
+        if m[4]:
+            todo.append(f"news {m[1]}: {m[4]}")
+        for id in re.findall(r"\(paper:([\w-]+)\)", m[3]):
+            need(id in all_ids, f"news.md line {n}: there is no paper called {id}")
+            need(id in shown, f"news.md line {n}: {id} is hidden in papers.yaml")
+        try:
+            day = dt.date(int(m[1][:4]), int(m[1][5:7]), int(m[1][8:10] or 1))
+        except ValueError:
+            raise ContentError(f"news.md line {n}: {m[1]} isn't a real date") from None
+        linked = re.sub(r"\(paper:([\w-]+)\)", r"(#\1)", m[3])
+        html = md.renderInline(linked)
+        need("](" not in html and all(h.startswith(("#", "http://", "https://")) for h in re.findall(r'href="([^"]*)"', html)), f"news.md line {n}: a link here is broken\n  {line}")
+        items.append({"date": m[1], "day": day, "month": day.strftime("%b %Y"), "type": m[2], "source": m[3], "html": html})
+    items.sort(key=lambda n: n["date"], reverse=True)
+    return items, todo
+
+
+def load():
+    """All of content/, checked, with the relationships between files worked out."""
+    venues, people = read("venues.yaml", dict), load_people()
+    for name, v in venues.items():
+        fields(f"venues.yaml: {name}", v, ["kind", "name"])
+        need(v["kind"] in VENUE_KINDS, f"venues.yaml: {name}: kind is one of {', '.join(VENUE_KINDS)}")
+    papers, ids, todo = load_papers(people, venues)
+    news, news_todo = load_news(papers, ids)
+    profile, spotlights = read("profile.yaml", dict), read("spotlights.yaml", dict)
+    fields("profile.yaml", profile, ["name", "photo", "goal", "roles", "lab", "about", "links", "email"], ["values", "before"])
+    for x in profile["roles"]:
+        fields("profile.yaml: roles", x, ["title", "where", "unit", "url", "since"])
+    for x in profile.get("before") or []:
+        fields("profile.yaml: before", x, ["title", "where", "since", "until"])
+    fields("profile.yaml: lab", profile["lab"], ["name", "long", "url"])
+    fields("profile.yaml: email", profile["email"], ["scrambled", "order"])
+    for x in profile["links"]:
+        fields("profile.yaml: links", x, ["name", "url"], ["label"])
+    web("profile.yaml", *(x["url"] for x in [*profile["roles"], *profile["links"], profile["lab"]]))
+    need((CONTENT / "people" / profile["photo"]).exists(), f"profile.yaml: no picture at content/people/{profile['photo']}")
+    need(set(spotlights) == {"recent", "formative"}, "spotlights.yaml: the two groups are recent and formative")
+    by_id = {p["id"]: p for p in papers}
+    for s in people:
+        s["papers"] = sum(s in p["people"] for p in papers)
+        s["in_filter"] = s.get("filter", True) and (s["on_staff"] or s["papers"] >= 2)
+    for era, items in spotlights.items():
+        need(isinstance(items, list) and items, f"spotlights.yaml: {era} needs at least one project")
+        for s in items:
+            fields(f"spotlights.yaml: {isinstance(s, dict) and s.get('name') or era}", s, ["name", "tagline", "papers", "animation"])
+            need(set(s["papers"]) <= set(by_id), f"spotlights.yaml: {s['name']}: {', '.join(set(s['papers']) - set(by_id))} is gone or hidden in papers.yaml")
+    profile["about_html"] = [md.renderInline(x.replace("\n", " ")) for x in profile["about"].strip().split("\n\n")]
+    web("profile.yaml: about", *re.findall(r'href="([^"]*)"', "".join(profile["about_html"])))
+    return {"profile": profile, "people": people, "papers": papers, "by_id": by_id, "news": news, "spotlights": spotlights,
+            "venues": venues, "tags": TAGS, "link_names": LINK_NAMES}, todo + news_todo

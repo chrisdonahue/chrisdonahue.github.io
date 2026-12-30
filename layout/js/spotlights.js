@@ -1,0 +1,57 @@
+// Plays the research pictures, one at a time. Each picture is a self-contained SVG file (see spotlights/README.md):
+// as it stands it is a finished still, and with class="play" it tells its story once and ends where it began.
+const cards = [...document.querySelectorAll('.spot')];
+const hover = matchMedia('(hover: hover)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+let current = null;
+
+for (const card of cards) {
+  const img = card.querySelector('img');
+  card.ready = fetch(img.src).then(r => r.text()).then(text => {
+    const box = document.createElement('div');
+    box.className = 'picture';
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', img.alt);
+    box.attachShadow({ mode: 'open' }).innerHTML = text;       // its styles and ids can't meet the page's
+    card.svg = box.shadowRoot.querySelector('svg');
+    card.svg.setAttribute('aria-hidden', 'true');                // the label above says it all
+    card.svg.querySelector('title')?.remove();                   // or it pops up as a tooltip
+    img.replaceWith(box);
+  }).catch(() => {});                                          // no network, no animation. The still stays.
+  card.addEventListener('pointerenter', e => e.pointerType === 'mouse' && play(card));
+  card.addEventListener('pointerleave', e => e.pointerType === 'mouse' && play(null));
+  card.addEventListener('focusin', () => play(card));
+  card.addEventListener('focusout', () => play(null));
+}
+
+async function play(card) {
+  if (card === current || calm.matches) return;
+  current?.svg?.getAnimations({ subtree: true }).forEach(a => a.updatePlaybackRate(6));      // hurry to the end rather than cut
+  current = card;
+  if (!card) return;
+  await card.ready;
+  while (card === current && card.svg && !calm.matches && !card.svg.classList.contains('play')) {
+    card.svg.classList.add('play');
+    await Promise.allSettled(card.svg.getAnimations({ subtree: true }).map(a => a.finished));
+    card.svg.classList.remove('play');
+    await new Promise(r => setTimeout(r, 900));
+    if (card === current && !hover.matches && !card.svg.classList.contains('play')) play(beside(card));
+  }
+}
+
+// Without a mouse, the picture nearest the middle of the screen plays. Pictures side by side take turns.
+function beside(card) {
+  const top = c => c.getBoundingClientRect().top, row = cards.filter(c => c.offsetParent && Math.abs(top(c) - top(card)) < 9);
+  return row[(row.indexOf(card) + 1) % row.length];
+}
+
+function nearest() {
+  if (hover.matches) return;
+  const middle = innerHeight / 2, off = c => { const r = c.getBoundingClientRect(); return r.height ? Math.abs((r.top + r.bottom) / 2 - middle) : Infinity; };
+  const best = cards.reduce((a, b) => off(b) < off(a) - 24 ? b : a, current ?? cards[0]);
+  play(off(best) < innerHeight * .3 ? best : null);
+}
+let waiting;
+addEventListener('scroll', () => { clearTimeout(waiting); waiting = setTimeout(nearest, 120); }, { passive: true });
+document.querySelector('.research')?.addEventListener('change', nearest);
+hover.addEventListener('change', () => { play(null); nearest(); });        // a mouse was plugged in
+nearest();

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>Two music clips, A and B. A person picks B. TuneJury predicts the same pick.</title>
+<style>
+  /* Clip A plays, clip B plays, the hand picks B, TuneJury agrees. */
+  svg { --len: 7.5s }
+  .gray, .head { opacity: 0 }  /* the undecided versions, under the colors, and the two playheads */
+  .hand, .share { transform-box: fill-box }
+  .hand { transform-origin: 36% 0 }
+  .share { transform-origin: 0 0 }
+  .share.b { transform-origin: 100% 0 }
+
+  .play .gray { animation: gray var(--len) linear }
+  .play .wave.a { animation: wave-a var(--len) linear }
+  .play .wave.b { animation: wave-b var(--len) linear }
+  .play .head.a { animation: head-a var(--len) linear }
+  .play .head.b { animation: head-b var(--len) linear }
+  .play .hand { animation: hand var(--len) }
+  .play .picked { animation: picked var(--len) ease-out }
+  .play .share.a { animation: share-a var(--len) cubic-bezier(.45, 0, .15, 1) }
+  .play .share.b { animation: share-b var(--len) cubic-bezier(.45, 0, .15, 1) }
+  .play .agrees { animation: agrees var(--len) ease-out }
+  .play .letter { animation: letter var(--len) ease-out }
+
+  @keyframes gray { 0% { opacity: 0 } .1%, 86% { opacity: 1 } 96%, 100% { opacity: 0 } }
+
+  /* The insets are measured from the bars, so a wave opens exactly under its playhead. */
+  @keyframes wave-a {
+    0% { opacity: 1; clip-path: inset(-9px) }
+    5% { opacity: 0; clip-path: inset(-9px) }
+    5.1%, 9% { opacity: 1; clip-path: inset(-9px 215px -9px -9px) }
+    25%, 100% { opacity: 1; clip-path: inset(-9px -13px -9px -9px) }
+  }
+  @keyframes wave-b {
+    0%, 29% { clip-path: inset(-9px 215px -9px -9px) }
+    45%, 100% { clip-path: inset(-9px -13px -9px -9px) }
+  }
+  @keyframes head-a {
+    0%, 8% { opacity: 0; transform: none }
+    9% { opacity: 1; transform: none }
+    25% { opacity: 1; transform: translateX(228px) }
+    26%, 100% { opacity: 0; transform: translateX(228px) }
+  }
+  @keyframes head-b {
+    0%, 28% { opacity: 0; transform: none }
+    29% { opacity: 1; transform: none }
+    45% { opacity: 1; transform: translateX(228px) }
+    46%, 100% { opacity: 0; transform: translateX(228px) }
+  }
+  @keyframes hand {
+    0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1) }
+    6%, 49% { transform: translate(-205px, 20px); animation-timing-function: cubic-bezier(.45, 0, .15, 1) }
+    58%, 60% { transform: translate(0, -7px); animation-timing-function: ease-in }
+    61.5%, 62.5% { transform: scale(.88); animation-timing-function: ease-out }
+    65.5%, 100% { transform: none }
+  }
+  @keyframes picked { 0% { opacity: 1 } 5%, 61.5% { opacity: 0 } 64%, 100% { opacity: 1 } }
+
+  /* From 14:86 to 50:50 and back. Same easing on both sides keeps the gap between them. */
+  @keyframes share-a { 0% { transform: none } 6%, 70% { transform: scaleX(3.63874) } 82%, 100% { transform: none } }
+  @keyframes share-b { 0% { transform: none } 6%, 70% { transform: scaleX(.57965) } 82%, 100% { transform: none } }
+  @keyframes agrees { 0% { opacity: 1 } 5%, 71% { opacity: 0 } 76%, 100% { opacity: 1 } }
+  @keyframes letter { 0% { opacity: 1 } 4%, 81% { opacity: 0 } 85%, 100% { opacity: 1 } }
+</style>
+<rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
+<g id="clip-a"><rect x="40" y="42" width="270" height="198" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="3"/><text x="66" y="88" font-size="40" fill="#6d6d69" font-weight="700">A</text>
+  <use class="gray" href="#bars-a" stroke="#d3d3cf"/>
+  <g class="wave a" stroke="#6d6d69"><path id="bars-a" d="M73 111v102M90 137.43v49.14M107 149.31v25.38M124 154.65v14.71M141 157.04v9.91M158 158.12v7.76M175 111v102M192 137.43v49.14M209 149.31v25.38M226 154.65v14.71M243 157.04v9.91M260 158.12v7.76M277 111v102" stroke-width="8" stroke-linecap="round"/></g>
+  <path class="head a" d="M62 102v120" stroke="#222222" stroke-width="3" stroke-linecap="round"/></g>
+<g id="clip-b">
+  <g class="gray"><rect x="330" y="42" width="270" height="198" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="3"/><text x="356" y="88" font-size="40" fill="#6d6d69" font-weight="700">B</text><use href="#bars-b" stroke="#d3d3cf"/><g class="wave b" stroke="#6d6d69"><use href="#bars-b"/></g></g>
+  <g class="picked"><rect x="330" y="42" width="270" height="198" rx="12" fill="#ffffff" stroke="#0c8a4d" stroke-width="3"/><text x="356" y="88" font-size="40" fill="#0c8a4d" font-weight="700">B</text><g stroke="#0c8a4d"><path id="bars-b" d="M363 147v30M380 154.01v15.97M397 141.5v41M414 151.54v20.93M431 136v52M448 149.06v25.88M465 130.5v63M482 146.59v30.82M499 125v74M516 144.11v35.77M533 119.5v85M550 141.64v40.73M567 114v96" stroke-width="8" stroke-linecap="round"/></g></g>
+  <path class="head b" d="M352 102v120" stroke="#222222" stroke-width="3" stroke-linecap="round"/></g>
+<g id="prediction"><text x="40" y="314" font-size="32" fill="#222222">TuneJury</text><text class="letter" x="600" y="314" font-size="32" fill="#0c8a4d" text-anchor="end" font-weight="700">B</text>
+  <rect class="share a" x="40" y="334" width="76.4" height="20" fill="#d3d3cf"/>
+  <g class="share b"><rect class="gray" x="120.4" y="334" width="479.6" height="20" fill="#d3d3cf"/><rect class="agrees" x="120.4" y="334" width="479.6" height="20" fill="#0c8a4d"/></g></g>
+<g id="pick" transform="translate(490 186)"><path class="hand" d="M18 40V8a7 7 0 0 1 14 0V34a6.5 6.5 0 0 1 13 0v3a6.5 6.5 0 0 1 13 0v3a6 6 0 0 1 12 0V58c0 16-10 26-24 26h-6c-9 0-14-4-19-11L3 54c-4-6 4-13 10-8l5 5z" fill="#ffffff" stroke="#222222" stroke-width="3" stroke-linejoin="round"/></g>
+</svg>

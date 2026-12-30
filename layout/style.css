@@ -1,0 +1,184 @@
+/* A white page with one string across it. What a section is on the left, the thing itself on the right.
+   Three sizes (--s, --m, --l), two weights (400, 600), black, one gray for text. All color comes from pictures. */
+
+:root {
+  color-scheme: only light;                              /* browsers that darken pages would lose the black string and clef */
+  --ink: #111; --gray: #5e5e5e; --rule: #909090;
+  --s: 16px; --m: 22px; --l: 44px;
+  --edge: clamp(20px, 4.45vw, 64px); --left: clamp(210px, 18.9vw, 272px); --gap: clamp(48px, 5vw, 72px); --section: 96px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--ink); font: 400 var(--s)/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+[hidden]:not([hidden=until-found]) { display: none !important; }
+[hidden=until-found] { padding: 0 !important; }
+ul { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+fieldset { border: 0; }
+legend, .count { position: absolute; clip-path: inset(50%); }
+b, h1, h2, h3 { font-weight: 600; }
+h1, .name p { font-size: var(--l); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
+h3 { font-size: inherit; text-wrap: balance; }
+.paper h3 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
+
+button { font: inherit; color: inherit; background: none; border: 0; }
+button, summary, label { cursor: pointer; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+a, summary, .email button, .refs button { color: inherit; text-decoration: underline 1px var(--rule); text-underline-offset: .2em; }
+:is(a, button, summary):hover { text-decoration-color: currentColor; }
+/* Things to choose between. The chosen one is black, semibold and underlined. */
+label span, .topics button, .people button, .pager button { color: var(--gray); }
+:is(label:hover span, .topics button:hover, .people button:hover, .pager button:hover) { color: var(--ink); }
+:checked + span, [aria-pressed=true], .pager [aria-current] { color: var(--ink) !important; font-weight: 600; }
+:checked + span, .topics [aria-pressed=true], .people [aria-pressed=true] .who, .pager [aria-current] { text-decoration: underline 2px; text-underline-offset: .3em; }
+:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+.row, .name { max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
+.row { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); align-items: first baseline; }
+section { margin-top: var(--section); }
+
+/* The top of the page. The string has room above and below it to move in. */
+.name { padding-top: clamp(56px, 13vh, 128px); }
+h1, .name p { margin-left: -.04em; }                     /* big letters sit in a little, so pull them back to the edge */
+.string { height: 2px; margin-block: 96px 56px; border: 0; background: var(--ink); }
+.roles { grid-template-columns: var(--left) repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.roles > :first-child { margin-right: calc(20px - var(--gap)); }
+.roles > :nth-child(2) { margin-left: calc(var(--gap) - 20px); }
+.roles > ul { grid-column: 3 / -1; margin-left: calc((var(--gap) - 20px) * 2 / 3); display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+.about { align-items: start; }
+.about img { border-radius: 6px; }
+.about > div { max-width: 36em; margin-top: -.4em; }
+.about p + p { margin-top: 1em; }
+.about a { white-space: nowrap; }
+.email span { display: inline-block; white-space: pre; }
+.email i { display: inline-block; font-style: normal; }
+.email button { margin-left: .5em; }
+
+.news li { display: grid; grid-template-columns: 96px 36px minmax(0, 38em); padding-block: 4px; }
+.news time, .tags, .authors, .spot p { color: var(--gray); }
+.news details { display: flex; flex-direction: column; }
+.news summary { align-self: start; margin: 4px 0 0 132px; }
+.news [open] summary { order: 2; }
+.news details:not([open]) summary span + span, .news [open] summary span:first-child { display: none; }
+
+.research > div:first-child { align-self: start; }
+.research h2, .filters h2 { margin-bottom: 10px; }
+.research label { margin-right: 20px; }
+.research input { position: absolute; opacity: 0; }
+.research ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+.research:has([value=recent]:checked) .formative, .research:has([value=formative]:checked) .recent { display: none; }
+.spot { display: block; text-decoration: none; }
+.spot p { text-wrap: balance; }
+.spot :is(img, .picture) { aspect-ratio: 8 / 5; border-radius: 6px; margin-bottom: 14px; overflow: hidden; background: #f4f4f3; }
+
+/* Round pictures. --bubble is the size. */
+.bubble {
+  display: inline-grid; place-items: center; flex: none; overflow: hidden; width: var(--bubble); height: var(--bubble);
+  border-radius: 50%; background: #ececec; color: #555; font-size: calc(var(--bubble) * .36); font-weight: 400; line-height: 1;
+}
+.bubble img { height: 100%; object-fit: cover; }
+
+/* The lab. One line at any width: --space, the distance between staff lines, shrinks until everyone fits. */
+.lab { container-type: inline-size; }
+.staff {
+  --space: round(down, min(44px, 100cqw / (3.6 + var(--notes) * 2.5)), 1px); --bubble: calc(var(--space) * 2.2); --room: calc(var(--space) * 1.4 + 20px);
+  grid-column: 1 / -1; display: flex; height: calc(var(--space) * 4 + var(--room) * 2); margin-block: 8px -20px;
+  background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px var(--space)) 0 var(--room) / 100% calc(var(--space) * 4 + 1px) no-repeat;
+}
+.staff > * { position: relative; flex: 1; text-decoration: none; text-align: center; }
+.staff .clef { flex: 0 0 calc(var(--space) * 3.4); }
+.staff svg { position: absolute; left: 0; top: calc(var(--room) - var(--space) * .3); height: calc(var(--space) * 5.55); width: auto; }
+.note { --y: calc(var(--room) + var(--space) * (4 - var(--step) / 2)); font-size: clamp(12px, 10px + var(--space) * .14, var(--s)); }    /* --y is the middle of the picture */
+.note .bubble { position: absolute; left: calc(50% - var(--bubble) / 2); top: calc(var(--y) - var(--bubble) / 2); }
+.note .who { position: absolute; inset-inline: -8px; line-height: 1; top: calc(var(--room) + var(--space) * 4.6 + 10px); }    /* where the lyrics go */
+.note:hover .who { text-decoration: underline 1px; text-underline-offset: .2em; }
+
+.papers, .paper { scroll-margin-top: 40px; }
+.filters { position: sticky; top: 40px; align-self: start; }
+.topics { display: flex; gap: 16px; margin-bottom: 16px; }
+.people { --bubble: 32px; display: grid; justify-items: start; }
+.people button { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
+.papers ul:focus { outline: none; }
+.papers ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 1fr); column-gap: 20px; }
+.paper { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: first baseline; padding-bottom: 32px; }
+.what, .summary { grid-column: span 2; }
+.led { --bubble: 40px; position: absolute; right: calc(100% + 14px); top: 2px; display: flex; gap: 4px; }
+.authors span { white-space: nowrap; }
+.authors b { color: var(--ink); font-weight: 400; }
+.venue { font-weight: 600; }
+.refs { display: flex; flex-wrap: wrap; column-gap: 14px; }
+.summary { margin-top: 10px; }
+.where p { text-wrap: balance; }
+.pager button { margin-right: 20px; }
+main { padding-bottom: 120px; }
+
+/* "Not human?" shows this instead of the page. */
+body > pre { max-width: 88ch; padding: 24px 20px; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+body.raw > :not(pre), body:not(.raw) > pre { display: none; }
+
+@media (min-width: 641px) { .news a { white-space: nowrap; } }
+@media (scripting: none) { .email button, .refs button, .topics, .people { display: none !important; } }
+@media (forced-colors: active) { :root { --ink: CanvasText; } .string, .staff { forced-color-adjust: none; } }
+
+/* Three pictures across need the whole width. */
+@media (max-width: 1200px) {
+  .research { grid-template-columns: minmax(0, 1fr); }
+  .research fieldset { margin-bottom: 16px; }
+}
+
+/* Headings go above, and student pictures move inside the rows. */
+@media (max-width: 960px) {
+  :root { --section: 64px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .roles > * { margin-inline: 0 !important; }
+  .roles > ul { grid-column: 1 / -1; }
+  .about { grid-template-columns: 176px minmax(0, 1fr); column-gap: 32px; }
+  .news h2 { margin-bottom: 12px; }
+  .filters { position: static; margin-bottom: 24px; }
+  .people { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+  .people button { gap: 8px; }
+  .paper { display: block; padding-bottom: 20px; }
+  .led { position: static; float: right; margin-left: 12px; }
+  .where { display: flex; flex-wrap: wrap; column-gap: 12px; }
+  .refs { width: 100%; }
+  .summary { margin: 0 0 12px; }
+}
+
+/* Fingers need 44px. The words stay where they are. */
+@media (max-width: 960px), (pointer: coarse) {
+  .roles a, .email button, .lab p a, .news summary { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .roles li a, .refs :is(a, button), label, .topics button, .pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-block: 0; padding: 0; }
+  .roles ul { margin-top: -10px; }
+  .roles li a { justify-content: start; }
+  .refs { column-gap: 0; margin-inline: -8px; }
+  .refs :is(a, button) { padding-inline: 8px; }
+  .topics, .pager { gap: 0; margin-inline: -10px; }
+  .topics button, .pager button { padding-inline: 10px; margin: 0; }
+  .topics { margin-bottom: 8px; }
+  .pager { margin-inline: -18px; }
+  .people button { min-height: 44px; }
+  .research h2, .filters h2 { margin-bottom: 0; }
+  .news summary { margin: -2px 0 -10px 132px; }
+}
+
+@media (max-width: 640px) {
+  :root { --m: 20px; --l: 34px; --section: 56px; }
+  .name { padding-top: 40px; }
+  .string { margin-block: 72px 48px; }
+  .roles { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about img { width: 150px; margin-bottom: 20px; }
+  .news li { grid-template-columns: 36px minmax(0, 1fr); }
+  .news time { grid-column: 1 / -1; padding-top: 8px; }
+  .news time:empty { display: none; }
+  .news summary { margin-left: 36px; }
+  .research ul { grid-template-columns: minmax(0, 1fr); }
+  .authors { text-wrap: wrap; }
+}
+@media (max-width: 340px) {
+  .note { font-size: 11px; }
+}

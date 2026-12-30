@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "render/build.py",
+        "--serve",
+        "--port",
+        "8428"
+      ],
+      "port": 8428
+    }
+  ]
+}

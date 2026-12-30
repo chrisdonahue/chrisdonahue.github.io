@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>A cursor presses equals on a calculator: 2+2 shows 22. In the fixed app it shows 4.</title>
+<style>
+svg { --len: 8s }
+.extra { opacity: 0 }
+.key { transform-box: fill-box; transform-origin: center }
+
+/* On the left, 2 + 2 = makes 22. */
+svg.play #cursor { animation: travel var(--len) cubic-bezier(.45,0,.15,1) }
+svg.play #hand { animation: hand var(--len) ease-in-out }
+svg.play #two { animation: two var(--len) ease-out }
+svg.play #plus { animation: plus var(--len) ease-out }
+svg.play #equals { animation: equals var(--len) ease-out }
+svg.play #two .extra { animation: two-lit var(--len) ease-out }
+svg.play #plus .extra { animation: plus-lit var(--len) ease-out }
+svg.play #equals .extra { animation: equals-lit var(--len) ease-out }
+svg.play #typed-1 { animation: typed-1 var(--len) step-end }
+svg.play #typed-2 { animation: typed-2 var(--len) step-end }
+svg.play #before-sum { animation: before-sum var(--len) ease-out }
+svg.play #before-result { animation: before-result var(--len) ease-out }
+/* So a new version gets made, and tried. */
+svg.play #fix { animation: fix var(--len) cubic-bezier(.4,0,.2,1) }
+svg.play #after { animation: after var(--len) cubic-bezier(.2,.7,.2,1) }
+svg.play #equals-after { animation: equals-after var(--len) ease-out }
+svg.play #equals-after .extra { animation: equals-after-lit var(--len) ease-out }
+svg.play #after-result { animation: after-result var(--len) ease-out }
+
+@keyframes travel {
+  0%, 1% { transform: translate(252px,318px) }
+  8%, 12.5% { transform: translate(146px,265px) }
+  16.5%, 20.5% { transform: translate(250px,262px) }
+  24.5%, 28.5% { transform: translate(144px,266px) }
+  33%, 58% { transform: translate(252px,318px) }
+  65.5% { transform: translate(577px,320px) }
+  67%, 79% { transform: translate(572px,318px) }
+  87%, 100% { transform: translate(252px,318px) }
+}
+@keyframes hand { /* small arcs on the way, a dip on each press */
+  0%, 1%, 8%, 9%, 12%, 12.5%, 16.5%, 17%, 20%, 20.5%, 24.5%, 25%, 28%, 28.5%, 33%, 34%, 37%, 58%, 66%, 67.5%, 71%, 79%, 87%, 100% { transform: none }
+  4.5% { transform: translateY(-8px) }
+  14.5%, 22.5%, 30.5% { transform: translateY(-5px) }
+  62%, 83% { transform: translateY(-12px) }
+  10%, 18%, 26%, 35%, 68.5% { transform: scale(.88) }
+}
+@keyframes two { 0%, 9%, 12%, 25%, 28%, 100% { transform: none } 10%, 26% { transform: scale(.86) } }
+@keyframes plus { 0%, 17%, 20%, 100% { transform: none } 18% { transform: scale(.86) } }
+@keyframes equals { 0%, 34%, 37%, 100% { transform: none } 35% { transform: scale(.86) } }
+@keyframes equals-after { 0%, 67.5%, 71%, 100% { transform: none } 68.5% { transform: scale(.86) } }
+@keyframes two-lit { 0%, 9%, 13%, 25%, 29%, 100% { opacity: 0 } 10%, 26% { opacity: .2 } }
+@keyframes plus-lit { 0%, 17%, 21%, 100% { opacity: 0 } 18% { opacity: .2 } }
+@keyframes equals-lit { 0%, 34%, 38%, 100% { opacity: 0 } 35% { opacity: .4 } }
+@keyframes equals-after-lit { 0%, 67.5%, 71.5%, 100% { opacity: 0 } 68.5% { opacity: .4 } }
+@keyframes typed-1 { 0%, 18%, 100% { opacity: 0 } 10% { opacity: 1 } }
+@keyframes typed-2 { 0%, 26%, 100% { opacity: 0 } 18% { opacity: 1 } }
+@keyframes before-sum { 0%, 26%, 100% { opacity: 1 } 4%, 25.99% { opacity: 0 } }
+@keyframes before-result { 0%, 37%, 100% { opacity: 1 } 4%, 35.5% { opacity: 0 } }
+@keyframes fix { /* the arrow moves right while its left edge stays put, so it grows */
+  0% { opacity: 1; transform: none; clip-path: inset(-4px); animation-timing-function: ease-out }
+  4% { opacity: 0; transform: none; clip-path: inset(-4px) }
+  4.01%, 46% { opacity: 0; transform: translateX(-38px); clip-path: inset(-4px -4px -4px 36px) }
+  46.01% { opacity: 1; transform: translateX(-38px); clip-path: inset(-4px -4px -4px 36px) }
+  51%, 100% { opacity: 1; transform: none; clip-path: inset(-4px) }
+}
+@keyframes after {
+  0% { opacity: 1; transform: none; animation-timing-function: ease-out }
+  4% { opacity: 0; transform: none }
+  4.01%, 51% { opacity: 0; transform: translateX(-12px) }
+  57%, 100% { opacity: 1; transform: none }
+}
+@keyframes after-result { 0%, 70.5%, 100% { opacity: 1 } 4%, 69% { opacity: 0 } }
+</style>
+<rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
+<g id="before"><rect x="40" y="40" width="240" height="312" rx="12" fill="#ffffff" stroke="#222222" stroke-width="3"/>
+<text id="typed-1" class="extra" x="262" y="84" font-size="30" fill="#6d6d69" text-anchor="end">2</text><text id="typed-2" class="extra" x="262" y="84" font-size="30" fill="#6d6d69" text-anchor="end">2+</text>
+<text id="before-sum" x="262" y="84" font-size="30" fill="#6d6d69" text-anchor="end">2+2</text><g id="before-result"><text x="262" y="152" font-size="72" fill="#d8392b" text-anchor="end" font-weight="700">22</text></g><rect x="58" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="111" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="164" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="217" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="58" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/>
+<g id="two" class="key"><rect x="111" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><rect class="extra" x="111" y="231" width="45" height="45" rx="6" fill="#222222"/><text x="133.5" y="264" font-size="30" fill="#222222" text-anchor="middle">2</text></g><rect x="164" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/>
+<g id="plus" class="key"><rect x="217" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><rect class="extra" x="217" y="231" width="45" height="45" rx="6" fill="#222222"/><text x="239.5" y="264" font-size="30" fill="#222222" text-anchor="middle">+</text></g><rect x="58" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="111" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="164" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/>
+<g id="equals" class="key"><rect x="217" y="284" width="45" height="45" rx="6" fill="#222222"/><rect class="extra" x="217" y="284" width="45" height="45" rx="6" fill="#ffffff"/><text x="239.5" y="317" font-size="30" fill="#ffffff" text-anchor="middle">=</text></g></g>
+<g id="after"><rect x="360" y="40" width="240" height="312" rx="12" fill="#ffffff" stroke="#222222" stroke-width="3"/><text x="582" y="84" font-size="30" fill="#6d6d69" text-anchor="end">2+2</text><g id="after-result"><text x="582" y="152" font-size="72" fill="#0c8a4d" text-anchor="end" font-weight="700">4</text></g><rect x="378" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="431" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="484" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="537" y="178" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="378" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="431" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><text x="453.5" y="264" font-size="30" fill="#222222" text-anchor="middle">2</text><rect x="484" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="537" y="231" width="45" height="45" rx="6" fill="#e9e9e6"/><text x="559.5" y="264" font-size="30" fill="#222222" text-anchor="middle">+</text><rect x="378" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="431" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/><rect x="484" y="284" width="45" height="45" rx="6" fill="#e9e9e6"/>
+<g id="equals-after" class="key"><rect x="537" y="284" width="45" height="45" rx="6" fill="#222222"/><rect class="extra" x="537" y="284" width="45" height="45" rx="6" fill="#ffffff"/><text x="559.5" y="317" font-size="30" fill="#ffffff" text-anchor="middle">=</text></g></g>
+<g id="fix"><path d="M300 196h38m-14-14 14 14-14 14" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="cursor" transform="translate(252 318)"><path id="hand" d="M0 0V46L10.5 37 18 54l8.5-4L19 33.500H33z" fill="#1371cf" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/></g>
+</svg>

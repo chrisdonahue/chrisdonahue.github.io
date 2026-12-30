@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>A piano roll above the three short lines of Strudel code that play it.</title>
+<style>
+  /* Plain MIDI notes play once. Then one voice at a time gets its color and its line of code. */
+  svg { --len: 8s }
+  .gray, .head, .caret { opacity: 0 }  /* the notes before anyone knows which voice they are, the playhead, the text cursor */
+  .caret { transform-box: fill-box }   /* one character wide, so 100% is one character in any monospace font */
+
+  .play .gray { animation: gray var(--len) linear }
+  .play .played { animation: played var(--len) linear }
+  .play .head { animation: head var(--len) linear }
+  .play .notes { animation: notes-1 var(--len) }
+  .play .notes.two { animation-name: notes-2 }
+  .play .notes.three { animation-name: notes-3 }
+  .play .code { animation: code var(--len) step-end }
+  .play .line { animation: line-1 var(--len) step-end }
+  .play .line.two { animation-name: line-2 }
+  .play .line.three { animation-name: line-3 }
+  .play .caret { animation: caret var(--len) step-end }
+
+  /* The playhead crosses and the notes behind it darken. */
+  @keyframes gray { 0% { opacity: 0 } .1%, 84% { opacity: 1 } 94%, 100% { opacity: 0 } }
+  @keyframes played {
+    0%, 7% { clip-path: inset(0 100% 0 0) }
+    26%, 100% { clip-path: inset(0) }
+  }
+  @keyframes head {
+    0%, 6% { opacity: 0; transform: none }
+    7% { opacity: 1; transform: none }
+    26% { opacity: 1; transform: translateX(557px) }
+    27%, 100% { opacity: 0; transform: translateX(557px) }
+  }
+
+  @keyframes notes-1 { 0% { opacity: 1 } 4%, 30% { opacity: 0 } 33%, 100% { opacity: 1 } }
+  @keyframes notes-2 { 0% { opacity: 1 } 4%, 48% { opacity: 0 } 51%, 100% { opacity: 1 } }
+  @keyframes notes-3 { 0% { opacity: 1 } 4%, 67% { opacity: 0 } 70%, 100% { opacity: 1 } }
+
+  /* All the code fades, then each line is typed in as many steps as it has characters. */
+  @keyframes code { 0% { opacity: 1; animation-timing-function: ease-out } 4% { opacity: 0 } 6%, 100% { opacity: 1 } }
+  @keyframes line-1 {
+    0% { clip-path: inset(-9px) }
+    5% { clip-path: inset(-9px 100% -9px -9px) }
+    33% { clip-path: inset(-9px 100% -9px -9px); animation-timing-function: steps(26) }
+    46%, 100% { clip-path: inset(-9px 0 -9px -9px) }
+  }
+  @keyframes line-2 {
+    0% { clip-path: inset(-9px) }
+    5% { clip-path: inset(-9px 100% -9px -9px) }
+    51% { clip-path: inset(-9px 100% -9px -9px); animation-timing-function: steps(28) }
+    65%, 100% { clip-path: inset(-9px 0 -9px -9px) }
+  }
+  @keyframes line-3 {
+    0% { clip-path: inset(-9px) }
+    5% { clip-path: inset(-9px 100% -9px -9px) }
+    70% { clip-path: inset(-9px 100% -9px -9px); animation-timing-function: steps(23) }
+    81.5%, 100% { clip-path: inset(-9px 0 -9px -9px) }
+  }
+  @keyframes caret {
+    0% { opacity: 0; transform: none }
+    29% { opacity: 1; transform: none }
+    33% { opacity: 1; transform: none; animation-timing-function: steps(26) }
+    46% { opacity: 1; transform: translateX(2600%) }
+    47.5% { opacity: 1; transform: translateY(40px) }
+    51% { opacity: 1; transform: translateY(40px); animation-timing-function: steps(28) }
+    65% { opacity: 1; transform: translate(2800%, 40px) }
+    66.5% { opacity: 1; transform: translateY(80px) }
+    70% { opacity: 1; transform: translateY(80px); animation-timing-function: steps(23) }
+    81.5% { opacity: 1; transform: translate(2300%, 80px) }
+    85%, 100% { opacity: 0; transform: translate(2300%, 80px) }
+  }
+</style>
+<rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
+<g class="gray"><g fill="#c9c9c4"><use href="#voice-1"/><use href="#voice-2"/><use href="#voice-3"/></g>
+  <g class="played" fill="#6d6d69"><use href="#voice-1"/><use href="#voice-2"/><use href="#voice-3"/></g></g>
+<g class="notes" fill="#cc2f7f"><g id="voice-1"><rect x="41.5" y="93" width="32" height="11" rx="2"/><rect x="76.5" y="60" width="32" height="11" rx="2"/><rect x="111.5" y="38" width="32" height="11" rx="2"/><rect x="146.5" y="60" width="32" height="11" rx="2"/><rect x="181.5" y="93" width="32" height="11" rx="2"/><rect x="216.5" y="60" width="32" height="11" rx="2"/><rect x="251.5" y="38" width="32" height="11" rx="2"/><rect x="286.5" y="60" width="32" height="11" rx="2"/><rect x="321.5" y="93" width="32" height="11" rx="2"/><rect x="356.5" y="60" width="32" height="11" rx="2"/><rect x="391.5" y="38" width="32" height="11" rx="2"/><rect x="426.5" y="60" width="32" height="11" rx="2"/><rect x="461.5" y="93" width="32" height="11" rx="2"/><rect x="496.5" y="60" width="32" height="11" rx="2"/><rect x="531.5" y="38" width="32" height="11" rx="2"/><rect x="566.5" y="60" width="32" height="11" rx="2"/></g></g>
+<g class="notes two" fill="#c75300"><g id="voice-2"><rect x="41.5" y="170" width="277" height="11" rx="2"/><rect x="41.5" y="137" width="277" height="11" rx="2"/><rect x="321.5" y="148" width="277" height="11" rx="2"/><rect x="321.5" y="115" width="277" height="11" rx="2"/></g></g>
+<g class="notes three" fill="#1371cf"><g id="voice-3"><rect x="41.5" y="214" width="32" height="11" rx="2"/><rect x="146.5" y="214" width="32" height="11" rx="2"/><rect x="251.5" y="214" width="32" height="11" rx="2"/><rect x="321.5" y="192" width="32" height="11" rx="2"/><rect x="426.5" y="192" width="32" height="11" rx="2"/><rect x="531.5" y="192" width="32" height="11" rx="2"/></g></g>
+<g class="code">
+  <text class="line" x="40" y="275" font-size="30" fill="#222222" font-family="Menlo,Consolas,monospace">$: note("<tspan fill="#cc2f7f" font-weight="700">[e4 g4 a4 g4]*2</tspan>")</text>
+  <text class="line two" x="40" y="315" font-size="30" fill="#222222" font-family="Menlo,Consolas,monospace">$: note("<tspan fill="#c75300" font-weight="700">&lt;[a3,c4] [b3,d4]&gt;</tspan>")</text>
+  <text class="line three" x="40" y="355" font-size="30" fill="#222222" font-family="Menlo,Consolas,monospace">$: note("<tspan fill="#1371cf" font-weight="700">&lt;f3 g3&gt;(3,8)</tspan>")</text>
+</g>
+<text class="caret" x="40" y="275" font-size="30" fill="#222222" font-family="Menlo,Consolas,monospace">|</text>
+<path class="head" d="M41.5 26v211" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
+</svg>

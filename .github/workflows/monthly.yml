@@ -1,0 +1,11 @@
+# News covers the last 12 months, so the page goes stale if nobody touches it. GitHub switches schedules off after
+# 60 quiet days, so this has its own file: publishing on push keeps working either way.
+name: Monthly rebuild
+
+on:
+  schedule: [{cron: "0 9 1 * *"}]
+
+jobs:
+  website:
+    uses: ./.github/workflows/website.yml
+    permissions: {contents: read, pages: write, id-token: write}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>Eight colored buttons. The three pressed ones each light a key on an 88-key piano.</title>
+<style>
+/* A phrase in A minor, then G7, then the C chord of the still. One beat is 8%. Further right on the buttons is always higher on the
+   piano, but a button never plays the same key twice. A note is a beam and its key: it climbs in from the button and leaves the same way. */
+svg { --len: 7.5s }
+.note { clip-path: inset(100% 0 0) }
+.up { clip-path: circle(0) }
+svg.play * { animation-duration: var(--len); animation-timing-function: cubic-bezier(.3, 0, .3, 1) }
+svg.play #note-1 { animation-name: note-1 }
+svg.play #note-2 { animation-name: note-2 }
+svg.play #note-3 { animation-name: note-3 }
+svg.play #note-4 { animation-name: note-4 }
+svg.play #note-5 { animation-name: note-5 }
+svg.play #note-6 { animation-name: note-6 }
+svg.play #note-7 { animation-name: note-7 }
+svg.play #chord { animation-name: chord }
+svg.play #press-2 { animation-name: press-2 }
+svg.play #press-3 { animation-name: press-3 }
+svg.play #press-4 { animation-name: press-4 }
+svg.play #press-5 { animation-name: press-5 }
+svg.play #press-6 { animation-name: press-6 }
+svg.play #press-7 { animation-name: press-7 }
+@keyframes note-1 { 0%, 18% { clip-path: inset(100% 0 0) } 20% { clip-path: inset(40.6% 0 0) } 20.1%, 28.4% { clip-path: inset(0) } 30.4% { clip-path: inset(0 0 59.4%) } 30.5%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-2 { 0%, 30% { clip-path: inset(100% 0 0) } 32% { clip-path: inset(40.6% 0 0) } 32.1%, 33% { clip-path: inset(0) } 35% { clip-path: inset(0 0 59.4%) } 35.1%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-3 { 0%, 34% { clip-path: inset(100% 0 0) } 36% { clip-path: inset(40.6% 0 0) } 36.1%, 46.8% { clip-path: inset(0) } 48.8% { clip-path: inset(0 0 59.4%) } 48.9%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-4 { 0%, 50% { clip-path: inset(100% 0 0) } 52% { clip-path: inset(40.6% 0 0) } 52.1%, 55.6% { clip-path: inset(0) } 57.6% { clip-path: inset(0 0 59.4%) } 57.7%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-5 { 0%, 58% { clip-path: inset(100% 0 0) } 60% { clip-path: inset(40.6% 0 0) } 60.1%, 67.6% { clip-path: inset(0) } 69.6% { clip-path: inset(0 0 59.4%) } 69.7%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-6 { 0%, 70% { clip-path: inset(100% 0 0) } 72% { clip-path: inset(40.6% 0 0) } 72.1%, 73% { clip-path: inset(0) } 75% { clip-path: inset(0 0 59.4%) } 75.1%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes note-7 { 0%, 74% { clip-path: inset(100% 0 0) } 76% { clip-path: inset(40.6% 0 0) } 76.1%, 79.6% { clip-path: inset(0) } 81.6% { clip-path: inset(0 0 59.4%) } 81.7%, 100% { clip-path: inset(0 0 100%) } }
+@keyframes chord { 0%, 3.5% { clip-path: inset(0) } 5.5% { clip-path: inset(0 0 59.4%) } 5.6%, 82% { clip-path: inset(100% 0 0) } 84% { clip-path: inset(40.6% 0 0) } 84.1%, 100% { clip-path: inset(0) } }
+@keyframes press-2 { 0%, 3% { clip-path: circle(60%) } 4%, 50% { clip-path: circle(0) } 51%, 55.1% { clip-path: circle(60%) } 56.1%, 82% { clip-path: circle(0) } 83%, 100% { clip-path: circle(60%) } }
+@keyframes press-3 { 0%, 18% { clip-path: circle(0) } 19%, 27.9% { clip-path: circle(60%) } 28.9%, 100% { clip-path: circle(0) } }
+@keyframes press-4 { 0%, 3% { clip-path: circle(60%) } 4%, 30% { clip-path: circle(0) } 31%, 32.5% { clip-path: circle(60%) } 33.5%, 82% { clip-path: circle(0) } 83%, 100% { clip-path: circle(60%) } }
+@keyframes press-5 { 0%, 34% { clip-path: circle(0) } 35%, 46.3% { clip-path: circle(60%) } 47.3%, 58% { clip-path: circle(0) } 59%, 67.1% { clip-path: circle(60%) } 68.1%, 100% { clip-path: circle(0) } }
+@keyframes press-6 { 0%, 70% { clip-path: circle(0) } 71%, 72.5% { clip-path: circle(60%) } 73.5%, 100% { clip-path: circle(0) } }
+@keyframes press-7 { 0%, 3% { clip-path: circle(60%) } 4%, 74% { clip-path: circle(0) } 75%, 79.1% { clip-path: circle(60%) } 80.1%, 82% { clip-path: circle(0) } 83%, 100% { clip-path: circle(60%) } }
+</style>
+<rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
+<rect x="39.2" y="56" width="561.6" height="104" fill="#ffffff"/>
+<g id="notes">
+<g class="note" id="note-1"><path d="M183.08 312L341.6 160h10.8L241.08 312z" fill="#f5bd1f" opacity=".28"/><rect x="341.6" y="56" width="10.8" height="104" fill="#f5bd1f"/></g>
+<g class="note" id="note-2"><path d="M255.02 312L363.2 160h10.8L313.02 312z" fill="#8abf3f" opacity=".28"/><rect x="363.2" y="56" width="10.8" height="104" fill="#8abf3f"/></g>
+<g class="note" id="note-3"><path d="M326.96 312L384.8 160h10.8L384.96 312z" fill="#0c8a4d" opacity=".28"/><rect x="384.8" y="56" width="10.8" height="104" fill="#0c8a4d"/></g>
+<g class="note" id="note-4"><path d="M111.14 312L255.2 160h10.8L169.14 312z" fill="#c75300" opacity=".28"/><rect x="255.2" y="56" width="10.8" height="104" fill="#c75300"/></g>
+<g class="note" id="note-5"><path d="M326.96 312L320 160h10.8L384.96 312z" fill="#0c8a4d" opacity=".28"/><rect x="320" y="56" width="10.8" height="104" fill="#0c8a4d"/></g>
+<g class="note" id="note-6"><path d="M398.9 312L352.4 160h10.8L456.9 312z" fill="#1fa9b0" opacity=".28"/><rect x="352.4" y="56" width="10.8" height="104" fill="#1fa9b0"/></g>
+<g class="note" id="note-7"><path d="M470.84 312L374 160h10.8L528.84 312z" fill="#1371cf" opacity=".28"/><rect x="374" y="56" width="10.8" height="104" fill="#1371cf"/></g>
+<g id="chord"><path d="M111.14 312L212 160h10.8L169.14 312z" fill="#c75300" opacity=".28"/><rect x="212" y="56" width="10.8" height="104" fill="#c75300"/><path d="M255.02 312L330.8 160h10.8L313.02 312z" fill="#8abf3f" opacity=".28"/><rect x="330.8" y="56" width="10.8" height="104" fill="#8abf3f"/><path d="M470.84 312L460.4 160h10.8L528.84 312z" fill="#1371cf" opacity=".28"/><rect x="460.4" y="56" width="10.8" height="104" fill="#1371cf"/></g>
+</g>
+<g id="keyboard"><path d="M50 56v104M60.8 56v104M71.6 56v104M82.4 56v104M93.2 56v104M104 56v104M114.8 56v104M125.6 56v104M136.4 56v104M147.2 56v104M158 56v104M168.8 56v104M179.6 56v104M190.4 56v104M201.2 56v104M212 56v104M222.8 56v104M233.6 56v104M244.4 56v104M255.2 56v104M266 56v104M276.8 56v104M287.6 56v104M298.4 56v104M309.2 56v104M320 56v104M330.8 56v104M341.6 56v104M352.4 56v104M363.2 56v104M374 56v104M384.8 56v104M395.6 56v104M406.4 56v104M417.2 56v104M428 56v104M438.8 56v104M449.6 56v104M460.4 56v104M471.2 56v104M482 56v104M492.8 56v104M503.6 56v104M514.4 56v104M525.2 56v104M536 56v104M546.8 56v104M557.6 56v104M568.4 56v104M579.2 56v104M590 56v104" stroke="#d3d3cf" stroke-width="1.5"/><path d="M48.2 56h6.4v65.52h-6.4zM67.32 56h6.4v65.52h-6.4zM80.28 56h6.4v65.52h-6.4zM99.4 56h6.4v65.52h-6.4zM111.6 56h6.4v65.52h-6.4zM123.8 56h6.4v65.52h-6.4zM142.92 56h6.4v65.52h-6.4zM155.88 56h6.4v65.52h-6.4zM175 56h6.4v65.52h-6.4zM187.2 56h6.4v65.52h-6.4zM199.4 56h6.4v65.52h-6.4zM218.52 56h6.4v65.52h-6.4zM231.48 56h6.4v65.52h-6.4zM250.6 56h6.4v65.52h-6.4zM262.8 56h6.4v65.52h-6.4zM275 56h6.4v65.52h-6.4zM294.12 56h6.4v65.52h-6.4zM307.08 56h6.4v65.52h-6.4zM326.2 56h6.4v65.52h-6.4zM338.4 56h6.4v65.52h-6.4zM350.6 56h6.4v65.52h-6.4zM369.72 56h6.4v65.52h-6.4zM382.68 56h6.4v65.52h-6.4zM401.8 56h6.4v65.52h-6.4zM414 56h6.4v65.52h-6.4zM426.2 56h6.4v65.52h-6.4zM445.32 56h6.4v65.52h-6.4zM458.28 56h6.4v65.52h-6.4zM477.4 56h6.4v65.52h-6.4zM489.6 56h6.4v65.52h-6.4zM501.8 56h6.4v65.52h-6.4zM520.92 56h6.4v65.52h-6.4zM533.88 56h6.4v65.52h-6.4zM553 56h6.4v65.52h-6.4zM565.2 56h6.4v65.52h-6.4zM577.4 56h6.4v65.52h-6.4z" fill="#222222"/><rect x="39.2" y="56" width="561.6" height="104" fill="none" stroke="#222222" stroke-width="3"/></g>
+<g id="buttons"><circle cx="68.2" cy="312" r="27" id="button-1" fill="#f4f4f3" stroke="#d8392b" stroke-width="3"/><circle cx="140.14" cy="312" r="27" id="button-2" fill="#f4f4f3" stroke="#c75300" stroke-width="3"/><circle cx="212.08" cy="312" r="27" id="button-3" fill="#f4f4f3" stroke="#f5bd1f" stroke-width="3"/><circle cx="284.02" cy="312" r="27" id="button-4" fill="#f4f4f3" stroke="#8abf3f" stroke-width="3"/><circle cx="355.96" cy="312" r="27" id="button-5" fill="#f4f4f3" stroke="#0c8a4d" stroke-width="3"/><circle cx="427.9" cy="312" r="27" id="button-6" fill="#f4f4f3" stroke="#1fa9b0" stroke-width="3"/><circle cx="499.84" cy="312" r="27" id="button-7" fill="#f4f4f3" stroke="#1371cf" stroke-width="3"/><circle cx="571.78" cy="312" r="27" id="button-8" fill="#f4f4f3" stroke="#cc2f7f" stroke-width="3"/></g>
+<g id="presses"><circle cx="140.14" cy="312" r="29" id="press-2" fill="#c75300" stroke="#c75300" stroke-width="3"/><circle cx="212.08" cy="312" r="29" class="up" id="press-3" fill="#f5bd1f" stroke="#f5bd1f" stroke-width="3"/><circle cx="284.02" cy="312" r="29" id="press-4" fill="#8abf3f" stroke="#8abf3f" stroke-width="3"/><circle cx="355.96" cy="312" r="29" class="up" id="press-5" fill="#0c8a4d" stroke="#0c8a4d" stroke-width="3"/><circle cx="427.9" cy="312" r="29" class="up" id="press-6" fill="#1fa9b0" stroke="#1fa9b0" stroke-width="3"/><circle cx="499.84" cy="312" r="29" id="press-7" fill="#1371cf" stroke="#1371cf" stroke-width="3"/></g>
+</svg>

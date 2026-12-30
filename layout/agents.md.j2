@@ -1,0 +1,70 @@
+{% autoescape false %}
+# {{ profile.name }}
+
+[Human-friendly website](https://chrisdonahue.com)
+
+You are reading the same website humans get, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except some names from two very long author lists, marked "...". In author lists, * marks equal first authors and † equal senior authors.
+
+> {{ profile.goal }}
+
+## Roles
+
+{% for r in profile.roles %}
+- {{ r.title }}, {{ r.unit }}, {{ r.where }} ({{ r.since }}–present). {{ r.url }}
+{% endfor %}
+
+## About
+
+{{ profile.about }}
+## Links
+
+{% for l in profile.links %}
+- {{ l.name }}{{ " (" ~ l.label ~ ")" if l.get("label") }}: {{ l.url }}
+{% endfor %}
+- Email: `{{ profile.email.scrambled }}` with each letter in the wrong place. Letter i belongs at position order[i], counting from 0: `{{ profile.email.order }}`. Humans get a button that bubble-sorts this. You can manage.
+
+## Selected research
+
+{% for set, items in spotlights.items() %}
+{% for s in items %}
+- **{{ s.name }}** ({{ set }}): {{ s.tagline }}.{% for id in s.papers %} [{{ by_id[id].title }}]({{ paper_url(id) }}){% endfor %}
+
+{% endfor %}
+{% endfor %}
+
+## News
+
+{% for n in news %}
+- {{ n.date }} ({{ n.type }}): {{ n.source|paper_links }}
+{% endfor %}
+
+## Lab
+
+{{ profile.lab.name }}, the {{ profile.lab.long }} at Carnegie Mellon. {{ profile.lab.url }}
+
+PhD students:
+
+{% for s in staff %}
+- {{ s.name }}.{{ " " ~ s.url if s.url }}
+{% endfor %}
+
+## Papers
+
+{% for p in papers %}
+### {{ p.title }}
+
+- {{ p.catch }}{{ "" if p.catch[-1] in "?!" else "." }}
+- {{ p.authors }}
+- {{ "Preprint" if p.kind == "preprint" else venues[p.venue].name ~ (" (" ~ p.venue ~ ")" if p.kind in ("conference", "journal") and p.venue != venues[p.venue].name) }}, {{ p.year }}{{ ", " ~ p.track ~ (" track" if p.kind != "patent") if p.track }}{{ ". " ~ p.note if p.note }}
+- Topics: {{ p.tags | join(", ") }}
+{% if p.links %}
+- {% for k, v in p.links.items() %}[{{ k }}]({{ v }}){{ ", " if not loop.last }}{% endfor %}
+
+{% endif %}
+{% if p.summary %}
+
+{{ p.summary | trim }}
+{% endif %}
+
+{% endfor %}
+{% endautoescape %}

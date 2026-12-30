@@ -1,0 +1,183 @@
+{% set ICON = {"paper": "📜", "award": "🏅", "press": "🗞️", "release": "🌐", "talk": "🎤", "funding": "🎶", "people": "👋", "teaching": "🧑‍🏫", "service": "🛎️", "milestone": "🪑"} %}
+{% macro bubble(s) -%}
+<span class="bubble" aria-hidden="true">{% if s.photo %}<img src="people/{{ s.photo }}" alt="" width="96" height="96">{% else %}{{ s.initials }}{% endif %}</span>
+{%- endmacro %}
+{% macro news_list(items) %}
+<ul>
+  {% for n in items %}
+  <li>
+    <time datetime="{{ n.date }}">{% if loop.changed(n.month) %}{{ n.month }}{% endif %}</time>
+    <span class="icon" role="img" aria-label="{{ n.type }}">{{ ICON[n.type] }}</span>
+    <p>{{ n.html|safe }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ profile.name }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site }}/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ profile.name }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site }}/">
+<meta property="og:image" content="{{ site }}/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" href="/AGENTS.md" type="text/markdown" title="The same site, for agents">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{{ structured|safe }}</script>
+<script type="module" src="js/string/string.js"></script>
+<script type="module" src="js/papers.js"></script>
+<script type="module" src="js/spotlights.js"></script>
+<script type="module" src="js/agents.js"></script>
+<script defer src="js/scramble.js"></script>
+<script type="module" src="js/email.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="name">
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.goal }}</p>
+  </div>
+  <hr class="string">
+  <div class="row roles">
+    {% for r in profile.roles %}
+    <p><b>{{ r.title }}</b><br><a href="{{ r.url }}">{{ r.where }}</a><br>{{ r.unit }}</p>
+    {% endfor %}
+    <ul>
+      {% for l in profile.links %}
+      <li><a href="{{ l.url }}" rel="me">{{ l.get("label", l.name) }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="row about" aria-label="About">
+  <img src="people/{{ profile.photo }}" width="1000" height="1000" alt="{{ profile.name }}">
+  <div>
+    {% for para in profile.about_html %}
+    <p>{{ para|safe }}</p>
+    {% endfor %}
+    <p class="email" data-order="{{ profile.email.order|tojson }}"><span translate="no" aria-hidden="true">{{ profile.email.scrambled }}</span> <button type="button" aria-label="unscramble email address">unscramble</button></p>
+    <p>Not human? See <a href="/AGENTS.md">AGENTS.md</a>.</p>
+  </div>
+</section>
+
+<section class="row news">
+  <h2>News</h2>
+  <div>
+    {{ news_list(news_recent) }}
+    {% if news_older %}
+    <details>
+      <summary><span>More</span><span>Less</span></summary>
+      {{ news_list(news_older) }}
+    </details>
+    {% endif %}
+  </div>
+</section>
+
+<section class="row research">
+  <div>
+    <h2>Research</h2>
+    <fieldset>
+      <legend>Projects</legend>
+      <label><input type="radio" name="era" value="recent" checked><span>Recent</span></label>
+      <label><input type="radio" name="era" value="formative"><span>Formative</span></label>
+    </fieldset>
+  </div>
+  <div>
+    {% for era in ("recent", "formative") %}
+    <ul class="{{ era }}">
+      {% for s in spotlights[era] %}
+      <li>
+        <a class="spot" href="#{{ s.papers[0] }}">
+          <img src="spotlights/{{ s.animation }}.svg" width="640" height="400" alt="{{ s.alt }}">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.tagline }}</p>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row lab">
+  <h2>{{ profile.lab.name }}</h2>
+  <p><a href="{{ profile.lab.url }}">{{ profile.lab.long }}</a></p>
+  {# The lab as a score: the logo is the clef, and each PhD student is a note. #}
+  <div class="staff" style="--notes:{{ staff|length }}">
+    <a class="clef" href="{{ profile.lab.url }}" aria-label="{{ profile.lab.name }}, {{ profile.lab.long }}">{% include "gclef.svg" %}</a>
+    {% for s in staff %}
+    <a class="note" style="--step:{{ s.step }}"{% if s.url %} href="{{ s.url }}"{% endif %}>{{ bubble(s) }}<span class="who">{{ s.short }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row papers">
+  <div class="filters">
+    <h2>Papers</h2>
+    <div class="topics" role="group" aria-label="Filter by topic">
+      {% for t in tags %}<button type="button" data-topic="{{ t }}" aria-pressed="false">{{ t }}</button>
+      {% endfor %}
+    </div>
+    <div class="people" role="group" aria-label="Filter by student">
+      {% for s in people if s.in_filter %}<button type="button" data-person="{{ s.key }}" aria-pressed="false">{{ bubble(s) }}<span class="who">{{ s.short }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <ul>
+      {% for p in papers %}
+      <li class="paper" id="{{ p.id }}" data-topics="{{ p.tags|join(" ") }}" data-people="{{ p.people|map(attribute="key")|join(" ") }}">
+        {% if p.led_by %}
+        <div class="led">{% for s in p.led_by %}{{ bubble(s) }}{% endfor %}</div>
+        {% endif %}
+        <div class="what">
+          <h3>{{ p.catch|md }}</h3>
+          <p>{{ p.title|md }}</p>
+          <p class="authors">
+            {% for a in p.byline %}
+            {% set who %}{% if a.me %}<b>{{ a.name }}</b>{% elif a.person and a.person.url %}<a href="{{ a.person.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% endset %}
+            <span>{{ who }}{{ a.marks }}{{ "," if not loop.last }}</span>
+            {% endfor %}
+          </p>
+        </div>
+        <div class="where">
+          <p{% if p.kind != "preprint" %} class="venue"{% endif %}>{{ p.venue }} {{ p.year }}{% if p.track %}, {{ p.track }}{% endif %}{% if p.note %}. {{ p.note }}{% endif %}</p>
+          <p class="tags">{{ p.tags|join(", ") }}</p>
+          <div class="refs">
+            {% for k, url in p.links.items() %}
+            <a href="{{ url }}">{{ link_names[k] }}</a>
+            {% endfor %}
+            <a href="bib/{{ p.id }}.bib" download>BibTeX</a>
+            {% if p.summary %}
+            <button type="button" aria-expanded="true" aria-controls="{{ p.id }}-summary">Summary</button>
+            {% endif %}
+          </div>
+        </div>
+        {% if p.summary %}
+        <p class="summary" id="{{ p.id }}-summary">{{ p.summary|md }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="none"></p>
+    <p class="count" role="status"></p>
+    <nav class="pager" aria-label="Pages of papers"></nav>
+  </div>
+</section>
+</main>
+
+</body>
+</html>
