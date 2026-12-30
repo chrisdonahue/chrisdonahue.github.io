@@ -8,23 +8,19 @@
 # end:     the same, for when we stopped. Leave it out while they are active.
 # filter:  true gives them a button that filters the papers. Leave it out for no button.
 # photo:   a square picture in content/people/. Leave it out and they get their initials.
-# note:    where they sit on the staff, from E4 (bottom line) to F5 (top line). Only for active PhD students.
-#
-# Everything else follows from this and papers.yaml:
-#   on the staff          active PhD students
-#   picture by a paper    anyone here who is first or equal-first author, except collaborators
 
 # PhD students
-- {name: Irmak Bukey,       short: Irmak,     kind: phd,          active: true,  start: 2023,            filter: true, photo: irmak.jpg,    note: F4, url: "https://irmakbky.github.io"}
-- {name: Wayne Chi,         short: Wayne,     kind: phd,          active: true,  start: 2023,            filter: true, photo: wayne.jpg,    note: D5, url: "https://waynechi.com"}
-- {name: Yewon Kim,         short: Yewon,     kind: phd,          active: true,  start: 2024,            filter: true, photo: yewon.jpg,    note: G4, url: "https://yewon-kim.com"}
-- {name: Alexander Wang,    short: Alex,      kind: phd,          active: true,  start: 2023,            filter: true, photo: alex.jpg,     note: C5, url: "https://ayw0.github.io"}          # masters 2023-2024, then PhD
-- {name: Nathan Pruyne,     short: Nathan,    kind: phd,          active: true,  start: 2025,            filter: true, photo: nathan.jpg,   note: G4, url: "https://nathanpruyne.com"}
-- {name: Satvik Dixit,      short: Satvik,    kind: phd,          active: true,  start: 2024,            filter: true, photo: satvik.jpg,   note: E5, url: "https://satvik-dixit.github.io"}  # masters 2024-2025, PhD from 2026
+- {name: Irmak Bukey,       short: Irmak,     kind: phd,          active: true,  start: 2023,            filter: true, photo: irmak.jpg,    url: "https://irmakbky.github.io"}
+- {name: Wayne Chi,         short: Wayne,     kind: phd,          active: true,  start: 2023,            filter: true, photo: wayne.jpg,    url: "https://waynechi.com"}
+- {name: Yewon Kim,         short: Yewon,     kind: phd,          active: true,  start: 2024,            filter: true, photo: yewon.jpg,    url: "https://yewon-kim.com"}
+- {name: Alexander Wang,    short: Alex,      kind: phd,          active: true,  start: 2023,            filter: true, photo: alex.jpg,     url: "https://ayw0.github.io"}          # masters 2023-2024, then PhD
+- {name: Nathan Pruyne,     short: Nathan,    kind: phd,          active: true,  start: 2025,            filter: true, photo: nathan.jpg,   url: "https://nathanpruyne.com"}
+- {name: Satvik Dixit,      short: Satvik,    kind: phd,          active: true,  start: 2024,            filter: true, photo: satvik.jpg,   url: "https://satvik-dixit.github.io"}  # masters 2024-2025, PhD from 2026
 
 # Masters students, visitors and undergraduates
+- {name: Bill Wang,         short: Bill,      kind: masters,      active: true,  start: 2026}
 - {name: Lynn Ye,           short: Lynn,      kind: masters,      active: true,  start: 2025,                          photo: lynn.jpg,     url: "https://lynnzye.github.io"}
-- {name: Louis Bradshaw,    short: Louis,     kind: visitor,      active: false, start: 2025, end: 2026,               photo: louis.jpg,    url: "https://loubbrad.com"}
+- {name: Louis Bradshaw,    short: Louis,     kind: visitor,      active: true,  start: 2025,                          photo: louis.jpg,    url: "https://loubbrad.com"}
 - {name: Yichen Huang,      short: Will,      kind: visitor,      active: false, start: 2024, end: 2025, filter: true, photo: will.jpg,     url: "https://www.yichenwilliamhuang.com"}
 - {name: Shih-Lun Wu,       short: Shih-Lun,  kind: masters,      active: false, start: 2023, end: 2024, filter: true, photo: shih-lun.jpg, url: "https://slseanwu.github.io"}
 - {name: Xun Zhou,          short: Rick,      kind: masters,      active: false, start: 2024, end: 2024,               photo: rick.jpg}
