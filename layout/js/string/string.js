@@ -192,7 +192,7 @@ function start(hr) {
       let at = along(hand.x);
       if (!s.held) {
         // A fast pointer is on one side in one event and the other in the next, so find where it went through.
-        if (crosses) at = along(before.x + (hand.x - before.x) * y0 / (y0 - y));
+        if (crosses && !press) at = along(before.x + (hand.x - before.x) * y0 / (y0 - y));
         const since = performance.now() - s.ripped, wide = since < 2 * WILD ? PULL + GIVE : 0;             // while it swings that far it can be grabbed that far out
         if (!hand.firm && since < WILD) return;
         const lands = press ? hand.thumb || Math.abs(y) <= Math.max(white, wide) : crosses || Math.abs(y) <= box.height / 2;
@@ -246,16 +246,27 @@ function start(hr) {
     for (const s of segments) if (s.held && s.by === pointerId) pluck(s);
   }
 
+  function letGo(e) {
+    if (pulls(e)) feel({ ...hand(e), firm: true });              // it may have moved since we last heard
+    drop(e);
+  }
+  const pulls = e => segments.some(s => s.firm && s.by === e.pointerId);
+
   const hand = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, thumb: e.pointerType === 'touch', firm: e.buttons % 2 > 0 });       // the main button
   for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, sound.unlock, true);
   for (const type of ['pointerdown', 'pointermove']) addEventListener(type, e => {
-    if (e.pointerType !== 'touch') mouse = hand(e); else if (e.target !== strip) return;
-    feel(hand(e), type === 'pointerdown' && e.button === 0);
+    if (e.pointerType === 'touch' && e.target !== strip) return;
+    const press = type === 'pointerdown' && e.button === 0, now = hand(e);
+    now.firm ||= press;
+    // On a Mac, a move says whether the button is down by now, not whether it was down then. So when someone lets go, the last moves
+    // of the pull can come without a button and before the release. The first of them is the release, not a mouse passing by.
+    if (!now.firm && pulls(e)) letGo(e);
+    if (e.pointerType !== 'touch') mouse = now;
+    feel(now, press);
   });
   addEventListener('scroll', e => mouse && feel({ ...mouse, t: e.timeStamp }), { passive: true });          // the string can come to the mouse, too
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => {
-    if (type === 'pointerup' && segments.some(s => s.firm && s.by === e.pointerId)) feel({ ...hand(e), firm: true });          // it may have moved since we last heard
-    drop(e);
+    if (type === 'pointerup') letGo(e); else drop(e);
     if (mouse?.id === e.pointerId) feel(mouse = hand(e));
   });
   document.documentElement.addEventListener('pointerleave', e => { mouse = null; drop(e); });
@@ -298,7 +309,7 @@ function start(hr) {
   function add(string, node) {
     const dot = node.dot = document.createElement('div'), k = string.nodes.indexOf(node), [left, right] = [string.segments[k], string.segments[k + 1]];
     dot.setAttribute('aria-hidden', 'true');
-    dot.style.cssText = `position: absolute; width: 44px; height: 44px; margin: ${string.offset - 22}px -22px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize;
+    dot.style.cssText = `position: absolute; width: 44px; height: 44px; margin: ${string.offset - 22}px -22px; clip-path: circle(${matchMedia('(pointer: fine)').matches ? 12 : 22}px); touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize;
       background: radial-gradient(circle, ${(rule ?? look()).color} 6.5px, transparent 7.5px)`;
     hr.append(dot);
     place(node);
@@ -306,6 +317,7 @@ function start(hr) {
 
     let grab = null, heard = node.at;
     const hear = () => { if (heard !== (heard = node.at)) { strike(left, 9); strike(right, -9); } };        // both sides, so you know the interval
+    const loose = e => { if (grab !== null) { e.stopPropagation(); grab = null; hear(); } };
     dot.addEventListener('pointerdown', e => {
       if (e.button) return;                       // the main button, or a touch
       e.stopPropagation();                        // this hand has the node, not the string
@@ -314,7 +326,7 @@ function start(hr) {
       grab = e.clientX - dot.getBoundingClientRect().left - 22;
     });
     dot.addEventListener('pointermove', e => {
-      if (!(e.buttons % 2)) grab = null;          // a menu can swallow the release
+      if (!(e.buttons % 2)) loose(e);             // the release is late, or a menu swallowed it
       if (grab === null) return;
       e.stopPropagation();
       const box = hr.getBoundingClientRect(), free = clamp((e.clientX - grab - box.left) / box.width, .2, .8);
@@ -325,7 +337,7 @@ function start(hr) {
       for (const s of [left, right]) sound.tell(segments.indexOf(s), 'tune', pitch(s));
       if (snaps) hear(); else if (rule) see();
     });
-    for (const type of ['pointerup', 'pointercancel']) dot.addEventListener(type, e => { if (grab !== null) { e.stopPropagation(); grab = null; hear(); } });
+    for (const type of ['pointerup', 'pointercancel']) dot.addEventListener(type, loose);
   }
 }
 
