@@ -5,7 +5,7 @@
 | Sound | What it is | Where it comes from |
 |---|---|---|
 | `arena` | Two answers to one prompt. The listener chose B, and so does TuneJury (75%), both from the full 30-second clips | [Music Arena dataset](https://huggingface.co/datasets/music-arena/music-arena-dataset), battle `1bd0f7b6-9ab3-4e02-919c-02a770862ac1`. A is MusicGen Medium, from 18.692 s. B is Lyria 3 Clip, from 18.165 s. The scores are in the [TuneJury repository](https://github.com/yonghyunk1m/TuneJury) |
-| `decomposer` | The three lines of code in the picture, with Strudel's default sound and tempo, rebalanced and softened, and the last chord left to ring | [Strudel](https://strudel.cc), rendered by `strudel/decomposer.html` |
+| `decomposer` | The three lines of code in the picture, with Strudel's default sound and tempo, rebalanced and softened, and the last chord left to ring. The second time, each line is silent until it starts being typed | [Strudel](https://strudel.cc), rendered by `strudel/decomposer.html` |
 | `interaction` | Mouse clicks and a pocket calculator | Made in code |
 | `piano-genie` | The keys that light up | [Strudel](https://strudel.cc)'s piano, rendered by `strudel/piano-genie.html` |
 | `wavegan` | One second of a real bird, then one second from the model | [WaveGAN sound examples](https://chrisdonahue.com/wavegan_examples/), bird vocalizations: "Real data" 25 of 50, "WaveGAN" 34 of 50 |

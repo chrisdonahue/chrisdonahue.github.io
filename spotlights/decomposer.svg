@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"><title>A piano roll above the three short lines of Strudel code that play it.</title>
 <style>
-  /* Plain MIDI notes play once. Then they play again, and one voice at a time gets its color and its line of code.
+  /* Plain MIDI notes play once. Then they play again, and one voice at a time gets its color, its line of code and its sound.
      In time with the sound, which is this code in Strudel at its usual tempo: the music starts at 4%, a cycle is 2 seconds (21.05%),
      and the roll holds two. The playhead starts over at 46.11% and is done at 88.21%. */
   svg { --len: 9.5s }
