@@ -1,0 +1,47 @@
+# Who I am. Everything here is public.
+
+name: Chris Donahue
+photo: chris.jpg            # in content/people/
+goal: Empowering human creativity with AI.
+values: [fast, smart, fun]
+
+roles:
+  - title: Dannenberg Assistant Professor
+    where: Carnegie Mellon University
+    unit: Computer Science Department
+    url: https://csd.cmu.edu
+    since: 2023
+  - title: Research Scientist
+    where: Google DeepMind
+    unit: Magenta
+    url: https://magenta.withgoogle.com
+    since: 2022
+
+before:
+  - {title: Postdoc, where: Stanford, since: 2019, until: 2022}
+  - {title: PhD in music, where: UC San Diego, since: 2014, until: 2019}
+
+# The lab section. Its members are in people.yaml.
+lab:
+  name: G-CLef
+  long: Generative Creativity Lab
+  url: https://gclef-cmu.org
+
+# The longer overview. Markdown.
+about: |
+  I make AI that people can play. My lab at Carnegie Mellon, [G-CLef](https://gclef-cmu.org), builds generative models of music and puts them in musicians' hands.
+
+  The Flaming Lips [played one of them](https://magenta.tensorflow.org/fruitgenie) on a bowl of fruit. [Beat Sage](https://beatsage.com) has turned songs into Beat Saber levels millions of times. [Hookpad Aria](https://www.hooktheory.com/hookpad/aria) writes alongside thousands of songwriters.
+
+  Before CMU I was a postdoc at Stanford with [Percy Liang](https://cs.stanford.edu/~pliang/), and did a PhD in music at UC San Diego with [Miller Puckette](https://msp.ucsd.edu/) and [Julian McAuley](https://cseweb.ucsd.edu/~jmcauley/).
+
+links:
+  - {name: Lab, label: G-CLef, url: "https://gclef-cmu.org"}
+  - {name: Google Scholar, url: "https://scholar.google.com/citations?user=MgzHAPQAAAAJ"}
+  - {name: GitHub, url: "https://github.com/chrisdonahue"}
+  - {name: X, url: "https://x.com/chrisdonahuey"}
+
+# Scrambled on purpose, for scramble.js. The plain address never appears in this repo.
+email:
+  scrambled: "nmhadd.euccsuihouer@"
+  order: [7, 14, 9, 8, 18, 5, 16, 11, 10, 13, 0, 4, 19, 3, 1, 6, 15, 17, 2, 12]

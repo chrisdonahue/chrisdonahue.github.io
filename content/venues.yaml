@@ -1,0 +1,32 @@
+# Short name -> how it's written out in BibTeX and AGENTS.md. kind: conference | journal | workshop | thesis | patent
+CHI:         {kind: conference, name: ACM CHI Conference on Human Factors in Computing Systems}
+UIST:        {kind: conference, name: ACM Symposium on User Interface Software and Technology}
+IUI:         {kind: conference, name: ACM Conference on Intelligent User Interfaces}
+ICLR:        {kind: conference, name: International Conference on Learning Representations}
+ICML:        {kind: conference, name: International Conference on Machine Learning}
+NeurIPS:     {kind: conference, name: Advances in Neural Information Processing Systems}
+COLM:        {kind: conference, name: Conference on Language Modeling}
+ACL:         {kind: conference, name: Annual Meeting of the Association for Computational Linguistics}
+ISMIR:       {kind: conference, name: International Society for Music Information Retrieval Conference}
+ICASSP:      {kind: conference, name: "IEEE International Conference on Acoustics, Speech, and Signal Processing"}
+INTERSPEECH: {kind: conference, name: INTERSPEECH}
+TMLR:        {kind: journal,    name: Transactions on Machine Learning Research}
+NAACL:       {kind: conference, name: "Conference of the North American Chapter of the Association for Computational Linguistics"}
+AAAI:        {kind: conference, name: AAAI Conference on Artificial Intelligence}
+ICME:        {kind: conference, name: IEEE International Conference on Multimedia and Expo}
+WASPAA:      {kind: conference, name: IEEE Workshop on Applications of Signal Processing to Audio and Acoustics}
+ICMC:        {kind: conference, name: International Computer Music Conference}
+TASLP:       {kind: journal,    name: "IEEE/ACM Transactions on Audio, Speech, and Language Processing"}
+JASA:        {kind: journal,    name: The Journal of the Acoustical Society of America}
+
+NeurIPS Workshop: {kind: workshop, name: NeurIPS Workshops}
+ISMIR LBD:        {kind: workshop, name: ISMIR Late-Breaking Demo Session}
+NAACL SRW:        {kind: workshop, name: NAACL Student Research Workshop}
+NAACL Demos:      {kind: workshop, name: NAACL System Demonstrations}
+HCMIR:            {kind: workshop, name: Workshop on Human-Centric Music Information Retrieval}
+RenCon:           {kind: workshop, name: "RenCon, Expressive Performance Rendering Competition"}
+
+PhD Thesis: {kind: thesis, name: "PhD thesis, University of California San Diego"}
+MA Thesis:  {kind: thesis, name: "Master's thesis, University of California San Diego"}
+BS Thesis:  {kind: thesis, name: "Undergraduate thesis, The University of Texas at Austin"}
+US Patent Application: {kind: patent, name: US Patent Application}

@@ -1,0 +1,29 @@
+# Students and mentees, one line each. The order here is the order on the page.
+#
+# name:    exactly as it appears on papers. That is the only thing that connects a person to their papers.
+# short:   what the page calls them
+# kind:    phd, masters, visitor, or undergrad
+# active:  true while they work with me, false once they've moved on
+# photo:   a square picture in content/people/. Leave it out and they get their initials.
+# note:    where they sit on the staff, from E4 (bottom line) to F5 (top line). Only for active PhD students.
+#
+# Everything else follows from this and papers.yaml:
+#   on the staff          active PhD students
+#   in the paper filter   active PhD students, and anyone with two or more papers (filter: false keeps someone out)
+#   picture by a paper    anyone here who is first or equal-first author
+
+- {name: Irmak Bukey,       short: Irmak,     kind: phd,       active: true,  photo: irmak.jpg,    note: F4, url: "https://irmakbky.github.io"}
+- {name: Wayne Chi,         short: Wayne,     kind: phd,       active: true,  photo: wayne.jpg,    note: D5, url: "https://waynechi.com"}
+- {name: Yewon Kim,         short: Yewon,     kind: phd,       active: true,  photo: yewon.jpg,    note: G4, url: "https://yewon-kim.com"}
+- {name: Alexander Wang,    short: Alex,      kind: phd,       active: true,  photo: alex.jpg,     note: C5, url: "https://ayw0.github.io"}
+- {name: Nathan Pruyne,     short: Nathan,    kind: phd,       active: true,  photo: nathan.jpg,   note: G4, url: "https://nathanpruyne.com"}
+- {name: Satvik Dixit,      short: Satvik,    kind: phd,       active: true,  photo: satvik.jpg,   note: E5, url: "https://satvik-dixit.github.io"}
+
+- {name: Lynn Ye,           short: Lynn,      kind: masters,   active: true,  photo: lynn.jpg,     url: "https://lynnzye.github.io", filter: false}
+
+- {name: Louis Bradshaw,    short: Louis,     kind: visitor,   active: false, photo: louis.jpg,    url: "https://loubbrad.com"}
+- {name: Yichen Huang,      short: Will,      kind: visitor,   active: false, photo: will.jpg,     url: "https://www.yichenwilliamhuang.com"}
+- {name: Shih-Lun Wu,       short: Shih-Lun,  kind: masters,   active: false, photo: shih-lun.jpg, url: "https://slseanwu.github.io"}
+- {name: Xun Zhou,          short: Rick,      kind: masters,   active: false, photo: rick.jpg}
+- {name: Rodrigo Castellon, short: Rodrigo,   kind: undergrad, active: false}
+- {name: Alexander Iyabor,  short: Alexander, kind: undergrad, active: false}

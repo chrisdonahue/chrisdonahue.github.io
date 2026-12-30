@@ -1,0 +1,30 @@
+# The Research section. Order here is order on the page.
+# `papers` are ids from papers.yaml. `animation` names a file in spotlights/.
+
+recent:
+  - name: Music Arena / TuneJury
+    tagline: Reward modeling for music generation
+    papers: [music-arena, tunejury]
+    animation: arena
+  - name: Decomposer
+    tagline: Post-training for music decompilation
+    papers: [decomposer]
+    animation: decomposer
+  - name: Interaction-as-a-Judge
+    tagline: Computer use agents for self-refinement
+    papers: [interaction-as-a-judge]
+    animation: interaction
+
+formative:
+  - name: WaveGAN
+    tagline: First non-autoregressive audio generation with ML
+    papers: [wavegan]
+    animation: wavegan
+  - name: Piano Genie
+    tagline: Guitar Hero but in reverse
+    papers: [piano-genie]
+    animation: piano-genie
+  - name: Infilling by language modeling
+    tagline: Incorporated into industry LLM pre-training procedures
+    papers: [ilm]
+    animation: ilm
