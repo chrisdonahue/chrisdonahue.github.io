@@ -40,7 +40,7 @@
 <header>
   <div class="name">
     <h1>{{ profile.name }}</h1>
-    <p>{{ profile.goal }}</p>
+    <p>{{ profile.goal|e|replace("human", "<em>human</em>"|safe) }}</p>
   </div>
   <hr class="string">
   <div class="row roles">

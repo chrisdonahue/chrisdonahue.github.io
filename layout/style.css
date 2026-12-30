@@ -19,6 +19,7 @@ legend, .count { position: absolute; clip-path: inset(50%); }
 b, h1, h2, h3 { font-weight: 600; }
 h1, .name p { font-size: var(--l); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 .name p { font-size: calc(var(--l) * .82); margin-top: .22em; }
+.name em { font-style: normal; text-decoration: underline 2px; text-underline-offset: .14em; }        /* black and as thick as the line below, so it is not a link */
 h2 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
 h3 { font-size: inherit; text-wrap: balance; }
 .paper h3 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
