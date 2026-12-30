@@ -1,30 +1,43 @@
-# The Research section. Order here is order on the page.
-# `papers` are ids from papers.yaml. `animation` names a file in spotlights/.
+# The projects in the Research section. The order here is the order on the page.
+#
+# name:       what the page calls it
+# tagline:    a short noun phrase
+# era:        recent or formative
+# papers:     ids from papers.yaml
+# animation:  the name of a file in spotlights/
 
-recent:
-  - name: Music Arena / TuneJury
-    tagline: Reward modeling for music generation
-    papers: [music-arena, tunejury]
-    animation: arena
-  - name: Decomposer
-    tagline: Post-training for music decompilation
-    papers: [decomposer]
-    animation: decomposer
-  - name: Interaction-as-a-Judge
-    tagline: Computer use agents for self-refinement
-    papers: [interaction-as-a-judge]
-    animation: interaction
+- name: Music Arena / TuneJury
+  tagline: Reward modeling for music generation
+  era: recent
+  papers: [music-arena, tunejury]
+  animation: arena
 
-formative:
-  - name: WaveGAN
-    tagline: First non-autoregressive audio generation with ML
-    papers: [wavegan]
-    animation: wavegan
-  - name: Piano Genie
-    tagline: Guitar Hero but in reverse
-    papers: [piano-genie]
-    animation: piano-genie
-  - name: Infilling by language modeling
-    tagline: Incorporated into industry LLM pre-training procedures
-    papers: [ilm]
-    animation: ilm
+- name: Decomposer
+  tagline: Post-training for music decompilation
+  era: recent
+  papers: [decomposer]
+  animation: decomposer
+
+- name: Interaction-as-a-Judge
+  tagline: Computer use agents for self-refinement
+  era: recent
+  papers: [interaction-as-a-judge]
+  animation: interaction
+
+- name: WaveGAN
+  tagline: First non-autoregressive audio generation with ML
+  era: formative
+  papers: [wavegan]
+  animation: wavegan
+
+- name: Piano Genie
+  tagline: Guitar Hero but in reverse
+  era: formative
+  papers: [piano-genie]
+  animation: piano-genie
+
+- name: Infilling by language modeling
+  tagline: Incorporated into industry LLM pre-training procedures
+  era: formative
+  papers: [ilm]
+  animation: ilm

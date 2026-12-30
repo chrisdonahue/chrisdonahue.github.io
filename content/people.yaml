@@ -1,4 +1,4 @@
-# Everyone I have mentored, one line each. The order here is the order on the page.
+# Everyone I have mentored. The order here is the order on the page.
 #
 # name:    exactly as it appears on papers. That is the only thing that connects a person to their papers.
 # short:   what the page calls them
@@ -10,29 +10,179 @@
 # photo:   a square picture in content/people/. Leave it out and they get their initials.
 
 # PhD students
-- {name: Irmak Bukey,       short: Irmak,     kind: phd,          active: true,  start: 2023,            filter: true, photo: irmak.jpg,    url: "https://irmakbky.github.io"}
-- {name: Wayne Chi,         short: Wayne,     kind: phd,          active: true,  start: 2023,            filter: true, photo: wayne.jpg,    url: "https://waynechi.com"}
-- {name: Yewon Kim,         short: Yewon,     kind: phd,          active: true,  start: 2024,            filter: true, photo: yewon.jpg,    url: "https://yewon-kim.com"}
-- {name: Alexander Wang,    short: Alex,      kind: phd,          active: true,  start: 2023,            filter: true, photo: alex.jpg,     url: "https://ayw0.github.io"}          # masters 2023-2024, then PhD
-- {name: Nathan Pruyne,     short: Nathan,    kind: phd,          active: true,  start: 2025,            filter: true, photo: nathan.jpg,   url: "https://nathanpruyne.com"}
-- {name: Satvik Dixit,      short: Satvik,    kind: phd,          active: true,  start: 2024,            filter: true, photo: satvik.jpg,   url: "https://satvik-dixit.github.io"}  # masters 2024-2025, PhD from 2026
+
+- name: Irmak Bukey
+  short: Irmak
+  kind: phd
+  active: true
+  start: 2023
+  filter: true
+  photo: irmak.jpg
+  url: https://irmakbky.github.io
+
+- name: Wayne Chi
+  short: Wayne
+  kind: phd
+  active: true
+  start: 2023
+  filter: true
+  photo: wayne.jpg
+  url: https://waynechi.com
+
+- name: Yewon Kim
+  short: Yewon
+  kind: phd
+  active: true
+  start: 2024
+  filter: true
+  photo: yewon.jpg
+  url: https://yewon-kim.com
+
+- name: Alexander Wang
+  short: Alex
+  kind: phd
+  active: true
+  start: 2023  # masters 2023-2024, then PhD
+  filter: true
+  photo: alex.jpg
+  url: https://ayw0.github.io
+
+- name: Nathan Pruyne
+  short: Nathan
+  kind: phd
+  active: true
+  start: 2025
+  filter: true
+  photo: nathan.jpg
+  url: https://nathanpruyne.com
+
+- name: Satvik Dixit
+  short: Satvik
+  kind: phd
+  active: true
+  start: 2024  # masters 2024-2025, PhD from 2026
+  filter: true
+  photo: satvik.jpg
+  url: https://satvik-dixit.github.io
 
 # Masters students, visitors and undergraduates
-- {name: Bill Wang,         short: Bill,      kind: masters,      active: true,  start: 2026}
-- {name: Lynn Ye,           short: Lynn,      kind: masters,      active: true,  start: 2025,                          photo: lynn.jpg,     url: "https://lynnzye.github.io"}
-- {name: Louis Bradshaw,    short: Louis,     kind: visitor,      active: true,  start: 2025,                          photo: louis.jpg,    url: "https://loubbrad.com"}
-- {name: Yichen Huang,      short: Will,      kind: visitor,      active: false, start: 2024, end: 2025, filter: true, photo: will.jpg,     url: "https://www.yichenwilliamhuang.com"}
-- {name: Shih-Lun Wu,       short: Shih-Lun,  kind: masters,      active: false, start: 2023, end: 2024, filter: true, photo: shih-lun.jpg, url: "https://slseanwu.github.io"}
-- {name: Xun Zhou,          short: Rick,      kind: masters,      active: false, start: 2024, end: 2024,               photo: rick.jpg}
-- {name: Rodrigo Castellon, short: Rodrigo,   kind: undergrad,    active: false, start: 2020, end: 2021, filter: true}
-- {name: Alexander Iyabor,  short: Alexander, kind: undergrad,    active: false, start: 2020, end: 2020}
+
+- name: Bill Wang
+  short: Bill
+  kind: masters
+  active: true
+  start: 2026
+
+- name: Lynn Ye
+  short: Lynn
+  kind: masters
+  active: true
+  start: 2025
+  photo: lynn.jpg
+  url: https://lynnzye.github.io
+
+- name: Louis Bradshaw
+  short: Louis
+  kind: visitor
+  active: true
+  start: 2025
+  photo: louis.jpg
+  url: https://loubbrad.com
+
+- name: Yichen Huang
+  short: Will
+  kind: visitor
+  active: false
+  start: 2024
+  end: 2025
+  filter: true
+  photo: will.jpg
+  url: https://www.yichenwilliamhuang.com
+
+- name: Shih-Lun Wu
+  short: Shih-Lun
+  kind: masters
+  active: false
+  start: 2023
+  end: 2024
+  filter: true
+  photo: shih-lun.jpg
+  url: https://slseanwu.github.io
+
+- name: Xun Zhou
+  short: Rick
+  kind: masters
+  active: false
+  start: 2024
+  end: 2024
+  photo: rick.jpg
+
+- name: Rodrigo Castellon
+  short: Rodrigo
+  kind: undergrad
+  active: false
+  start: 2020
+  end: 2021
+  filter: true
+
+- name: Alexander Iyabor
+  short: Alexander
+  kind: undergrad
+  active: false
+  start: 2020
+  end: 2020
 
 # "Other junior collaborators" on the CV
-- {name: Yonghyun Kim,      short: Yonghyun,  kind: collaborator, active: true,  start: 2025}
-- {name: Zachary Novack,    short: Zachary,   kind: collaborator, active: true,  start: 2025}
-- {name: Benjamin Stoler,   short: Ben,       kind: collaborator, active: false,  start: 2025, end: 2026}
-- {name: Phillip Long,      short: Phillip,   kind: collaborator, active: false,  start: 2025, end: 2026}
-- {name: Junwei Deng,       short: Junwei,    kind: collaborator, active: true,  start: 2025}
-- {name: Valerie Chen,      short: Valerie,   kind: collaborator, active: false,  start: 2024, end: 2026}
-- {name: Michael Feffer,    short: Michael F, kind: collaborator, active: false,  start: 2022, end: 2026}
-- {name: Michael Freeman,   short: Michael,   kind: collaborator, active: false, start: 2024, end: 2025}
+
+- name: Yonghyun Kim
+  short: Yonghyun
+  kind: collaborator
+  active: true
+  start: 2025
+
+- name: Zachary Novack
+  short: Zachary
+  kind: collaborator
+  active: true
+  start: 2025
+
+- name: Benjamin Stoler
+  short: Ben
+  kind: collaborator
+  active: false
+  start: 2025
+  end: 2026
+
+- name: Phillip Long
+  short: Phillip
+  kind: collaborator
+  active: false
+  start: 2025
+  end: 2026
+
+- name: Junwei Deng
+  short: Junwei
+  kind: collaborator
+  active: true
+  start: 2025
+
+- name: Valerie Chen
+  short: Valerie
+  kind: collaborator
+  active: false
+  start: 2024
+  end: 2026
+
+- name: Michael Feffer
+  short: Michael F
+  kind: collaborator
+  active: false
+  start: 2022
+  end: 2026
+
+- name: Michael Freeman
+  short: Michael
+  kind: collaborator
+  active: false
+  start: 2024
+  end: 2025

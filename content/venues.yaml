@@ -1,116 +1,117 @@
-# Every venue, under the short name the page shows and papers.yaml uses.
+# Every venue. The order here doesn't matter.
 #
+# short:       what the page shows and papers.yaml uses
 # name:        the full name, for BibTeX and AGENTS.md
 # type:        conference, journal, or workshop
 # acceptance:  by year, filled in by hand as numbers turn up. Nothing shows it yet.
 #
-# XYZ:
+# - short: XYZ
 #   name: Conference on XYZ
 #   type: conference
 #   acceptance:
 #     2002: {submissions: 200, accepted: 50}
 #     2001: {rate: 25%}
 
-CHI:
+- short: CHI
   name: ACM CHI Conference on Human Factors in Computing Systems
   type: conference
 
-UIST:
+- short: UIST
   name: ACM Symposium on User Interface Software and Technology
   type: conference
 
-IUI:
+- short: IUI
   name: ACM Conference on Intelligent User Interfaces
   type: conference
 
-ICLR:
+- short: ICLR
   name: International Conference on Learning Representations
   type: conference
 
-ICML:
+- short: ICML
   name: International Conference on Machine Learning
   type: conference
 
-NeurIPS:
+- short: NeurIPS
   name: Advances in Neural Information Processing Systems
   type: conference
 
-COLM:
+- short: COLM
   name: Conference on Language Modeling
   type: conference
 
-AAAI:
+- short: AAAI
   name: AAAI Conference on Artificial Intelligence
   type: conference
 
-ACL:
+- short: ACL
   name: Annual Meeting of the Association for Computational Linguistics
   type: conference
 
-NAACL:
+- short: NAACL
   name: Conference of the North American Chapter of the Association for Computational Linguistics
   type: conference
 
-ISMIR:
+- short: ISMIR
   name: International Society for Music Information Retrieval Conference
   type: conference
 
-ICASSP:
+- short: ICASSP
   name: IEEE International Conference on Acoustics, Speech, and Signal Processing
   type: conference
 
-INTERSPEECH:
+- short: INTERSPEECH
   name: INTERSPEECH
   type: conference
 
-ICME:
+- short: ICME
   name: IEEE International Conference on Multimedia and Expo
   type: conference
 
-WASPAA:
+- short: WASPAA
   name: IEEE Workshop on Applications of Signal Processing to Audio and Acoustics
   type: conference
 
-ICMC:
+- short: ICMC
   name: International Computer Music Conference
   type: conference
 
-TMLR:
+- short: TMLR
   name: Transactions on Machine Learning Research
   type: journal
 
-TASLP:
+- short: TASLP
   name: IEEE/ACM Transactions on Audio, Speech, and Language Processing
   type: journal
 
-ISMIR LBD:
+- short: ISMIR LBD
   name: ISMIR Late-Breaking Demo Session
   type: workshop
 
-NAACL SRW:
+- short: NAACL SRW
   name: NAACL Student Research Workshop
   type: workshop
 
-NAACL Demos:
+- short: NAACL Demos
   name: NAACL System Demonstrations
   type: conference
 
-HCMIR:
+- short: HCMIR
   name: Workshop on Human-Centric Music Information Retrieval
   type: workshop
 
-NeurIPS Audio Imagination Workshop:
+- short: NeurIPS Audio Imagination Workshop
   name: "NeurIPS Workshop on Audio Imagination: AI-Driven Speech, Music, and Sound Generation"
   type: workshop
 
-NeurIPS Open-World Agents Workshop:
+- short: NeurIPS Open-World Agents Workshop
   name: NeurIPS Workshop on Open-World Agents
   type: workshop
 
-NeurIPS Cultures in AI Workshop:
+- short: NeurIPS Cultures in AI Workshop
   name: NeurIPS Workshop on Cultures in AI/AI in Culture
   type: workshop
 
-NeurIPS ML for Creativity and Design Workshop:
+- short: NeurIPS ML for Creativity and Design Workshop
   name: NeurIPS Workshop on Machine Learning for Creativity and Design
   type: workshop

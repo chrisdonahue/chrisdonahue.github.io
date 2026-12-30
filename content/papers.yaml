@@ -15,7 +15,7 @@
 #   venue      a name from venues.yaml, which also says if it's a conference, journal or workshop
 #   submitted  the paper deadline. For a journal, the day it was submitted
 #   honor      "Oral", "Best Paper"
-# links:     pdf for every paper, a direct link to the file. For arXiv it is https://arxiv.org/pdf/ and the id.
+# links:     one per line. pdf for every paper, a direct link to the file. For arXiv it is https://arxiv.org/pdf/ and the id.
 #            Then any of paper, project, demo, code, data, model, video, slides, poster, blog. The link to the arXiv page is made for you.
 # hide: true    keeps the paper off the site
 
@@ -26,7 +26,12 @@
   tags: [AI]
   preprint: {arxiv: "2610.17895", date: 2026-10-13}
   published: {venue: ICLR, year: 2027, submitted: 2026-09-25}
-  links: {pdf: "https://arxiv.org/pdf/2610.17895", project: "https://interaction-judge.github.io/", data: "https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences", video: "https://www.youtube.com/watch?v=lu--lrbznOk", blog: "https://arena.ai/blog/interaction-as-a-judge"}
+  links:
+    pdf: https://arxiv.org/pdf/2610.17895
+    project: https://interaction-judge.github.io/
+    data: https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences
+    video: https://www.youtube.com/watch?v=lu--lrbznOk
+    blog: https://arena.ai/blog/interaction-as-a-judge
   summary: >
     Computer-use agents click through generated apps the way a person would, instead of only reading the code. That predicts human preferences better, and the feedback improves the apps themselves.
 
@@ -37,7 +42,14 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2607.01849", date: 2026-07-02}
   published: {venue: ICLR, year: 2027, submitted: 2026-09-25}
-  links: {pdf: "https://arxiv.org/pdf/2607.01849", project: "https://yewon-kim.com/decomposer", demo: "https://huggingface.co/spaces/haiyewon/decomposer-demo", code: "https://github.com/elianakim/Decomposer", data: "https://huggingface.co/datasets/haiyewon/Strudel-Synth", model: "https://huggingface.co/haiyewon/Decomposer-Qwen3-8B", blog: "https://yewon-kim.com/blog/what-a-fool-believes/"}
+  links:
+    pdf: https://arxiv.org/pdf/2607.01849
+    project: https://yewon-kim.com/decomposer
+    demo: https://huggingface.co/spaces/haiyewon/decomposer-demo
+    code: https://github.com/elianakim/Decomposer
+    data: https://huggingface.co/datasets/haiyewon/Strudel-Synth
+    model: https://huggingface.co/haiyewon/Decomposer-Qwen3-8B
+    blog: https://yewon-kim.com/blog/what-a-fool-believes/
   summary: >
     Recovers a readable, editable Strudel program from a MIDI file. Trained first on synthetic pairs, then post-trained with reinforcement learning that rewards both faithful playback and code a person would want to read.
 
@@ -47,7 +59,9 @@
   gist: Notate a score as you play piano
   tags: [MIR, AI]
   preprint: {arxiv: "2611.38049", date: 2026-11-25}
-  links: {pdf: "https://arxiv.org/pdf/2611.38049", demo: "https://lynnzye.github.io/OPM2S-demo/"}
+  links:
+    pdf: https://arxiv.org/pdf/2611.38049
+    demo: https://lynnzye.github.io/OPM2S-demo/
   summary: >
     Updates a written score after every note a pianist plays, with no lookahead and 1.75 ms average latency on consumer hardware. A slower offline model teaches the online one, then cleans up behind it.
 
@@ -57,7 +71,11 @@
   gist: Notate sheet music in real time as you play piano
   tags: [MIR, HCI]
   published: {venue: NeurIPS, year: 2026, track: Creative AI, submitted: 2026-08-10}
-  links: {pdf: "https://openreview.net/pdf?id=O9ZOnF0ABH", demo: "https://gclef-cmu.org/musicquill", code: "https://github.com/lynnzYe/MusicQuill", model: "https://huggingface.co/Kuronos/MusicQuill"}
+  links:
+    pdf: https://openreview.net/pdf?id=O9ZOnF0ABH
+    demo: https://gclef-cmu.org/musicquill
+    code: https://github.com/lynnzYe/MusicQuill
+    model: https://huggingface.co/Kuronos/MusicQuill
   summary: >
     Shows a live performance as an engraved score in the browser. A beat tracker writes provisional notation right away, and a slower model revises earlier measures once it has heard more.
 
@@ -67,7 +85,11 @@
   gist: AI that can read your Logic project
   tags: [MIR, HCI]
   published: {venue: ISMIR LBD, year: 2026, submitted: 2026-09-25}
-  links: {pdf: "https://drive.google.com/uc?export=download&id=1TuFeA60m53QsnCguxIikukAcX0G27kWr", code: "https://github.com/terryTM/amt-logic-companion", video: "https://youtu.be/On28Ucru95s", poster: "https://drive.google.com/uc?export=download&id=1rLSu_aT0h83AL4DNLYVDIbuDvoz2N4Yk"}
+  links:
+    pdf: https://drive.google.com/uc?export=download&id=1TuFeA60m53QsnCguxIikukAcX0G27kWr
+    code: https://github.com/terryTM/amt-logic-companion
+    video: https://youtu.be/On28Ucru95s
+    poster: https://drive.google.com/uc?export=download&id=1rLSu_aT0h83AL4DNLYVDIbuDvoz2N4Yk
   summary: >
     Recovers the notes and tracks inside a saved Logic Pro project, then uses them to generate a new MIDI part that can be dragged back into the session.
 
@@ -77,7 +99,10 @@
   gist: Do language models learn anything from piano lessons?
   tags: [MIR, AI]
   preprint: {arxiv: "2611.03839", date: 2026-11-02}
-  links: {pdf: "https://arxiv.org/pdf/2611.03839", project: "https://gclef-cmu.org/pianobench/", data: "https://huggingface.co/datasets/gclef-cmu/pianobench"}
+  links:
+    pdf: https://arxiv.org/pdf/2611.03839
+    project: https://gclef-cmu.org/pianobench/
+    data: https://huggingface.co/datasets/gclef-cmu/pianobench
   summary: >
     A benchmark built from 20,000 hours of instructional piano videos. Models reason well about music written out as text, but perform dramatically worse when they have to listen.
 
@@ -87,7 +112,8 @@
   gist: Learn to transcribe a song first, then learn to make it a game
   tags: [MIR, AI]
   preprint: {arxiv: "2610.14955", date: 2026-10-10}
-  links: {pdf: "https://arxiv.org/pdf/2610.14955"}
+  links:
+    pdf: https://arxiv.org/pdf/2610.14955
   summary: >
     Freezes a model trained to transcribe music and teaches a small decoder to write rhythm game charts on top of it. That matches human charts better than training from scratch, and transfer between games depends on charting style.
 
@@ -98,7 +124,10 @@
   tags: [HCI]
   preprint: {arxiv: "2608.19350", date: 2026-08-19}
   published: {venue: UIST, year: 2026, submitted: 2026-03-31}
-  links: {pdf: "https://arxiv.org/pdf/2608.19350", project: "https://augmented-perception.org/publications/2026-multiverse.html", video: "https://www.youtube.com/watch?v=oLWrkpCfTG8"}
+  links:
+    pdf: https://arxiv.org/pdf/2608.19350
+    project: https://augmented-perception.org/publications/2026-multiverse.html
+    video: https://www.youtube.com/watch?v=oLWrkpCfTG8
   summary: >
     Lets songwriters steer how their lyrics adapt to each listener. In a study with 10 songwriters, it gave them more control than general-purpose AI prompting.
 
@@ -109,7 +138,10 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2607.10023", date: 2026-07-10}
   published: {venue: ISMIR, year: 2026, submitted: 2026-04-27}
-  links: {pdf: "https://arxiv.org/pdf/2607.10023", project: "https://irmakbky.github.io/fusili/", code: "https://github.com/irmakbky/fusili"}
+  links:
+    pdf: https://arxiv.org/pdf/2607.10023
+    project: https://irmakbky.github.io/fusili/
+    code: https://github.com/irmakbky/fusili
   summary: >
     Introduces FuSiLi, which matches moments in a recording to places on a page of sheet music. It only needs to be told which recording goes with which page.
 
@@ -119,7 +151,10 @@
   gist: Pop songs are still hard to transcribe
   tags: [MIR]
   preprint: {arxiv: "2607.08756", date: 2026-07-09}
-  links: {pdf: "https://arxiv.org/pdf/2607.08756", project: "https://gclef-cmu.org/multtipop", data: "https://huggingface.co/datasets/gclef-cmu/multtipop"}
+  links:
+    pdf: https://arxiv.org/pdf/2607.08756
+    project: https://gclef-cmu.org/multtipop
+    data: https://huggingface.co/datasets/gclef-cmu/multtipop
   summary: >
     572 pop song segments from the 1930s to the 2000s, each aligned to multitrack MIDI. The best transcription model gets 29% of the notes right (onset F1).
 
@@ -129,7 +164,8 @@
   gist: How should AI music pay the musicians it learned from?
   tags: [Society, AI]
   preprint: {arxiv: "2607.00641", date: 2026-07-01}
-  links: {pdf: "https://arxiv.org/pdf/2607.00641"}
+  links:
+    pdf: https://arxiv.org/pdf/2607.00641
   summary: >
     A payment rule for creators whose catalogs train generative models. It accounts for how trustworthy the attribution score is, which decides whether royalties or a flat license is the better deal.
 
@@ -140,7 +176,12 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2606.21670", date: 2026-06-19}
   published: {venue: ICME, year: 2026, submitted: 2026-05-05}
-  links: {pdf: "https://arxiv.org/pdf/2606.21670", project: "https://huggingface.co/spaces/yonghyunk1m/TTM-HumanPref", demo: "https://yonghyunk1m.github.io/TTM-HumanPref/", code: "https://github.com/yonghyunk1m/TTM-HumanPref", model: "https://huggingface.co/yonghyunk1m/TTM-HumanPref"}
+  links:
+    pdf: https://arxiv.org/pdf/2606.21670
+    project: https://huggingface.co/spaces/yonghyunk1m/TTM-HumanPref
+    demo: https://yonghyunk1m.github.io/TTM-HumanPref/
+    code: https://github.com/yonghyunk1m/TTM-HumanPref
+    model: https://huggingface.co/yonghyunk1m/TTM-HumanPref
   summary: >
     An entry to the efficiency track of a text-to-music challenge. TuneJury's preference score guides training and picks the best samples for a 120M-parameter model.
 
@@ -150,7 +191,13 @@
   gist: An open reward model for musical taste
   tags: [MIR, AI]
   preprint: {arxiv: "2606.17006", date: 2026-06-15}
-  links: {pdf: "https://arxiv.org/pdf/2606.17006", project: "https://huggingface.co/spaces/TuneJury/landing", demo: "https://huggingface.co/spaces/TuneJury/tune-jury", code: "https://github.com/yonghyunk1m/TuneJury", data: "https://huggingface.co/datasets/TuneJury/release-scores", model: "https://huggingface.co/TuneJury/tunejury"}
+  links:
+    pdf: https://arxiv.org/pdf/2606.17006
+    project: https://huggingface.co/spaces/TuneJury/landing
+    demo: https://huggingface.co/spaces/TuneJury/tune-jury
+    code: https://github.com/yonghyunk1m/TuneJury
+    data: https://huggingface.co/datasets/TuneJury/release-scores
+    model: https://huggingface.co/TuneJury/tunejury
   summary: >
     Predicts which of two generated clips people will prefer, given the prompt. The same frozen reward improves generators through best-of-N selection, latent optimization, and post-training.
 
@@ -161,7 +208,9 @@
   tags: [AI, HCI]
   preprint: {arxiv: "2603.24586", date: 2026-03-25}
   published: {venue: COLM, year: 2026, submitted: 2026-03-31}
-  links: {pdf: "https://arxiv.org/pdf/2603.24586", code: "https://github.com/rShar01/TRACE"}
+  links:
+    pdf: https://arxiv.org/pdf/2603.24586
+    code: https://github.com/rShar01/TRACE
   summary: >
     Compares 13 AI judges with working developers. Even the best agree with people less often than people agree with each other. Judges like long explanations, for example, and developers want short ones.
 
@@ -172,7 +221,10 @@
   tags: [AI, MIR, DSP]
   preprint: {arxiv: "2603.08683", date: 2026-03-09}
   published: {venue: INTERSPEECH, year: 2026, submitted: 2026-02-25, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/2603.08683", code: "https://github.com/pnlong/trilobyte-experiments", model: "https://drive.google.com/file/d/1TjGG7NtAb-FdxoF1Cq04t2u0mqeB9q5W/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2603.08683
+    code: https://github.com/pnlong/trilobyte-experiments
+    model: https://drive.google.com/file/d/1TjGG7NtAb-FdxoF1Cq04t2u0mqeB9q5W/view
   summary: >
     Introduces Trilobyte, which reads audio byte by byte so that a language model can compress 16- and 24-bit recordings without losing anything. It beats FLAC, though by less as the bit depth rises.
 
@@ -183,7 +235,13 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2511.03942", date: 2025-11-06}
   published: {venue: ISMIR, year: 2026, submitted: 2026-04-27, honor: Best Paper Nomination}
-  links: {pdf: "https://arxiv.org/pdf/2511.03942", demo: "https://midi-llm-demo.vercel.app", code: "https://github.com/slSeanWU/MIDI-LLM", model: "https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B", video: "https://www.youtube.com/watch?v=rAbeujf_Plg", poster: "https://drive.google.com/file/d/1uPU2jNskChPtaKBgfpmr2K_-l_VLIPix/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2511.03942
+    demo: https://midi-llm-demo.vercel.app
+    code: https://github.com/slSeanWU/MIDI-LLM
+    model: https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B
+    video: https://www.youtube.com/watch?v=rAbeujf_Plg
+    poster: https://drive.google.com/file/d/1uPU2jNskChPtaKBgfpmr2K_-l_VLIPix/view
   summary: >
     Extends a language model's vocabulary with MIDI tokens, so a text prompt becomes an editable multitrack arrangement. Tested in the wild with 58 Hookpad Aria users.
 
@@ -194,7 +252,11 @@
   tags: [AI]
   preprint: {arxiv: "2602.11103", date: 2026-02-11}
   published: {venue: ICML, year: 2026, submitted: 2026-01-28}
-  links: {pdf: "https://arxiv.org/pdf/2602.11103", project: "https://waynechi.com/gamedevbench", code: "https://github.com/waynchi/gamedevbench", poster: "https://icml.cc/media/PosterPDFs/ICML%202026/64919.png"}
+  links:
+    pdf: https://arxiv.org/pdf/2602.11103
+    project: https://waynechi.com/gamedevbench
+    code: https://github.com/waynchi/gamedevbench
+    poster: https://icml.cc/media/PosterPDFs/ICML%202026/64919.png
   summary: >
     333 game development tasks that mix large codebases with shaders, sprites, and animation. The best agent solves about half, and the visual tasks are the hardest.
 
@@ -205,7 +267,9 @@
   tags: [HCI, MIR]
   preprint: {arxiv: "2602.05064", date: 2026-02-04}
   published: {venue: CHI, year: 2026, submitted: 2025-09-11}
-  links: {pdf: "https://arxiv.org/pdf/2602.05064", project: "https://live-music-agents.github.io/"}
+  links:
+    pdf: https://arxiv.org/pdf/2602.05064
+    project: https://live-music-agents.github.io/
   summary: >
     Surveys 184 systems that play music live with people, drawn from papers and video, and organizes them by how they are used, how they interact, and what they are built from.
 
@@ -216,7 +280,8 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2602.03023", date: 2026-02-03}
   published: {venue: ICASSP, year: 2026, submitted: 2025-09-17}
-  links: {pdf: "https://arxiv.org/pdf/2602.03023"}
+  links:
+    pdf: https://arxiv.org/pdf/2602.03023
   summary: >
     Predicts detailed metadata from audio, then lets a language model turn it into prose. It trains faster than end-to-end captioners at similar quality, and the writing style can change without retraining.
 
@@ -227,7 +292,12 @@
   tags: [AI, HCI]
   preprint: {arxiv: "2511.04486", date: 2025-11-06}
   published: {venue: ICLR, year: 2026, submitted: 2025-09-24, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/2511.04486", project: "https://waynechi.com/edit-bench/", code: "https://github.com/waynchi/editbench", data: "https://huggingface.co/datasets/copilot-arena/editbench", poster: "https://iclr.cc/media/PosterPDFs/ICLR%202026/10010552.png"}
+  links:
+    pdf: https://arxiv.org/pdf/2511.04486
+    project: https://waynechi.com/edit-bench/
+    code: https://github.com/waynchi/editbench
+    data: https://huggingface.co/datasets/copilot-arena/editbench
+    poster: https://iclr.cc/media/PosterPDFs/ICLR%202026/10010552.png
   summary: >
     540 editing problems collected from working developers, complete with highlighted code and cursor position. Of 40 models tested, only one scored above 60%.
 
@@ -238,7 +308,10 @@
   tags: [AI, MIR]
   preprint: {arxiv: "2511.13219", date: 2025-11-17}
   published: {venue: ICASSP, year: 2026, submitted: 2025-09-17, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/2511.13219", project: "https://gclef-cmu.org/foleybench/", data: "https://huggingface.co/datasets/FoleyBench/foleybench"}
+  links:
+    pdf: https://arxiv.org/pdf/2511.13219
+    project: https://gclef-cmu.org/foleybench/
+    data: https://huggingface.co/datasets/FoleyBench/foleybench
   summary: >
     5,000 clips where the sound is caused by something you can see. Earlier evaluation sets were mostly speech and music, and 74% of their videos matched their audio poorly.
 
@@ -249,7 +322,13 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2505.12863", date: 2025-05-19}
   published: {venue: TASLP, year: 2026}
-  links: {pdf: "https://arxiv.org/pdf/2505.12863", project: "https://sakem.in/u-must/", demo: "https://huggingface.co/spaces/sakemin/u-must-demo", code: "https://github.com/MALerLab/U-MusT", data: "https://github.com/MALerLab/youtube-score-video-dataset", model: "https://huggingface.co/malerlab/u-must"}
+  links:
+    pdf: https://arxiv.org/pdf/2505.12863
+    project: https://sakem.in/u-must/
+    demo: https://huggingface.co/spaces/sakemin/u-must-demo
+    code: https://github.com/MALerLab/U-MusT
+    data: https://github.com/MALerLab/youtube-score-video-dataset
+    model: https://huggingface.co/malerlab/u-must
   summary: >
     Trains a single model to translate between score images, sheet music formats, MIDI, and audio, using 1,300 hours of paired recordings and scores.
 
@@ -260,7 +339,14 @@
   tags: [MIR, AI, HCI]
   preprint: {arxiv: "2507.20900", date: 2025-07-28}
   published: {venue: NeurIPS, year: 2025, track: Creative AI, submitted: 2025-08-09}
-  links: {pdf: "https://arxiv.org/pdf/2507.20900", demo: "https://music-arena.org", code: "https://github.com/gclef-cmu/music-arena", data: "https://huggingface.co/datasets/music-arena/music-arena-dataset", slides: "https://neurips.cc/media/neurips-2025/Slides/131738.pdf", poster: "https://neurips.cc/media/PosterPDFs/NeurIPS%202025/129257.png", blog: "https://gclef-cmu.org/blog/posts/250919_MusicArena/"}
+  links:
+    pdf: https://arxiv.org/pdf/2507.20900
+    demo: https://music-arena.org
+    code: https://github.com/gclef-cmu/music-arena
+    data: https://huggingface.co/datasets/music-arena/music-arena-dataset
+    slides: https://neurips.cc/media/neurips-2025/Slides/131738.pdf
+    poster: https://neurips.cc/media/PosterPDFs/NeurIPS%202025/129257.png
+    blog: https://gclef-cmu.org/blog/posts/250919_MusicArena/
   summary: >
     Anyone can type a prompt, hear two anonymous systems, and pick a favorite. The votes build a public leaderboard and an open source of human preference data.
 
@@ -271,7 +357,14 @@
   tags: [AI, MIR]
   preprint: {arxiv: "2508.04651", date: 2025-08-06}
   published: {venue: NeurIPS, year: 2025, track: Creative AI, submitted: 2025-08-09}
-  links: {pdf: "https://arxiv.org/pdf/2508.04651", project: "https://magenta.withgoogle.com/magenta-realtime", demo: "https://storage.googleapis.com/live-music-models/index.html", code: "https://github.com/magenta/magenta-realtime/tree/v1_legacy", model: "https://huggingface.co/google/magenta-realtime", video: "https://www.youtube.com/watch?v=Ae1Kz2zmh9M", blog: "https://magenta.withgoogle.com/lyria-realtime"}
+  links:
+    pdf: https://arxiv.org/pdf/2508.04651
+    project: https://magenta.withgoogle.com/magenta-realtime
+    demo: https://storage.googleapis.com/live-music-models/index.html
+    code: https://github.com/magenta/magenta-realtime/tree/v1_legacy
+    model: https://huggingface.co/google/magenta-realtime
+    video: https://www.youtube.com/watch?v=Ae1Kz2zmh9M
+    blog: https://magenta.withgoogle.com/lyria-realtime
   summary: >
     Models that stream music continuously while you steer them. Introduces Magenta RealTime, with open weights, and Lyria RealTime, an API.
 
@@ -282,7 +375,10 @@
   tags: [MIR]
   preprint: {arxiv: "2509.12667", date: 2025-09-16}
   published: {venue: ISMIR LBD, year: 2025, submitted: 2025-08-07}
-  links: {pdf: "https://arxiv.org/pdf/2509.12667", code: "https://github.com/ziyunliu4444/osu2mir", poster: "https://drive.google.com/file/d/1avsJRV-orBEdPAawtLgo4QoVzcv86cG-/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2509.12667
+    code: https://github.com/ziyunliu4444/osu2mir
+    poster: https://drive.google.com/file/d/1avsJRV-orBEdPAawtLgo4QoVzcv86cG-/view
   summary: >
     Turns community-made Osu! levels into beat and downbeat annotations, covering genres like anime and video game music that other datasets miss.
 
@@ -293,7 +389,12 @@
   tags: [HCI, MIR]
   preprint: {arxiv: "2509.17112", date: 2025-09-21}
   published: {venue: ISMIR, year: 2025, submitted: 2025-03-28}
-  links: {pdf: "https://arxiv.org/pdf/2509.17112", project: "https://ayw0.github.io/rise/", video: "https://www.youtube.com/watch?v=XZLBfpt6Lgg", slides: "https://drive.google.com/uc?export=download&id=1bzUKMgzYV_c_BODZikmXQCccd6eKd20J", poster: "https://drive.google.com/uc?export=download&id=18PtBtpZ6As2mcTQe1HdHKzdYlp8Es11c"}
+  links:
+    pdf: https://arxiv.org/pdf/2509.17112
+    project: https://ayw0.github.io/rise/
+    video: https://www.youtube.com/watch?v=XZLBfpt6Lgg
+    slides: https://drive.google.com/uc?export=download&id=1bzUKMgzYV_c_BODZikmXQCccd6eKd20J
+    poster: https://drive.google.com/uc?export=download&id=18PtBtpZ6As2mcTQe1HdHKzdYlp8Es11c
   summary: >
     Finds the intense parts of a song and stretches or shortens the rest, so they land on the hard parts of a workout. Tested with 12 people exercising in the lab.
 
@@ -304,7 +405,10 @@
   tags: [MIR, AI, DSP]
   preprint: {arxiv: "2506.01588", date: 2025-06-02}
   published: {venue: WASPAA, year: 2025, submitted: 2025-05-07}
-  links: {pdf: "https://arxiv.org/pdf/2506.01588", code: "https://github.com/TemporalMorphing/EnvelopeMorphing", model: "https://drive.google.com/file/d/1n_5b_SXyPkonPb5cc6Sa2NIetunGAB8D/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2506.01588
+    code: https://github.com/TemporalMorphing/EnvelopeMorphing
+    model: https://drive.google.com/file/d/1n_5b_SXyPkonPb5cc6Sa2NIetunGAB8D/view
   summary: >
     Listening studies reveal how people expect one sound's rhythm of loudness to turn into another's. A model trained on those principles makes in-betweens that sound like in-betweens.
 
@@ -315,7 +419,14 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2503.16669", date: 2025-03-20}
   published: {venue: ISMIR, year: 2025, submitted: 2025-03-28}
-  links: {pdf: "https://arxiv.org/pdf/2503.16669", project: "https://mad-metric-83cde1d399d1.herokuapp.com/", code: "https://github.com/i-need-sleep/mad", data: "https://huggingface.co/datasets/i-need-sleep/musicprefs", video: "https://drive.google.com/file/d/1lgOlK_FZRTUbjNBI-c4M1_fi9tZSjMnd/view", slides: "https://drive.google.com/file/d/16qCQHmn9pP_EZ2rLDppWNdfzrkc9cOoF/view", poster: "https://drive.google.com/file/d/1jqwlCvMAaOsStec4glZOrPEII6fVrVhw/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2503.16669
+    project: https://mad-metric-83cde1d399d1.herokuapp.com/
+    code: https://github.com/i-need-sleep/mad
+    data: https://huggingface.co/datasets/i-need-sleep/musicprefs
+    video: https://drive.google.com/file/d/1lgOlK_FZRTUbjNBI-c4M1_fi9tZSjMnd/view
+    slides: https://drive.google.com/file/d/16qCQHmn9pP_EZ2rLDppWNdfzrkc9cOoF/view
+    poster: https://drive.google.com/file/d/1jqwlCvMAaOsStec4glZOrPEII6fVrVhw/view
   summary: >
     Shows that the standard way to score generated music barely tracks what people prefer. The proposed metric, MAD, does much better, and comes with an open dataset of human preferences.
 
@@ -326,7 +437,12 @@
   tags: [AI, HCI]
   preprint: {arxiv: "2502.09328", date: 2025-02-13}
   published: {venue: ICML, year: 2025, submitted: 2025-01-30}
-  links: {pdf: "https://arxiv.org/pdf/2502.09328", demo: "https://marketplace.visualstudio.com/items?itemName=copilot-arena.copilot-arena", code: "https://github.com/Arena-OSS/copilot-arena", poster: "https://icml.cc/media/icml-2025/Slides/46219.pdf", blog: "https://blog.ml.cmu.edu/2025/04/09/copilot-arena-a-platform-for-code/"}
+  links:
+    pdf: https://arxiv.org/pdf/2502.09328
+    demo: https://marketplace.visualstudio.com/items?itemName=copilot-arena.copilot-arena
+    code: https://github.com/Arena-OSS/copilot-arena
+    poster: https://icml.cc/media/icml-2025/Slides/46219.pdf
+    blog: https://blog.ml.cmu.edu/2025/04/09/copilot-arena-a-platform-for-code/
   summary: >
     Compares code models inside a developer's own editor. After 4.5 million suggestions and 11,000 votes, the rankings look different from the usual benchmarks.
 
@@ -336,7 +452,9 @@
   gist: Design the codec and the language model together
   tags: [AI, DSP]
   published: {venue: NAACL SRW, year: 2025, submitted: 2025-01-30, honor: Best Paper}
-  links: {pdf: "https://aclanthology.org/2025.naacl-srw.6.pdf", code: "https://github.com/slSeanWU/descript-audio-codec"}
+  links:
+    pdf: https://aclanthology.org/2025.naacl-srw.6.pdf
+    code: https://github.com/slSeanWU/descript-audio-codec
   summary: >
     Speech generators pair an audio codec with a language model, but the two are usually built separately. Three ways of designing them together double the speed and improve the voice.
 
@@ -347,7 +465,12 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2412.17667", date: 2024-12-23}
   published: {venue: NAACL Demos, year: 2025, submitted: 2024-12-15}
-  links: {pdf: "https://arxiv.org/pdf/2412.17667", project: "https://wavlab-speech.github.io/versa/", demo: "https://colab.research.google.com/drive/11c0vZxbSa8invMSfqM999tI3MnyAVsOp", code: "https://github.com/wavlab-speech/versa", video: "https://www.youtube.com/watch?v=t7UP1uFvaCM"}
+  links:
+    pdf: https://arxiv.org/pdf/2412.17667
+    project: https://wavlab-speech.github.io/versa/
+    demo: https://colab.research.google.com/drive/11c0vZxbSa8invMSfqM999tI3MnyAVsOp
+    code: https://github.com/wavlab-speech/versa
+    video: https://www.youtube.com/watch?v=t7UP1uFvaCM
   summary: >
     One Python toolkit for scoring generated speech, audio, and music, with 65 metrics behind a single interface.
 
@@ -358,7 +481,11 @@
   tags: [HCI, MIR]
   preprint: {arxiv: "2412.18940", date: 2024-12-25}
   published: {venue: CHI, year: 2025, submitted: 2024-09-12, honor: Best Paper}
-  links: {pdf: "https://arxiv.org/pdf/2412.18940", project: "https://yewon-kim.com/amuse", code: "https://github.com/elianakim/Amuse", video: "https://www.youtube.com/watch?v=FbFD3B2OCo8"}
+  links:
+    pdf: https://arxiv.org/pdf/2412.18940
+    project: https://yewon-kim.com/amuse
+    code: https://github.com/elianakim/Amuse
+    video: https://www.youtube.com/watch?v=FbFD3B2OCo8
   summary: >
     A songwriting assistant that turns images, text, or audio into chords. A multimodal model suggests, and a model that only knows chords filters out what doesn't work.
 
@@ -369,7 +496,12 @@
   tags: [MIR, HCI]
   preprint: {arxiv: "2502.08122", date: 2025-02-12}
   published: {venue: ISMIR LBD, year: 2024, submitted: 2024-10-04}
-  links: {pdf: "https://arxiv.org/pdf/2502.08122", project: "https://www.hooktheory.com/hookpad/aria", video: "https://drive.google.com/file/d/1999UU9h6yiTv5VKlz281Syl73j1zZsK_/view", poster: "https://drive.google.com/file/d/177BlzC5EaogFxSaOpM3ZkwhnCsPEVLB9/view", blog: "https://www.hooktheory.com/blog/generative-ai-songwriting/"}
+  links:
+    pdf: https://arxiv.org/pdf/2502.08122
+    project: https://www.hooktheory.com/hookpad/aria
+    video: https://drive.google.com/file/d/1999UU9h6yiTv5VKlz281Syl73j1zZsK_/view
+    poster: https://drive.google.com/file/d/177BlzC5EaogFxSaOpM3ZkwhnCsPEVLB9/view
+    blog: https://www.hooktheory.com/blog/generative-ai-songwriting/
   summary: >
     Continues a song, fills in a gap, or harmonizes a melody inside the Hookpad editor. In its first year it made 318,000 suggestions for 3,000 songwriters, who kept 74,000 of them.
 
@@ -380,7 +512,10 @@
   tags: [AI, MIR]
   preprint: {arxiv: "2411.12058", date: 2024-11-18}
   published: {venue: NeurIPS Audio Imagination Workshop, year: 2024, submitted: 2024-09-20}
-  links: {pdf: "https://arxiv.org/pdf/2411.12058", video: "https://slideslive.com/39029945/vision-language-models-are-fewshot-audio-spectrogram-classifiers", poster: "https://neurips.cc/media/PosterPDFs/NeurIPS%202024/105771.png"}
+  links:
+    pdf: https://arxiv.org/pdf/2411.12058
+    video: https://slideslive.com/39029945/vision-language-models-are-fewshot-audio-spectrogram-classifiers
+    poster: https://neurips.cc/media/PosterPDFs/NeurIPS%202024/105771.png
   summary: >
     Give a vision model pictures of sounds and a few examples, and it can say what they are. GPT-4o did slightly better than human experts at the same task.
 
@@ -391,7 +526,12 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2411.09625", date: 2024-11-14}
   published: {venue: ISMIR LBD, year: 2024, submitted: 2024-10-04}
-  links: {pdf: "https://arxiv.org/pdf/2411.09625", demo: "https://rickzx.github.io/inf-music", code: "https://github.com/rickzx/music-transformer-demo", video: "https://drive.google.com/file/d/1lf3P5jxIRKkEkK-1eFyFm79uME6qa5rM/view", poster: "https://drive.google.com/uc?export=download&id=1LU5e5aVFPlDnlh416CjbaNcdT88MxasJ"}
+  links:
+    pdf: https://arxiv.org/pdf/2411.09625
+    demo: https://rickzx.github.io/inf-music
+    code: https://github.com/rickzx/music-transformer-demo
+    video: https://drive.google.com/file/d/1lf3P5jxIRKkEkK-1eFyFm79uME6qa5rM/view
+    poster: https://drive.google.com/uc?export=download&id=1LU5e5aVFPlDnlh416CjbaNcdT88MxasJ
   summary: >
     Runs the Anticipatory Music Transformer entirely on a laptop, with no server, and streams new multi-instrument music for as long as you listen.
 
@@ -402,7 +542,13 @@
   tags: [MIR]
   preprint: {arxiv: "2411.07428", date: 2024-11-11}
   published: {venue: ISMIR, year: 2024, submitted: 2024-04-12}
-  links: {pdf: "https://arxiv.org/pdf/2411.07428", code: "https://github.com/irmakbky/jltr-alignment", data: "https://cmu.box.com/s/wacufnrcnkgzp401baly9885ngmn4n2z", video: "https://www.youtube.com/watch?v=t7YqPhx2qUg&list=PLW0czm0ADbujBhwidr1Tya2Z4KI-d96_I", slides: "https://docs.google.com/presentation/d/1piv8rw2yioty_HVfzfonYNAoyEbybBGTn9vtLTgtWa0/edit", poster: "https://drive.google.com/file/d/10SNBKkgmZ93IS5WNXThWLvpxRXXQpTk_/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2411.07428
+    code: https://github.com/irmakbky/jltr-alignment
+    data: https://cmu.box.com/s/wacufnrcnkgzp401baly9885ngmn4n2z
+    video: https://www.youtube.com/watch?v=t7YqPhx2qUg&list=PLW0czm0ADbujBhwidr1Tya2Z4KI-d96_I
+    slides: https://docs.google.com/presentation/d/1piv8rw2yioty_HVfzfonYNAoyEbybBGTn9vtLTgtWa0/edit
+    poster: https://drive.google.com/file/d/10SNBKkgmZ93IS5WNXThWLvpxRXXQpTk_/view
   summary: >
     Matching a recording to scanned sheet music usually breaks at the repeats. A few seconds of human help, plus better features, raises accuracy from 33% to 82%.
 
@@ -412,7 +558,11 @@
   gist: Can a little noise keep AI from copying your voice?
   tags: [Society, AI]
   published: {venue: ISMIR LBD, year: 2024, submitted: 2024-10-04}
-  links: {pdf: "https://drive.google.com/uc?export=download&id=1X2nEZW8kMfymVLhqeuuyoj-XttQ4nGX0", demo: "https://exploring-musical-roots.notion.site/Audio-Data-Protection-114329868e8e80f380e8c83f752c2821", video: "https://drive.google.com/file/d/1gOlpLG22nvjClQGbWZyFq995c0AjxymO/view", poster: "https://drive.google.com/file/d/1D4hLx_aTwlBE7pnULiyJswd9kQxsSfgL/view"}
+  links:
+    pdf: https://drive.google.com/uc?export=download&id=1X2nEZW8kMfymVLhqeuuyoj-XttQ4nGX0
+    demo: https://exploring-musical-roots.notion.site/Audio-Data-Protection-114329868e8e80f380e8c83f752c2821
+    video: https://drive.google.com/file/d/1gOlpLG22nvjClQGbWZyFq995c0AjxymO/view
+    poster: https://drive.google.com/file/d/1D4hLx_aTwlBE7pnULiyJswd9kQxsSfgL/view
   summary: >
     Early work on adding small amounts of noise to recordings so that AI models misread them, making voices and songs harder to clone or extend without permission.
 
@@ -423,7 +573,14 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2410.00872", date: 2024-10-01}
   published: {venue: ISMIR, year: 2024, submitted: 2024-04-12}
-  links: {pdf: "https://arxiv.org/pdf/2410.00872", project: "https://brown-palm.github.io/music-theory/", code: "https://github.com/brown-palm/syntheory", data: "https://huggingface.co/datasets/meganwei/syntheory", video: "https://drive.google.com/file/d/1kB-DGyxmkJIC_aZ1oqnbhqQBlyjlZPGm/view", slides: "https://drive.google.com/file/d/1_rsqoSkGyWDpp3sb8knCUVqJWXLk9C-0/view", poster: "https://drive.google.com/file/d/1MATeD7zabPqC5O0vgoKabKJZjuKhOpHH/view"}
+  links:
+    pdf: https://arxiv.org/pdf/2410.00872
+    project: https://brown-palm.github.io/music-theory/
+    code: https://github.com/brown-palm/syntheory
+    data: https://huggingface.co/datasets/meganwei/syntheory
+    video: https://drive.google.com/file/d/1kB-DGyxmkJIC_aZ1oqnbhqQBlyjlZPGm/view
+    slides: https://drive.google.com/file/d/1_rsqoSkGyWDpp3sb8knCUVqJWXLk9C-0/view
+    poster: https://drive.google.com/file/d/1MATeD7zabPqC5O0vgoKabKJZjuKhOpHH/view
   summary: >
     Looks inside Jukebox and MusicGen for tempo, intervals, chords, and other basics. The concepts are in there, and how clearly depends on the model's size and the layer.
 
@@ -433,7 +590,11 @@
   gist: A voice assistant that sings along with your music
   tags: [HCI, MIR]
   published: {venue: UIST, year: 2024, submitted: 2024-04-03}
-  links: {pdf: "https://gclef-cmu.org/static/pdfs/2024wangtowards.pdf", paper: "https://doi.org/10.1145/3654777.3676416", project: "https://ayw0.github.io/musicassistant/", video: "https://www.youtube.com/watch?v=cfTumi2MC8E"}
+  links:
+    pdf: https://gclef-cmu.org/static/pdfs/2024wangtowards.pdf
+    paper: https://doi.org/10.1145/3654777.3676416
+    project: https://ayw0.github.io/musicassistant/
+    video: https://www.youtube.com/watch?v=cfTumi2MC8E
   summary: >
     Instead of pausing your song to read a notification, the assistant sings it, in tune, in place of the lyrics.
 
@@ -444,7 +605,9 @@
   tags: [AI]
   preprint: {arxiv: "2409.12089", date: 2024-09-18}
   published: {venue: NeurIPS Open-World Agents Workshop, year: 2024, submitted: 2024-09-20}
-  links: {pdf: "https://arxiv.org/pdf/2409.12089", code: "https://github.com/waynchi/gui-agent"}
+  links:
+    pdf: https://arxiv.org/pdf/2409.12089
+    code: https://github.com/waynchi/gui-agent
   summary: >
     The order in which a web agent reads buttons and text matters a lot. Scrambling it hurts about as much as deleting all the visible text.
 
@@ -454,7 +617,9 @@
   gist: A map of music's foundation models
   tags: [MIR, AI, Society]
   preprint: {arxiv: "2408.14340", date: 2024-08-26}
-  links: {pdf: "https://arxiv.org/pdf/2408.14340", project: "https://github.com/nicolaus625/FM4Music"}
+  links:
+    pdf: https://arxiv.org/pdf/2408.14340
+    project: https://github.com/nicolaus625/FM4Music
   summary: >
     42 authors review how large pre-trained models represent, generate, and understand music, and what is still missing.
 
@@ -465,7 +630,13 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2506.14723", date: 2025-06-17}
   published: {venue: ICML, year: 2024, submitted: 2024-02-01}
-  links: {pdf: "https://arxiv.org/pdf/2506.14723", demo: "https://storage.googleapis.com/realchords/index.html", code: "https://github.com/lukewys/realchords-pytorch", model: "https://huggingface.co/lukewys/realchords-pytorch", slides: "https://icml.cc/media/icml-2024/Slides/33172.pdf", poster: "https://icml.cc/media/PosterPDFs/ICML%202024/33172.png"}
+  links:
+    pdf: https://arxiv.org/pdf/2506.14723
+    demo: https://storage.googleapis.com/realchords/index.html
+    code: https://github.com/lukewys/realchords-pytorch
+    model: https://huggingface.co/lukewys/realchords-pytorch
+    slides: https://icml.cc/media/icml-2024/Slides/33172.pdf
+    poster: https://icml.cc/media/PosterPDFs/ICML%202024/33172.png
   summary: >
     Plays chords under a melody it hasn't heard yet. It learns from a teacher that can see the future, then from rewards for staying in harmony and in time.
 
@@ -476,7 +647,10 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2311.07069", date: 2023-11-13}
   published: {venue: TASLP, year: 2024, submitted: 2023-11-12}
-  links: {pdf: "https://arxiv.org/pdf/2311.07069", demo: "https://musiccontrolnet.github.io/web/", video: "https://www.youtube.com/watch?v=QVr-S-DyccU"}
+  links:
+    pdf: https://arxiv.org/pdf/2311.07069
+    demo: https://musiccontrolnet.github.io/web/
+    video: https://www.youtube.com/watch?v=QVr-S-DyccU
   summary: >
     A text prompt sets the mood, but it can't say when the drums drop. This adds controls that change over time, any of which can be left blank for the model to improvise.
 
@@ -487,7 +661,12 @@
   tags: [AI, MIR]
   preprint: {arxiv: "2306.08620", date: 2023-06-14}
   published: {venue: TMLR, year: 2024, submitted: 2023-10-29}
-  links: {pdf: "https://arxiv.org/pdf/2306.08620", project: "https://crfm.stanford.edu/2023/06/16/anticipatory-music-transformer.html", demo: "https://colab.research.google.com/drive/1HCQDtGFwROpHRqcmZbV0byqbxDb74YGu", code: "https://github.com/jthickstun/anticipation", model: "https://huggingface.co/stanford-crfm/music-large-800k"}
+  links:
+    pdf: https://arxiv.org/pdf/2306.08620
+    project: https://crfm.stanford.edu/2023/06/16/anticipatory-music-transformer.html
+    demo: https://colab.research.google.com/drive/1HCQDtGFwROpHRqcmZbV0byqbxDb74YGu
+    code: https://github.com/jthickstun/anticipation
+    model: https://huggingface.co/stanford-crfm/music-large-800k
   summary: >
     Generates music while looking ahead at notes that are already decided, so it can fill gaps, harmonize, or accompany as well as continue. In a listening test, its 20-second accompaniments held up against human ones.
 
@@ -498,7 +677,9 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2305.06594", date: 2023-05-11}
   published: {venue: AAAI, year: 2024, submitted: 2023-08-15}
-  links: {pdf: "https://arxiv.org/pdf/2305.06594", demo: "https://google-research.github.io/noise2music/v2meow/"}
+  links:
+    pdf: https://arxiv.org/pdf/2305.06594
+    demo: https://google-research.github.io/noise2music/v2meow/
   summary: >
     Learns from 5,000 hours of music videos to generate music that fits what's on screen, without hand-written rules about rhythm or meaning.
 
@@ -508,7 +689,8 @@
   gist: What would royalties for AI music look like?
   tags: [Society, AI]
   preprint: {arxiv: "2312.06646", date: 2023-12-11}
-  links: {pdf: "https://arxiv.org/pdf/2312.06646"}
+  links:
+    pdf: https://arxiv.org/pdf/2312.06646
   summary: >
     Proposes something like Content ID for generated music: trace a new song back to the training songs that shaped it, and pay their creators accordingly.
 
@@ -518,7 +700,9 @@
   gist: Who else besides Drake is getting deepfaked?
   tags: [Society, MIR]
   published: {venue: HCMIR, year: 2023, submitted: 2023-07-13}
-  links: {pdf: "https://ceur-ws.org/Vol-3528/paper3.pdf", data: "https://docs.google.com/spreadsheets/d/1tZa9YsTiFIYCF-gIndquFFnMNV_50TD81EFf4Z95ajE/edit#gid=0"}
+  links:
+    pdf: https://ceur-ws.org/Vol-3528/paper3.pdf
+    data: https://docs.google.com/spreadsheets/d/1tZa9YsTiFIYCF-gIndquFFnMNV_50TD81EFf4Z95ajE/edit#gid=0
   summary: >
     Surveys the voice models shared on Discord and Uberduck. They target hundreds of artists of all sizes, not only the ones in the headlines.
 
@@ -528,7 +712,9 @@
   gist: Sing, and the band joins in
   tags: [MIR, AI]
   preprint: {arxiv: "2301.12662", date: 2023-01-30}
-  links: {pdf: "https://arxiv.org/pdf/2301.12662", demo: "https://storage.googleapis.com/sing-song/index.html"}
+  links:
+    pdf: https://arxiv.org/pdf/2301.12662
+    demo: https://storage.googleapis.com/sing-song/index.html
   summary: >
     Give it a vocal recording and it plays the backing track. It learned by separating the singing from the instruments in a large collection of music.
 
@@ -539,7 +725,8 @@
   tags: [Society]
   preprint: {arxiv: "2212.08038", date: 2022-12-13}
   published: {venue: NeurIPS Cultures in AI Workshop, year: 2022, submitted: 2022-10-06}
-  links: {pdf: "https://arxiv.org/pdf/2212.08038"}
+  links:
+    pdf: https://arxiv.org/pdf/2212.08038
   summary: >
     A position paper on how AI tools could reshape the relationships between artists, listeners, and the businesses between them, for better and worse.
 
@@ -550,7 +737,13 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2212.01884", date: 2022-12-04}
   published: {venue: ISMIR, year: 2022, submitted: 2022-05-20}
-  links: {pdf: "https://arxiv.org/pdf/2212.01884", demo: "https://chrisdonahue.com/sheetsage/", code: "https://github.com/chrisdonahue/sheetsage", data: "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset", video: "https://drive.google.com/file/d/1VRQPvGYsS5NxvdY-iUQXwhvAh8AQnaCh/view", poster: "https://ismir2022program.ismir.net/static/posters/300.pdf"}
+  links:
+    pdf: https://arxiv.org/pdf/2212.01884
+    demo: https://chrisdonahue.com/sheetsage/
+    code: https://github.com/chrisdonahue/sheetsage
+    data: https://github.com/chrisdonahue/sheetsage#hooktheory-dataset
+    video: https://drive.google.com/file/d/1VRQPvGYsS5NxvdY-iUQXwhvAh8AQnaCh/view
+    poster: https://ismir2022program.ismir.net/static/posters/300.pdf
   summary: >
     Picks the melody out of a full recording, using what a music generator already knows about how music sounds. With a new 50-hour dataset, it powers Sheet Sage, which turns songs into lead sheets.
 
@@ -560,7 +753,10 @@
   gist: A faster way to match sheet music to recordings
   tags: [MIR, HCI]
   published: {venue: ISMIR LBD, year: 2022, submitted: 2022-12-02}
-  links: {pdf: "https://archives.ismir.net/ismir2022/latebreaking/000038.pdf", data: "https://github.com/mfeffer/mesa-13", video: "https://www.youtube.com/playlist?list=PL4DZweX7nGV6XEFAES1r8gBClBHxkFALK"}
+  links:
+    pdf: https://archives.ismir.net/ismir2022/latebreaking/000038.pdf
+    data: https://github.com/mfeffer/mesa-13
+    video: https://www.youtube.com/playlist?list=PL4DZweX7nGV6XEFAES1r8gBClBHxkFALK
   summary: >
     A tool that finds the measures in a scan and the beats in a recording, so a musician only has to connect the two.
 
@@ -571,7 +767,11 @@
   tags: [AI, DSP]
   preprint: {arxiv: "2202.09729", date: 2022-02-20}
   published: {venue: ICML, year: 2022, submitted: 2022-01-27, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/2202.09729", demo: "https://hazyresearch.stanford.edu/sashimi-examples/", code: "https://github.com/state-spaces/s4/tree/main/models/sashimi", model: "https://huggingface.co/krandiash/sashimi-release"}
+  links:
+    pdf: https://arxiv.org/pdf/2202.09729
+    demo: https://hazyresearch.stanford.edu/sashimi-examples/
+    code: https://github.com/state-spaces/s4/tree/main/models/sashimi
+    model: https://huggingface.co/krandiash/sashimi-release
   summary: >
     Introduces SaShiMi, which generates raw audio with state-space models instead of convolutions. It handles long stretches of sound well and drops into existing generators in place of WaveNet.
 
@@ -581,7 +781,9 @@
   gist: The report that gave foundation models their name
   tags: [AI, Society]
   preprint: {arxiv: "2108.07258", date: 2021-08-16}
-  links: {pdf: "https://arxiv.org/pdf/2108.07258", project: "https://crfm.stanford.edu/report.html"}
+  links:
+    pdf: https://arxiv.org/pdf/2108.07258
+    project: https://crfm.stanford.edu/report.html
   summary: >
     More than 100 authors report on what large language models can do, how they work, and how they might change society.
 
@@ -592,7 +794,9 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2107.05677", date: 2021-07-12}
   published: {venue: ISMIR, year: 2021, submitted: 2021-05-15, honor: Best Paper Nomination}
-  links: {pdf: "https://arxiv.org/pdf/2107.05677", code: "https://github.com/p-lambda/jukemir"}
+  links:
+    pdf: https://arxiv.org/pdf/2107.05677
+    code: https://github.com/p-lambda/jukemir
   summary: >
     Jukebox was built to generate music, but what it learned along the way beats features designed for analysis by 30% on average, across tagging, genre, emotion, and key.
 
@@ -603,7 +807,12 @@
   tags: [MIR, AI]
   preprint: {arxiv: "2107.05916", date: 2021-07-13}
   published: {venue: ISMIR, year: 2021, submitted: 2021-05-15}
-  links: {pdf: "https://arxiv.org/pdf/2107.05916", demo: "https://hermandong.com/arranger/", code: "https://github.com/salu133445/arranger", video: "https://www.youtube.com/watch?v=-KncOGouAh8", slides: "https://hermandong.com/arranger/pdf/arranger_ismir2021_slides.pdf"}
+  links:
+    pdf: https://arxiv.org/pdf/2107.05916
+    demo: https://hermandong.com/arranger/
+    code: https://github.com/salu133445/arranger
+    video: https://www.youtube.com/watch?v=-KncOGouAh8
+    slides: https://hermandong.com/arranger/pdf/arranger_ismir2021_slides.pdf
   summary: >
     Decides which instrument should play each note of a keyboard performance, by learning to pull apart music that was written for several.
 
@@ -613,7 +822,9 @@
   gist: The first version of Sheet Sage
   tags: [MIR]
   published: {venue: ISMIR LBD, year: 2021, submitted: 2021-10-11}
-  links: {pdf: "https://archives.ismir.net/ismir2021/latebreaking/000049.pdf", demo: "https://chrisdonahue.com/sheetsage-lbd/"}
+  links:
+    pdf: https://archives.ismir.net/ismir2021/latebreaking/000049.pdf
+    demo: https://chrisdonahue.com/sheetsage-lbd/
   summary: >
     Combines beat tracking, key and chord recognition, and a new melody transcriber into one system that writes a readable score from a recording.
 
@@ -624,7 +835,10 @@
   tags: [AI]
   preprint: {arxiv: "2106.04102", date: 2021-06-08}
   published: {venue: NAACL, year: 2021, submitted: 2020-11-23}
-  links: {pdf: "https://arxiv.org/pdf/2106.04102", code: "https://github.com/p-lambda/swords", video: "https://aclanthology.org/2021.naacl-main.345.mp4"}
+  links:
+    pdf: https://arxiv.org/pdf/2106.04102
+    code: https://github.com/p-lambda/swords
+    video: https://aclanthology.org/2021.naacl-main.345.mp4
   summary: >
     People are bad at listing every word that could fit, but good at judging one. Asking them to judge thesaurus suggestions gives a larger and cleaner benchmark.
 
@@ -634,7 +848,10 @@
   gist: MIDI that sounds played, not programmed
   tags: [MIR, AI]
   published: {venue: NeurIPS ML for Creativity and Design Workshop, year: 2020, submitted: 2020-10-09}
-  links: {pdf: "https://cs.stanford.edu/~rjcaste/research/realistic_midi.pdf", demo: "https://rodrigo-castellon.github.io/midi2params/", code: "https://github.com/rodrigo-castellon/midi2params"}
+  links:
+    pdf: https://cs.stanford.edu/~rjcaste/research/realistic_midi.pdf
+    demo: https://rodrigo-castellon.github.io/midi2params/
+    code: https://github.com/rodrigo-castellon/midi2params
   summary: >
     Learns to turn plain MIDI notes into the small swells and bends of a real performance, then synthesizes them.
 
@@ -645,7 +862,12 @@
   tags: [AI]
   preprint: {arxiv: "2005.05339", date: 2020-05-11}
   published: {venue: ACL, year: 2020, submitted: 2019-12-09}
-  links: {pdf: "https://arxiv.org/pdf/2005.05339", demo: "https://chrisdonahue.com/ilm/", code: "https://github.com/chrisdonahue/ilm", data: "https://worksheets.codalab.org/worksheets/0x9987b5d9cce74cf4b2a5f84b54ee447b", video: "https://slideslive.com/38929175/enabling-language-models-to-fill-in-the-blanks"}
+  links:
+    pdf: https://arxiv.org/pdf/2005.05339
+    demo: https://chrisdonahue.com/ilm/
+    code: https://github.com/chrisdonahue/ilm
+    data: https://worksheets.codalab.org/worksheets/0x9987b5d9cce74cf4b2a5f84b54ee447b
+    video: https://slideslive.com/38929175/enabling-language-models-to-fill-in-the-blanks
   summary: >
     A simple reordering trick allows ordinary language models to learn to fill-in-the-blank. Later adopted into industry LLM pre-training practices.
 
@@ -656,7 +878,11 @@
   tags: [MIR, AI]
   preprint: {arxiv: "1907.04868", date: 2019-07-10}
   published: {venue: ISMIR, year: 2019, submitted: 2019-04-12}
-  links: {pdf: "https://arxiv.org/pdf/1907.04868", demo: "https://chrisdonahue.com/LakhNES/", code: "https://github.com/chrisdonahue/LakhNES", data: "https://github.com/chrisdonahue/LakhNES#download-data"}
+  links:
+    pdf: https://arxiv.org/pdf/1907.04868
+    demo: https://chrisdonahue.com/LakhNES/
+    code: https://github.com/chrisdonahue/LakhNES
+    data: https://github.com/chrisdonahue/LakhNES#download-data
   summary: >
     Generates four-part video game chiptune music. Practicing first on a much larger pile of ordinary MIDI files makes the results better.
 
@@ -667,7 +893,10 @@
   tags: [AI]
   preprint: {arxiv: "1904.07944", date: 2019-04-16}
   published: {venue: INTERSPEECH, year: 2019, submitted: 2019-03-29, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/1904.07944", demo: "https://chrisdonahue.com/advoc_examples/", code: "https://github.com/paarthneekhara/advoc"}
+  links:
+    pdf: https://arxiv.org/pdf/1904.07944
+    demo: https://chrisdonahue.com/advoc_examples/
+    code: https://github.com/paarthneekhara/advoc
   summary: >
     Uses a GAN for the slowest step of text-to-speech. It runs hundreds of times faster than the neural vocoders of the day.
 
@@ -678,7 +907,12 @@
   tags: [HCI, AI, MIR]
   preprint: {arxiv: "1810.05246", date: 2018-10-11}
   published: {venue: IUI, year: 2019, submitted: 2018-10-08}
-  links: {pdf: "https://arxiv.org/pdf/1810.05246", demo: "https://chrisdonahue.com/piano-genie/", code: "https://github.com/magenta/magenta/tree/main/magenta/models/piano_genie", video: "https://www.youtube.com/watch?v=YRb0XAnUpIk", blog: "https://magenta.tensorflow.org/pianogenie"}
+  links:
+    pdf: https://arxiv.org/pdf/1810.05246
+    demo: https://chrisdonahue.com/piano-genie/
+    code: https://github.com/magenta/magenta/tree/main/magenta/models/piano_genie
+    video: https://www.youtube.com/watch?v=YRb0XAnUpIk
+    blog: https://magenta.tensorflow.org/pianogenie
   summary: >
     Eight buttons in, 88 keys out. A recurrent autoencoder maps simple button presses to plausible piano music in real time, so anyone can improvise. Used by The Flaming Lips!
 
@@ -689,7 +923,10 @@
   tags: [AI, MIR, DSP]
   preprint: {arxiv: "1802.04208", date: 2018-02-12}
   published: {venue: ICLR, year: 2019, submitted: 2018-09-27}
-  links: {pdf: "https://arxiv.org/pdf/1802.04208", demo: "https://chrisdonahue.com/wavegan", code: "https://github.com/chrisdonahue/wavegan"}
+  links:
+    pdf: https://arxiv.org/pdf/1802.04208
+    demo: https://chrisdonahue.com/wavegan
+    code: https://github.com/chrisdonahue/wavegan
   summary: >
     Introduces WaveGAN, which generates a full second of raw audio in one shot: spoken words, drums, birdsong, piano.
 
@@ -700,7 +937,11 @@
   tags: [AI, MIR, DSP]
   preprint: {arxiv: "1902.08710", date: 2019-02-23}
   published: {venue: ICLR, year: 2019, submitted: 2018-09-27}
-  links: {pdf: "https://arxiv.org/pdf/1902.08710", project: "https://magenta.tensorflow.org/gansynth", demo: "https://storage.googleapis.com/magentadata/papers/gansynth/index.html", code: "https://github.com/magenta/magenta/tree/main/magenta/models/gansynth"}
+  links:
+    pdf: https://arxiv.org/pdf/1902.08710
+    project: https://magenta.tensorflow.org/gansynth
+    demo: https://storage.googleapis.com/magentadata/papers/gansynth/index.html
+    code: https://github.com/magenta/magenta/tree/main/magenta/models/gansynth
   summary: >
     Generates instrument notes in one parallel pass by modeling frequency directly. It sounds better than strong WaveNet baselines and runs far faster.
 
@@ -711,7 +952,10 @@
   tags: [MIR]
   preprint: {arxiv: "1806.04278", date: 2018-06-12}
   published: {venue: ISMIR, year: 2018, submitted: 2018-03-30}
-  links: {pdf: "https://arxiv.org/pdf/1806.04278", code: "https://github.com/chrisdonahue/nesmdb", data: "https://github.com/chrisdonahue/nesmdb#download-links"}
+  links:
+    pdf: https://arxiv.org/pdf/1806.04278
+    code: https://github.com/chrisdonahue/nesmdb
+    data: https://github.com/chrisdonahue/nesmdb#download-links
   summary: >
     Scores for four-voice game music, with the exact dynamics and timbre of every note, and a tool that plays new compositions through the original synthesizer.
 
@@ -722,7 +966,10 @@
   tags: [AI]
   preprint: {arxiv: "1705.07904", date: 2017-05-22}
   published: {venue: ICLR, year: 2018, submitted: 2017-10-27}
-  links: {pdf: "https://arxiv.org/pdf/1705.07904", demo: "https://chrisdonahue.com/sdgan", code: "https://github.com/chrisdonahue/sdgan"}
+  links:
+    pdf: https://arxiv.org/pdf/1705.07904
+    demo: https://chrisdonahue.com/sdgan
+    code: https://github.com/chrisdonahue/sdgan
   summary: >
     Splits a GAN's input into who is in the picture and everything else, so it can generate many photos of one person who doesn't exist.
 
@@ -733,7 +980,8 @@
   tags: [AI]
   preprint: {arxiv: "1711.05747", date: 2017-11-15}
   published: {venue: ICASSP, year: 2018, submitted: 2017-10-27, honor: Oral}
-  links: {pdf: "https://arxiv.org/pdf/1711.05747"}
+  links:
+    pdf: https://arxiv.org/pdf/1711.05747
   summary: >
     Cleaning noisy speech with a GAN helps a recognizer that has never heard noise. Training on noisy speech works better, and combining the two works best.
 
@@ -744,7 +992,11 @@
   tags: [MIR, AI]
   preprint: {arxiv: "1703.06891", date: 2017-03-20}
   published: {venue: ICML, year: 2017, submitted: 2017-02-24}
-  links: {pdf: "https://arxiv.org/pdf/1703.06891", demo: "https://ddc.chrisdonahue.com/", code: "https://github.com/chrisdonahue/ddc", video: "https://www.youtube.com/watch?v=yUc3O237p9M"}
+  links:
+    pdf: https://arxiv.org/pdf/1703.06891
+    demo: https://ddc.chrisdonahue.com/
+    code: https://github.com/chrisdonahue/ddc
+    video: https://www.youtube.com/watch?v=yUc3O237p9M
   summary: >
     Listens to a song and writes a playable step chart for it, deciding first when to step and then where. It later became the basis for Beat Sage.
 
@@ -754,7 +1006,9 @@
   gist: One scene in many styles, one style in many scenes
   tags: [AI]
   published: {venue: NeurIPS ML for Creativity and Design Workshop, year: 2017, submitted: 2017-11-03}
-  links: {pdf: "https://nips2017creativity.github.io/doc/Disentangled_Representations.pdf", demo: "https://chrisdonahue.github.io/sdgan_art"}
+  links:
+    pdf: https://nips2017creativity.github.io/doc/Disentangled_Representations.pdf
+    demo: https://chrisdonahue.github.io/sdgan_art
   summary: >
     Applies the same idea as SD-GAN to paintings, learning from pairs of works that share an artist.
 
@@ -764,4 +1018,7 @@
   gist: New ways to blend one sound into another
   tags: [DSP]
   published: {venue: ICMC, year: 2016}
-  links: {paper: "http://hdl.handle.net/2027/spo.bbp2372.2016.048", demo: "https://chrisdonahue.com/ject/", code: "https://github.com/chrisdonahue/ject"}
+  links:
+    paper: http://hdl.handle.net/2027/spo.bbp2372.2016.048
+    demo: https://chrisdonahue.com/ject/
+    code: https://github.com/chrisdonahue/ject

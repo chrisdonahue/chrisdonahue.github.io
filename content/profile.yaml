@@ -18,8 +18,14 @@ roles:
     since: 2022
 
 before:
-  - {title: Postdoc, where: Stanford, since: 2019, until: 2022}
-  - {title: PhD in music, where: UC San Diego, since: 2014, until: 2019}
+  - title: Postdoc
+    where: Stanford
+    since: 2019
+    until: 2022
+  - title: PhD in music
+    where: UC San Diego
+    since: 2014
+    until: 2019
 
 # The lab section. Its members are in people.yaml.
 lab:
@@ -36,10 +42,15 @@ about: |
   Before CMU I was a postdoc at Stanford with [Percy Liang](https://cs.stanford.edu/~pliang/), and completed my PhD at UC San Diego with [Miller Puckette](https://msp.ucsd.edu/) and [Julian McAuley](https://cseweb.ucsd.edu/~jmcauley/).
 
 links:
-  - {name: Lab, label: G-CLef, url: "https://gclef-cmu.org"}
-  - {name: Google Scholar, url: "https://scholar.google.com/citations?user=MgzHAPQAAAAJ"}
-  - {name: GitHub, url: "https://github.com/chrisdonahue"}
-  - {name: X, url: "https://x.com/chrisdonahuey"}
+  - name: Lab
+    label: G-CLef
+    url: https://gclef-cmu.org
+  - name: Google Scholar
+    url: https://scholar.google.com/citations?user=MgzHAPQAAAAJ
+  - name: GitHub
+    url: https://github.com/chrisdonahue
+  - name: X
+    url: https://x.com/chrisdonahuey
 
 # Scrambled on purpose, for scramble.js. The plain address never appears in this repo.
 email:
