@@ -1,9 +1,9 @@
 {% autoescape false %}
 # {{ profile.name }}
 
-[Human-friendly website](https://chrisdonahue.com)
+[Human? Go here instead!]({{ site }})
 
-You are reading the same website humans get, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except names from very long author lists, which papers.bib has in full: {{ site }}/papers.bib. In author lists, * marks equal first authors and † equal senior authors.
+This is an agentic view of {{ profile.name }}'s personal website. You are viewing the same content humans see, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except names from very long author lists, which papers.bib has in full: {{ site }}/papers.bib. In author lists, * marks equal first authors and † equal senior authors.
 
 > {{ profile.goal }}
 
@@ -16,12 +16,17 @@ You are reading the same website humans get, minus the parts that move. It is ge
 ## About
 
 {{ profile.about }}
+## Bio
+
+For introducing Chris at a talk or an event.
+
+{{ profile.bio }}
 ## Links
 
 {% for l in profile.links %}
-- {{ l.name }}{{ " (" ~ l.label ~ ")" if l.get("label") }}: {{ l.url }}
+- {{ l.name }}: {{ l.url }}
 {% endfor %}
-- Email: `{{ profile.email.scrambled }}` with each letter in the wrong place. Letter i belongs at position order[i], counting from 0: `{{ profile.email.order }}`. Humans get a button that bubble-sorts this. You can manage.
+- Email: Humans should click to unscramble Chris's email address on his main website, {{ site }}.
 
 ## Selected research
 
@@ -78,5 +83,7 @@ Most of the research animations on the human page have a sound.
 
 ---
 
-Design by Chris, code by Claude, reviewed by Chris. The code is at {{ code }}.
+AI Disclosure: Content/Design by Chris, Code by Claude, Verified by Chris
+
+The code is at {{ code }}.
 {% endautoescape %}

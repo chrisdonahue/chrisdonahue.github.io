@@ -3,10 +3,12 @@
 import levels from './levels.js';
 import * as sound from './sound.js';
 
-const REACH = 24, ROOM = 44;                      // px the string can be pulled, and px drawn to either side of it
+const STICK = 24;                                 // px a passing mouse can pull it before it slips off
+const PULL = 72, GIVE = 28;                       // px it follows a hand that holds it, and how much further it stretches after that
+const ROOM = PULL + GIVE + 8;                     // px drawn to either side of it
 const THUMB = 22, TAP = 12;                       // px to either side that a touch can land, and how far a tap bends it at least
+const JUMP = 400, PAUSE = 4000;                   // px in one step that is a jump, not a movement, and ms without a pluck that end the game
 const PITCH = 158400;                             // Hz times px of string: 110 Hz at 1440, 406 at 390
-const SWINGS = 6;                                 // per second, to be seen. The real thing is a blur.
 const WAVES = 96, POINTS = 512;                   // standing waves in the motion, points in the drawing
 const SIN = Float32Array.from({ length: 2 * POINTS }, (_, i) => Math.sin(Math.PI * i / POINTS));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,36 +19,44 @@ const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
 class Segment {
   re = new Float32Array(WAVES + 1);
   im = new Float32Array(WAVES + 1);
-  held = false; at = .5; finger = 0; pull = 0;    // the finger: where along the string (0 to 1), how far off the line (px), how much of that it adds
-  constructor(offset, from, to) { Object.assign(this, { offset, from, to }); }
+  held = false; firm = false; at = .5;            // held by a finger, or firmly by a hand, and where along the string (0 to 1)
+  finger = 0; aim = 0; pull = 0;                  // how far off the line the string is there (px), how far it should be, and how much of that the finger adds
+  constructor(string, from, to) { Object.assign(this, { string, from, to }); }
 
-  hold(at, finger) {
-    Object.assign(this, { held: true, at: clamp(at, .001, .999), finger });
-    this.pull = finger - this.re.reduce((sum, a, n) => sum + a * Math.sin(n * Math.PI * this.at), 0);
+  hold(at, aim, firm) {
+    if (!this.held) this.finger = this.height(at);
+    Object.assign(this, { held: true, firm, at: clamp(at, .001, .999), aim });
+    this.settle(firm ? 0 : 1);
   }
+  settle(some) {
+    this.finger += some * (this.aim - this.finger);
+    this.pull = this.finger - this.height(this.at);
+  }
+  height(at) { return this.re.reduce((sum, a, n) => sum + a * Math.sin(n * Math.PI * at), 0); }
 
   // How much of wave n is in a string pulled into a triangle. This is where the 1/n^2 comes from.
   bent(n) { return 2 * this.pull * Math.sin(n * Math.PI * this.at) / (n * n * Math.PI ** 2 * this.at * (1 - this.at)); }
 
   release() {                                     // the triangle becomes waves, starting from rest and exactly where it was
+    this.settle(1);
     for (let n = 1; n <= WAVES; n++) this.re[n] += this.bent(n);
     this.im.fill(0);
-    this.held = false;
+    this.held = this.firm = false;
   }
 
   // Exact for any dt. Higher waves die sooner. Returns whether there is still anything to see.
-  step(dt) {
+  step(dt, swings) {
     const { re, im } = this, loss = this.held ? 30 : calm.matches ? 40 : 1.3;
     let size = 0;
     for (let n = 1; n <= WAVES; n++) {
-      const turn = 2 * Math.PI * SWINGS * n * dt, keep = Math.exp(-(loss + .35 * n * n) * dt);
+      const turn = 2 * Math.PI * swings * n * dt, keep = Math.exp(-(loss + .35 * n * n) * dt);
       const c = keep * Math.cos(turn), s = keep * Math.sin(turn);
       [re[n], im[n]] = [re[n] * c - im[n] * s, re[n] * s + im[n] * c];
       size += Math.hypot(re[n], im[n]);
     }
     if (size < .02) this.still();
-    if (this.held) this.hold(this.at, this.finger);
-    return size >= .02;
+    if (this.held) this.settle(this.firm ? 1 - Math.exp(-45 * dt) : 1);      // it takes a moment to come to a hand that is far off
+    return size >= .02 || this.held && Math.abs(this.aim - this.finger) > .1;
   }
 
   still() { this.re.fill(0); this.im.fill(0); }
@@ -59,18 +69,31 @@ class Segment {
     }
     return y;
   }
+
+  // Take this shape, given as a height for any place from 0 to 1. The ends have to be 0.
+  become(shape) {
+    const y = Float32Array.from({ length: POINTS }, (_, i) => shape(i / POINTS));
+    for (let n = 1; n <= WAVES; n++) this.re[n] = 2 / POINTS * y.reduce((sum, h, i) => sum + h * SIN[n * i % (2 * POINTS)], 0);
+  }
 }
 
 function start(hr) {
-  // The sound engine knows each segment by its place in this list.
-  const segments = levels[0].strings.flatMap(({ offset, segments }) => segments.map(([from, to]) => new Segment(offset, from, to)));
-  const deepest = Math.max(...segments.map(s => s.offset));
+  let level, strings, segments;                   // a string has nodes, and the segments between them. The sound engine knows each segment by its place in the list.
+  function enter(next) {
+    level = next;
+    strings = level.strings.map(({ offset, nodes }) => {
+      const string = { offset, nodes: nodes.map(at => ({ at, y: 0 })) }, ends = [0, ...nodes, 1];
+      string.segments = ends.slice(1).map((to, i) => new Segment(string, ends[i], to));
+      return string;
+    });
+    segments = strings.flatMap(s => s.segments);
+  }
+  enter(levels[0]);
 
-  // Both live inside the <hr>, so they go where it goes, and to a screen reader it is still one separator. The strip is
+  // Everything lives inside the <hr>, so it goes where that goes, and to a screen reader it is still one separator. The strip is
   // what a thumb lands on: its touch-action leaves vertical scrolling to the browser and gives us sideways motion.
   const strip = document.createElement('div'), canvas = document.createElement('canvas'), pen = canvas.getContext('2d');
-  strip.style.cssText = `position: absolute; inset: -${THUMB}px 0 -${THUMB + deepest}px; touch-action: pan-y pinch-zoom;
-    user-select: none; -webkit-user-select: none;
+  strip.style.cssText = `position: absolute; inset: -${THUMB}px 0; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none;
     pointer-events: ${navigator.maxTouchPoints ? 'auto' : 'none'}`;
   canvas.style.cssText = 'position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; display: none';
   hr.style.position = 'relative';
@@ -82,10 +105,20 @@ function start(hr) {
 
   let request = 0, clock = 0, rule = null, fitted = '';           // rule: the <hr>'s look, while the canvas stands in for it
 
+  const look = () => {
+    const { borderTopWidth, borderTopColor, backgroundColor } = getComputedStyle(hr), border = parseFloat(borderTopWidth);
+    return { border, color: border ? borderTopColor : backgroundColor };
+  };
   const see = () => request ||= requestAnimationFrame(frame);
 
   function frame(now) {
-    const dt = clock && Math.min(.05, (now - clock) / 1000), moving = segments.map(s => s.step(dt)).includes(true);
+    const dt = clock && Math.min(.05, (now - clock) / 1000);
+    let moving = segments.map(s => s.step(dt, level.swings / (s.to - s.from))).includes(true);
+    for (const node of strings.flatMap(s => s.nodes)) {
+      node.y *= Math.exp(-20 * dt);
+      if (Math.abs(node.y) > .1) moving = true; else node.y = 0;
+      place(node);
+    }
     clock = moving ? now : 0;
     request = moving && requestAnimationFrame(frame);             // nothing moving, no more frames
     if (moving || segments.some(s => s.held)) draw(); else rest();
@@ -101,8 +134,7 @@ function start(hr) {
 
   function draw() {
     if (!rule) {
-      const { borderTopWidth, borderTopColor, backgroundColor } = getComputedStyle(hr), border = parseFloat(borderTopWidth);
-      rule = { border, color: border ? borderTopColor : backgroundColor };
+      rule = look();
       hr.style.background = 'none';
       hr.style.borderColor = 'transparent';
       canvas.style.display = 'block';
@@ -113,90 +145,172 @@ function start(hr) {
     const width = px(box.right) - px(box.left), thick = Math.max(1, px(box.bottom + scrollY) - px(box.top + scrollY));
     if (fitted !== (fitted = [width, thick, dpr].join())) {
       canvas.width = width;
-      canvas.height = thick + 2 * room + px(deepest);
+      canvas.height = thick + 2 * room + px(Math.max(...strings.map(s => s.offset)));
       canvas.style.height = canvas.height / dpr + 'px';
       canvas.style.top = -room / dpr - rule.border + 'px';
       pen.fillStyle = rule.color;
     }
     // One upright sliver per column of pixels. Browsers draw a nearly level stroke in visible steps, but these exactly.
     pen.clearRect(0, 0, width, canvas.height);
-    for (const s of segments) {
-      const y = s.heights(), left = Math.round(s.from * width), right = Math.round(s.to * width);
+    for (const { offset, nodes, segments } of strings) segments.forEach((s, k) => {
+      const y = s.heights(), left = Math.round(s.from * width), right = Math.round(s.to * width), start = nodes[k - 1]?.y ?? 0, end = nodes[k]?.y ?? 0;
       for (let x = left; x < right; x++) {
-        const at = (x - left) / (right - left) * POINTS, i = Math.floor(at), here = y[i] + (at - i) * (y[i + 1] - y[i]);
-        pen.fillRect(x, room + (s.offset + here) * dpr, 1, thick);
+        const at = (x - left) / (right - left), i = Math.floor(at * POINTS), here = y[i] + (at * POINTS - i) * (y[i + 1] - y[i]);
+        pen.fillRect(x, room + (offset + start + (end - start) * at + here) * dpr, 1, thick);
       }
-    }
+    });
   }
 
   // Hands
 
-  const trail = new Map();                        // each pointer, one event ago
-  const hz = s => clamp(PITCH / (hr.getBoundingClientRect().width * (s.to - s.from)), 55, 800);
+  const trail = new Map();                        // each pointer, one event ago. Its y is from the string, so scrolling moves it too.
+  let mouse = null, plucks = 0, last = 0;
 
-  function feel(e) {
-    const press = e.type === 'pointerdown', thumb = e.pointerType === 'touch';
-    if (thumb && e.target !== strip) return;
-    const box = hr.getBoundingClientRect(), middle = (box.top + box.bottom) / 2, before = trail.get(e.pointerId) ?? e;
-    const speed = Math.abs(e.clientY - before.clientY) / Math.max(1, e.timeStamp - before.timeStamp);     // px per ms
-    trail.set(e.pointerId, e);
-    if (Math.abs(e.clientY - middle) < 200) sound.wake();
+  const whole = () => {                           // the pitch of the whole length. Divided it gets high on a small screen, so go down an octave.
+    const hz = Math.max(55, PITCH / hr.getBoundingClientRect().width);
+    return segments.length > strings.length && hz > 200 ? hz / 2 : hz;
+  };
+  const pitch = s => whole() / (s.to - s.from);
+  const bend = s => 1 + .3 * (s.aim / (PULL + GIVE)) ** 2;                  // pulling tightens it, up to a major third and a bit
+  const pan = s => .8 * (s.from + (s.to - s.from) * s.at - .5);
+
+  // hand: {id, x, y, t, thumb, firm}. Firm is a pressed button or a thumb, and holds on. A passing mouse only sticks a little.
+  function feel(hand, press) {
+    const box = hr.getBoundingClientRect(), y1 = hand.y - (box.top + box.bottom) / 2, before = trail.get(hand.id) ?? { ...hand, away: y1 };
+    trail.set(hand.id, { ...hand, away: y1 });
+    if (Math.abs(y1) < 200) sound.wake();
+    if (Math.abs(y1 - before.away) > JUMP) return;               // the page went somewhere else
+    const speed = Math.abs(y1 - before.away) / Math.max(1, hand.t - before.t);                           // px per ms
+    const white = press && parseFloat(getComputedStyle(hr)[y1 < 0 ? 'marginTop' : 'marginBottom']);      // a hand can take it from anywhere in the white around it
 
     segments.forEach((s, i) => {
       const length = box.width * (s.to - s.from), along = x => (x - box.left - box.width * s.from) / length;
-      const y0 = before.clientY - middle - s.offset, y = e.clientY - middle - s.offset, crosses = y0 * y < 0;
-      let at = along(e.clientX);
+      const y0 = before.away - s.string.offset, y = y1 - s.string.offset, crosses = y0 * y < 0;
+      let at = along(hand.x);
       if (!s.held) {
         // A fast pointer is on one side in one event and the other in the next, so find where it went through.
-        if (crosses) at = along(before.clientX + (e.clientX - before.clientX) * y0 / (y0 - y));
-        const lands = crosses || Math.abs(y) <= box.height / 2 || press && thumb;
+        if (crosses) at = along(before.x + (hand.x - before.x) * y0 / (y0 - y));
+        const lands = press ? hand.thumb || Math.abs(y) <= white : crosses || Math.abs(y) <= box.height / 2;
         if (!lands || !(at >= 0 && at <= 1)) return;
-        s.by = e.pointerId;
+        s.by = hand.id;
         s.grip = 0;
         sound.tell(i, 'damp');
-      } else if (s.by !== e.pointerId) return;
+      } else if (s.by !== hand.id) return;
       else at = clamp(at, 0, 1);                                 // it may have slid off the end
-      s.firm = e.buttons;
       if (press) s.grip = Math.max(0, TAP - Math.abs(y)) * (y < 0 ? -1 : 1);          // even a tap dead on the line bends it
 
-      // It sticks until pulled too far. A quick pull gets farther, so it is louder and brighter. A thumb or a pressed
-      // button holds on tighter than a passing mouse. Near its ends the string has little give.
-      const most = Math.min(REACH, .3 * length * Math.min(at, 1 - at)), limit = e.buttons ? most : Math.min(most, 12 + 6 * speed);
-      const pull = y + s.grip, slips = Math.abs(pull) > (e.buttons ? 40 : limit);
-      s.hold(slips && s.held ? s.at : at, clamp(pull, -limit, limit));
-      if (slips) pluck(s, i); else see();
+      const pull = y + s.grip, side = Math.sign(pull), far = Math.abs(pull), slack = length * Math.min(at, 1 - at);              // near its ends the string has little give
+      if (hand.firm) {
+        const most = Math.min(PULL, .5 * slack), more = most * GIVE / PULL;
+        s.hold(at, side * (far <= most ? far : most + more * (1 - Math.exp((most - far) / more))), true);
+        see();
+      } else {
+        // It sticks until pulled too far. A quick pull gets farther, so it is louder and brighter.
+        const most = Math.min(STICK, .3 * slack, 12 + 6 * speed), slips = far > most;
+        s.hold(slips && s.held ? s.at : at, side * Math.min(far, most), false);
+        if (slips) pluck(s); else see();
+      }
     });
   }
 
-  function pluck(s, i) {
-    const force = Math.abs(s.finger) / REACH, pan = .8 * (s.from + (s.to - s.from) * s.at - .5);
+  function pluck(s) {
+    const { firm, aim } = s, bent = firm ? bend(s) : 1, force = Math.abs(aim) / STICK, now = performance.now();
     s.release();
     clock = 0;                                    // so the next frame shows it just as it was let go
     see();
-    if (force > .04) sound.tell(i, 'pluck', hz(s), s.at, force, pan);
+    if (force <= .04) return;
+    plucks = (now - last < PAUSE ? plucks : 0) + (firm ? 2 : 1);
+    last = now;
+    if (plucks >= level.plucks && !segments.some(s => s.held)) grow(force); else ring(s, force, bent);
+  }
+  const ring = (s, force, bent) => sound.tell(segments.indexOf(s), 'pluck', pitch(s), s.at, force, pan(s), bent);
+
+  function strike(s, px) { s.hold(.4, px, false); pluck(s); }                 // by itself
+
+  function drop({ pointerId }) {
+    trail.delete(pointerId);
+    for (const s of segments) if (s.held && s.by === pointerId) pluck(s);
   }
 
-  function drop(e) {
-    trail.delete(e.pointerId);
-    segments.forEach((s, i) => s.held && s.by === e.pointerId && pluck(s, i));
-  }
-
+  const hand = e => ({ id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, thumb: e.pointerType === 'touch', firm: e.buttons % 2 > 0 });       // the main button
   for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, sound.unlock, true);
-  for (const type of ['pointerdown', 'pointermove']) addEventListener(type, feel);
-  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, drop);
-  document.documentElement.addEventListener('pointerleave', drop);
-  document.addEventListener('selectstart', e => segments.some(s => s.held && s.firm) && e.preventDefault());       // pulling is not selecting
+  for (const type of ['pointerdown', 'pointermove']) addEventListener(type, e => {
+    if (e.pointerType !== 'touch') mouse = hand(e); else if (e.target !== strip) return;
+    feel(hand(e), type === 'pointerdown' && e.button === 0);
+  });
+  addEventListener('scroll', e => mouse && feel({ ...mouse, t: e.timeStamp }), { passive: true });          // the string can come to the mouse, too
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => {
+    drop(e);
+    if (mouse?.id === e.pointerId) feel(mouse = hand(e));
+  });
+  document.documentElement.addEventListener('pointerleave', e => { mouse = null; drop(e); });
+  document.addEventListener('selectstart', e => segments.some(s => s.firm) && e.preventDefault());          // pulling is not selecting
   addEventListener('resize', () => {
-    segments.forEach((s, i) => sound.tell(i, 'tune', hz(s)));
+    if (!hr.offsetWidth) return;                  // the page is showing AGENTS.md instead
+    segments.forEach((s, i) => sound.tell(i, 'tune', pitch(s)));
     if (rule) see();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
     trail.clear();
-    segments.forEach((s, i) => { s.still(); s.held = false; sound.tell(i, 'damp'); });
+    mouse = null;
+    segments.forEach((s, i) => { s.still(); s.held = s.firm = false; sound.tell(i, 'damp'); });
+    for (const node of strings.flatMap(s => s.nodes)) node.y = 0;
     rest();
     sound.sleep(150);
   });
+
+  // Nodes
+
+  // The next level takes over in mid-swing: each part keeps the shape the string had there, and the nodes pull their places to the line.
+  function grow(force) {
+    const old = segments[0].heights(), at = x => old[Math.round(x * POINTS)];
+    enter(levels[levels.indexOf(level) + 1]);
+    for (const string of strings) for (const node of string.nodes) { node.y = at(node.at); add(string, node); }
+    for (const s of segments) {
+      const start = s.from && at(s.from), end = s.to < 1 ? at(s.to) : 0;
+      s.become(x => at(s.from + (s.to - s.from) * x) - start - (end - start) * x);
+      ring(s, Math.min(1, force));
+    }
+  }
+
+  const place = node => {
+    node.dot.style.left = node.at * 100 + '%';
+    node.dot.style.top = `calc(50% + ${node.y}px)`;
+  };
+
+  function add(string, node) {
+    const dot = node.dot = document.createElement('div'), k = string.nodes.indexOf(node), [left, right] = [string.segments[k], string.segments[k + 1]];
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.cssText = `position: absolute; width: 44px; height: 44px; margin: ${string.offset - 22}px -22px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize;
+      background: radial-gradient(circle, ${(rule ?? look()).color} 6.5px, transparent 7.5px)`;
+    hr.append(dot);
+    place(node);
+    if (!calm.matches) dot.animate({ scale: [0, 1] }, { duration: 300, easing: 'cubic-bezier(.3, 1.8, .5, 1)' });
+
+    let grab = null, heard = node.at;
+    const hear = () => { if (heard !== (heard = node.at)) { strike(left, 9); strike(right, -9); } };        // both sides, so you know the interval
+    dot.addEventListener('pointerdown', e => {
+      if (e.button) return;                       // the main button, or a touch
+      e.stopPropagation();                        // this hand has the node, not the string
+      drop(e);
+      dot.setPointerCapture(e.pointerId);
+      grab = e.clientX - dot.getBoundingClientRect().left - 22;
+    });
+    dot.addEventListener('pointermove', e => {
+      if (!(e.buttons % 2)) grab = null;          // a menu can swallow the release
+      if (grab === null) return;
+      e.stopPropagation();
+      const box = hr.getBoundingClientRect(), free = clamp((e.clientX - grab - box.left) / box.width, .2, .8);
+      const stops = level.intervals.flatMap(r => [r / (1 + r), 1 / (1 + r)]), near = stops.reduce((a, b) => Math.abs(b - free) < Math.abs(a - free) ? b : a);
+      const snaps = Math.abs(near - free) * box.width < 8;
+      node.at = left.to = right.from = snaps ? near : free;
+      place(node);
+      for (const s of [left, right]) sound.tell(segments.indexOf(s), 'tune', pitch(s));
+      if (snaps) hear(); else if (rule) see();
+    });
+    for (const type of ['pointerup', 'pointercancel']) dot.addEventListener(type, e => { if (grab !== null) { e.stopPropagation(); grab = null; hear(); } });
+  }
 }
 
 const hr = document.querySelector('hr.string');

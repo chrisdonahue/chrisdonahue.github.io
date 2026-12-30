@@ -1,55 +1,58 @@
-// Filters and pages the paper list, and opens summaries. Without JavaScript, every paper and summary simply shows.
-const root = document.querySelector('.papers'), PER_PAGE = 10;
-const papers = [...root.querySelectorAll('.paper')], filters = [...root.querySelectorAll('[aria-pressed]')];
-const list = papers[0].parentElement, pager = root.querySelector('.pager');
-let picked = {}, page = 0;
+// Filters the paper list and opens summaries. Without JavaScript, every paper and summary simply shows.
+import { pages } from './pages.js';
+
+const root = document.querySelector('.papers'), papers = [...root.querySelectorAll('.paper')], list = papers[0].parentElement;
+const address = new Map(papers.map(p => ['#' + p.id, p]));
+const filters = [...root.querySelectorAll('[aria-pressed]')];
+let picked = {};
 
 // picked is like {topic: 'MIR', person: 'yewon'}, and a paper has data-topic="MIR AI" and data-person="yewon alex".
 const matches = p => Object.entries(picked).every(([key, value]) => p.dataset[key]?.split(' ').includes(value));
 
-function draw() {
-  const hits = papers.filter(matches);
-  const shown = new Set(hits.slice(page * PER_PAGE, (page + 1) * PER_PAGE));
-  root.querySelector('.count').textContent = '';
-  for (const p of papers) {
-    p.hidden = shown.has(p) ? false : 'until-found';             // the browser's own search still finds papers on other pages
-    p.ariaHidden = shown.has(p) ? null : 'true';
-  }
-  root.querySelector('.none').textContent = hits.length ? '' : 'No papers match.';
+function press() {
   for (const b of filters) b.setAttribute('aria-pressed', picked[b.dataset.filter] === b.value);
-  pager.hidden = hits.length <= PER_PAGE;
-  pager.replaceChildren(...Array.from({ length: Math.ceil(hits.length / PER_PAGE) }, (_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = i + 1;
-    b.onclick = () => { page = i; draw(); list.focus({ preventScroll: true }); root.scrollIntoView(); };
-    if (i === page) b.setAttribute('aria-current', 'page');
-    return b;
-  }));
+  root.querySelector('.filters .clear').hidden = !Object.keys(picked).length;
+  root.querySelector('.none').hidden = papers.some(matches);
+  root.querySelector('.count').textContent = '';
 }
 
-// Links from News and Research can point at a paper on another page, or one that is filtered out.
-function reveal() {
-  const i = papers.findIndex(p => '#' + p.id === location.hash);
-  if (i < 0) return;
-  picked = {}; page = Math.floor(i / PER_PAGE); draw();
-  papers[i].querySelector('[aria-expanded=false]')?.click();       // an open summary shows which one was meant
-  papers[i].scrollIntoView();
-}
+const show = pages(papers, root.querySelector('.pager'), 10, () => { picked = {}; press(); });
 
-for (const b of filters) b.onclick = () => {
-  const key = b.dataset.filter;
-  if (picked[key] === b.value) delete picked[key]; else picked[key] = b.value;
-  page = 0; draw();
-  const n = papers.filter(matches).length;
-  root.querySelector('.count').textContent = n + (n === 1 ? ' paper' : ' papers');               // for screen readers
+function pick(some) {
+  picked = some;
+  press();
+  const hits = papers.filter(matches);
+  show(hits);
+  root.querySelector('.count').textContent = hits.length + (hits.length === 1 ? ' paper' : ' papers');       // for screen readers
   if (list.getBoundingClientRect().top < 0) root.scrollIntoView();
+}
+for (const b of filters) b.onclick = () => {
+  const { [b.dataset.filter]: now, ...rest } = picked;
+  pick(now === b.value ? rest : { ...rest, [b.dataset.filter]: b.value });
 };
+for (const b of root.querySelectorAll('.clear')) b.onclick = () => { pick({}); list.focus({ preventScroll: true }); };
+
 for (const b of root.querySelectorAll('[aria-expanded]')) {
   const text = document.getElementById(b.getAttribute('aria-controls'));
   (b.onclick = () => { text.hidden = !text.hidden; b.setAttribute('aria-expanded', !text.hidden); })();
 }
-list.tabIndex = -1;                                  // so the keyboard lands on the new page, not back at the top
+
+// Links from News and Research lead to the top of this section, on the page with the paper they meant, and mark it.
+function reveal() {
+  const paper = address.get(location.hash);
+  if (!paper) return;
+  picked = {};
+  press();
+  show(papers, paper);
+  root.scrollIntoView();
+  for (const p of papers) p.classList.toggle('meant', p === paper);
+  paper.tabIndex = -1;
+  paper.focus({ preventScroll: true });                         // so the keyboard goes on from there
+  sight.disconnect();
+  sight.observe(paper);
+}
+const sight = new IntersectionObserver(([seen]) => seen.isIntersecting && seen.target.classList.remove('meant'), { threshold: .6 });          // and then it fades
+for (const p of papers) p.removeAttribute('id');                 // or the browser would put the paper itself at the top
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) reveal(); });
 addEventListener('hashchange', reveal);
-list.addEventListener('beforematch', e => { picked = {}; page = Math.floor(papers.indexOf(e.target.closest('.paper')) / PER_PAGE); draw(); e.target.scrollIntoView(); });
-draw(); reveal();
+addEventListener('load', reveal);

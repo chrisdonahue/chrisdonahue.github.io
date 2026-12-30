@@ -14,7 +14,7 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 | `render/` | `content.py` reads and checks the content, `build.py` writes `dist/` | You |
 | `skills/` | How to add papers, news and animations. `.claude/skills` points here | You |
 
-`uv run render/build.py` builds `dist/`. Add `--serve` to watch and rebuild. A push to `main` builds and deploys through `.github/workflows/website.yml`. Nothing rebuilds it on a schedule, by Chris's choice: News is cut to the last 12 months when the site is built, so it can go stale between pushes, and that's fine. The Python packages are pinned in `render/build.py.lock`; update them with `uv lock --script render/build.py --upgrade`.
+`uv run render/build.py` builds `dist/`. Add `--serve` to watch and rebuild. A push to `main` builds and deploys through `.github/workflows/website.yml`. Nothing rebuilds it on a schedule, by Chris's choice. The Python packages are pinned in `render/build.py.lock`; update them with `uv lock --script render/build.py --upgrade`.
 
 ## Rules for content
 
@@ -28,7 +28,8 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 - The build is strict on purpose. A mistake stops it with the file, the entry and what to do, and nothing is published. If you find one that slips through, teach `render/content.py` to catch it.
 - Relationships are worked out, not written down. Whose picture sits by a paper, whose papers a filter button shows and who is on the lab's staff all follow from names in `papers.yaml` matching names in `people.yaml`. The rules are at the top of `people.yaml`.
 - The acceptance numbers in `venues.yaml` are Chris's to fill in. Don't look them up or estimate them. Nothing shows them yet.
-- `news.md` keeps every item. Only the page is cut to the last 12 months. The same goes for long author lists: the file has everyone, and the page shortens them.
+- `news.md` keeps every item, and the page shows them a dozen at a time. Long author lists are different: the file has everyone, and the page shortens them.
+- `bio` in `profile.yaml` is for introducing Chris at a talk. Only the agents' page shows it.
 - Write plainly. No hype, no em dashes, no lists of three for rhythm. Chris is an established professor: say less, and let the work show it.
 
 ## Rules for design
@@ -36,19 +37,23 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 Chris asked for "a nice, minimal template, with accents of my personality shining through", and "super clean, minimal, less is more". Fast, smart and fun should be felt rather than claimed.
 
 - White page, near-black text, one gray for text. **The page itself has no color.** Color comes from pictures: faces, icons, the lab logo, the research animations. No CMU red, no blue-gray.
-- One typeface, Figtree, in two weights (400, 600) and three sizes (`--s`, `--m`, `--l`), except the names on the staff, which shrink with it. Semibold is for headings, gists, venues and whatever is chosen. Before adding a fourth of anything, remove something.
+- One typeface, Figtree, in two weights (400, 600) and three sizes (`--s`, `--m`, `--l`), except the goal under the name, which is a little smaller than the name, and the names on the staff, which shrink with it. Semibold is for headings, gists, venues and whatever is chosen. Before adding a fourth of anything, remove something.
 - No cards, shadows, gradients, badges, pills, glows, big rounded boxes or fade-in-on-scroll. They read as machine-made.
 - Headings on the left, content on the right. Under 960px, headings go above. Research does it at 1200px, because three pictures need the width.
 - Touch targets are at least 44px. Text contrast is at least 4.5:1. Everything works from a keyboard, with reduced motion, and mostly without JavaScript: the papers, news and pictures all still show.
 - The lab staff stays on one line at every width. It shrinks to fit (`--space` in `style.css`). Names share one line above. Faces follow a short tune, `TUNE` in `build.py`, by position and not by person.
 
-**The string.** The line under Chris's name is a real plucked string. Nothing on the page should hint at it, and at rest it must look exactly like a plain rule. It needs clear space above and below. Later it will grow with play: a node that splits it into simple ratios, then a fretboard with several strings and a small network choosing chords. The code is in `layout/js/string/`, where the sound, the drawing and the list of levels are separate. Only level 0 exists.
+**The faces next to papers.** Whoever led a paper is big, and so is every co-lead. The first author is the same size and in the same place on every paper. Co-leads go behind, down and to the right. Anyone without a picture gets a plain icon. Others Chris mentored sit on the rim, much smaller. Chris is shown on papers he led, but he isn't one of the filters. Pointing at a face shows the role and the name, like "Co-First Author: Wayne Chi", and clicking it opens the person's `url`, if `people.yaml` has one. (They may be smaller than 44px, because the names in the author list are links too.) Before the gist, orals get a 🗣️ and any other honor a 🏅.
+
+**Links to papers.** They lead to the top of the Papers section, not to the paper itself, which would land in the middle of a list. The filters are cleared, the right page opens, and the paper is marked in gray until it has been seen.
+
+**The string.** The line under Chris's name is a real plucked string. Nothing on the page should hint at it, and until someone plays it, it must look exactly like a plain rule. It needs clear space above and below, and all of that space can be grabbed. A mouse that crosses it plucks it, also when the page scrolls the string past the mouse. Pressed, it can be pulled much farther. It is silent until it is let go (Chris tried a hum and a creak, and wanted neither). After a dozen plucks without a long pause it grows a node that splits it 3:2. The node can be dragged, and stops at common intervals. Later: a fretboard with several strings and a small network choosing chords. The code is in `layout/js/string/`, where the sound, the drawing and the list of levels are separate. The sound is made live, unlike the animations'.
 
 **The scrambler.** `layout/js/scramble.js` was written by Chris's brother in 2011 and is there as a tribute. It must stay byte for byte what jeffdonahue.com/scramble.js serves, and the build fails if it doesn't. `email.js` adapts it from outside.
 
 **The share card.** `layout/card.png` is what shared links show: a 1200 by 630 screenshot of the name, the goal and the string. Make it again if the name or goal changes.
 
-**The animations.** See `spotlights/README.md`. They play one at a time: on hover, or on touch screens when scrolled to, taking turns if they share a row. Most have a sound, which `layout/js/soundtrack.js` fades in and out with the watching. Browsers allow sound only after a click, tap or key press on the page, and nothing on the page should ask for one.
+**The animations.** See `spotlights/README.md`. They play one at a time: on hover, on a click, or on touch screens when scrolled to, taking turns if they share a row. Moving on finishes a story at 100 times the speed, which reads as a jump to the end. A picture isn't a link, only the name under it is. Most have a sound, which `layout/js/soundtrack.js` fades in and out with the watching. Browsers allow sound only after a click, tap or key press on the page, and nothing on the page should ask for one.
 
 **Not human?** The link at the end of the overview shows people the Markdown view (at `/#AGENTS.md`, so back and reload work) and is a plain file for agents. Keep the joke dry.
 
@@ -61,7 +66,7 @@ GitHub Pages, with Cloudflare for the domain only. Don't move it: chrisdonahue.c
 ## Planned
 
 - **A CV**, as a third view of the same content. It needs private facts such as funding and mentoring, which will live in a private submodule at `content/private/`. Only the CV job should be given access, through a read-only deploy key, so the website job can never leak it.
-- Later levels of the string.
+- The next levels of the string.
 
 ## Before you say it's done
 

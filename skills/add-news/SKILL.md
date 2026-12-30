@@ -17,6 +17,6 @@ The header of the file lists the types. `preprint` is for announcing a new prepr
 - Link papers by id: `[Decomposer](paper:decomposer)`. If the paper isn't in `papers.yaml` yet, use the `add-paper` skill first.
 - Combine related items: "Two papers accepted to ICLR 2027: ...".
 - Is it public? Funding, gifts and acceptances are often known before they're announced. If Chris hasn't said, ask. Never write grant amounts. The file is public, comments included.
-- The site shows the last 12 months. Older lines stay in the file and in /AGENTS.md.
+- The site shows everything, a dozen items at a time. Don't remove old lines.
 
 Run `uv run render/build.py` to check it. Don't stage or commit it. Chris reviews and commits everything in `content/`.

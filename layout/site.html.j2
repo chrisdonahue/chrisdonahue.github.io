@@ -1,18 +1,11 @@
 {% set ICON = {"paper": "📜", "preprint": "📜", "award": "🏅", "press": "🗞️", "release": "🌐", "talk": "🎤", "funding": "🎶", "people": "👋", "teaching": "🧑‍🏫", "service": "🛎️", "milestone": "🪑", "book": "🧑‍🏫", "personal": "❤️"} %}
 {% macro bubble(s) -%}
-<span class="bubble" aria-hidden="true">{% if s.photo %}<img src="people/{{ s.photo }}" alt="" width="96" height="96">{% else %}{{ s.initials }}{% endif %}</span>
+<span class="bubble" aria-hidden="true">{% if s.photo %}<img src="people/{{ s.photo }}" alt="" width="96" height="96">{% else %}<svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="6.5"/><path d="M7 40a13 14 0 0 1 26 0"/></svg>{% endif %}</span>
 {%- endmacro %}
-{% macro news_list(items) %}
-<ul>
-  {% for n in items %}
-  <li>
-    <time datetime="{{ n.date }}">{% if loop.changed(n.month) %}{{ n.month }}{% endif %}</time>
-    <span class="icon" role="img" aria-label="{{ n.type }}">{{ ICON[n.type] }}</span>
-    <p>{{ n.html|safe }}</p>
-  </li>
-  {% endfor %}
-</ul>
-{% endmacro %}
+{# Next to a paper. The author list has the same names and links, so the keyboard and screen readers skip these. #}
+{% macro face(s, i, role, lead="") -%}
+<a class="face{{ lead }}" style="--i:{{ i }}" data-tip="{{ role }}: {{ s.name }}"{% if s.url %} href="{{ s.url }}" tabindex="-1"{% endif %}>{{ bubble(s) }}</a>
+{%- endmacro %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,6 +29,7 @@
 <script type="application/ld+json">{{ structured|safe }}</script>
 <script type="module" src="js/string/string.js"></script>
 <script type="module" src="js/papers.js"></script>
+<script type="module" src="js/news.js"></script>
 <script type="module" src="js/spotlights.js"></script>
 <script type="module" src="js/agents.js"></script>
 <script defer src="js/scramble.js"></script>
@@ -53,11 +47,14 @@
     {% for r in profile.roles %}
     <p><b>{{ r.title }}</b><br><a href="{{ r.url }}">{{ r.where }}</a><br>{{ r.unit }}</p>
     {% endfor %}
-    <ul>
-      {% for l in profile.links %}
-      <li><a href="{{ l.url }}" rel="me">{{ l.get("label", l.name) }}</a></li>
-      {% endfor %}
-    </ul>
+    <div>
+      <ul>
+        {% for l in profile.links %}
+        <li><a href="{{ l.url }}" rel="me">{{ l.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="email" data-order="{{ profile.email.order|tojson }}"><span translate="no" aria-hidden="true">{{ profile.email.scrambled }}</span> <button type="button">Unscramble email</button></p>
+    </div>
   </div>
 </header>
 
@@ -68,7 +65,6 @@
     {% for para in profile.about_html %}
     <p>{{ para|safe }}</p>
     {% endfor %}
-    <p class="email" data-order="{{ profile.email.order|tojson }}"><span translate="no" aria-hidden="true">{{ profile.email.scrambled }}</span> <button type="button" aria-label="unscramble email address">unscramble</button></p>
     <p>Not human? See <a href="/AGENTS.md">AGENTS.md</a>.</p>
   </div>
 </section>
@@ -76,13 +72,16 @@
 <section class="row news">
   <h2>News</h2>
   <div>
-    {{ news_list(news_recent) }}
-    {% if news_older %}
-    <details>
-      <summary><span>More</span><span>Less</span></summary>
-      {{ news_list(news_older) }}
-    </details>
-    {% endif %}
+    <ul>
+      {% for n in news %}
+      <li>
+        <time datetime="{{ n.date }}"{% if not loop.changed(n.month) %} class="same"{% endif %}>{{ n.month }}</time>
+        <span class="icon" role="img" aria-label="{{ n.type }}">{{ ICON[n.type] }}</span>
+        <p>{{ n.html|safe }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <nav class="pager" aria-label="Pages of news"></nav>
   </div>
 </section>
 
@@ -99,12 +98,10 @@
     {% for era in ("recent", "formative") %}
     <ul class="{{ era }}">
       {% for s in spotlights[era] %}
-      <li>
-        <a class="spot" href="#{{ s.papers[0] }}"{% if s.sound %} data-sound="{{ s.sound }}"{% endif %}>
-          <img src="spotlights/{{ s.animation }}.svg" width="640" height="400" alt="{{ s.alt }}">
-          <h3>{{ s.name }}</h3>
-          <p>{{ s.tagline }}</p>
-        </a>
+      <li class="spot"{% if s.sound %} data-sound="{{ s.sound }}"{% endif %}>
+        <img src="spotlights/{{ s.animation }}.svg" width="640" height="400" alt="{{ s.alt }}">
+        <h3><a href="#{{ s.papers[0] }}">{{ s.name }}</a></h3>
+        <p>{{ s.tagline }}</p>
       </li>
       {% endfor %}
     </ul>
@@ -113,8 +110,10 @@
 </section>
 
 <section class="row lab">
-  <h2>{{ profile.lab.name }}</h2>
-  <p><a href="{{ profile.lab.url }}">{{ profile.lab.long }}</a></p>
+  <div>
+    <h2>{{ profile.lab.name }}</h2>
+    <p><a href="{{ profile.lab.url }}">{{ profile.lab.long }}</a></p>
+  </div>
   {# The lab as a score: the logo is the clef, and each PhD student is a note. #}
   <div class="staff" style="--notes:{{ staff|length }}">
     <a class="clef" href="{{ profile.lab.url }}" aria-label="{{ profile.lab.name }}, {{ profile.lab.long }}">{% include "gclef.svg" %}</a>
@@ -126,7 +125,10 @@
 
 <section class="row papers">
   <div class="filters">
-    <h2>Papers</h2>
+    <div class="top">
+      <h2>Papers</h2>
+      <button type="button" class="clear" hidden>Clear filters</button>
+    </div>
     <div class="words" role="group" aria-label="Filter by topic">
       {% for t in tags %}<button type="button" data-filter="topic" value="{{ t }}" aria-pressed="false">{{ t }}</button>
       {% endfor %}
@@ -145,11 +147,13 @@
     <ul>
       {% for p in papers %}
       <li class="paper" id="{{ p.id }}" data-topic="{{ p.tags|join(" ") }}" data-type="{{ p.type }}" data-person="{{ p.people|map(attribute="key")|join(" ") }}"{% if p.honor %} data-honored="yes"{% endif %}>
-        {% if p.led_by %}
-        <div class="led">{% for s in p.led_by %}{{ bubble(s) }}{% endfor %}</div>
-        {% endif %}
+        <div class="faces" style="--leads:{{ p.leads|length }}" aria-hidden="true">
+          {% for s in p.leads %}{{ face(s, loop.index0, "First Author" if p.leads|length == 1 else "Co-First Author", " lead") }}{% endfor %}
+          {% for s in p.helpers %}{{ face(s, loop.index0, "Supporting Author") }}{% endfor %}
+
+        </div>
         <div class="what">
-          <h3>{{ p.gist|md }}</h3>
+          <h3>{% if p.honor %}<span class="medal" aria-hidden="true">{{ "🗣️" if p.honor == "Oral" else "🏅" }}</span> {% endif %}{{ p.gist|md }}</h3>
           <p>{{ p.title|md }}</p>
           <p class="authors">
             {% for a in p.authors_shown %}
@@ -177,7 +181,7 @@
       </li>
       {% endfor %}
     </ul>
-    <p class="none"></p>
+    <p class="none" hidden>No papers match. <button type="button" class="clear">Clear filters</button></p>
     <p class="count" role="status"></p>
     <nav class="pager" aria-label="Pages of papers"></nav>
   </div>
@@ -185,8 +189,8 @@
 </main>
 
 <footer class="row">
-  <p>Last updated {{ updated.strftime("%b %-d %Y") }}</p>
-  <p><a href="{{ code }}">Code</a> <span>AI disclosure: Design by Chris, code by Claude, reviewed by Chris</span></p>
+  <p>Last updated {{ updated.strftime("%b %-d %Y") }} (<a href="{{ code }}">Code</a>)</p>
+  <p>AI Disclosure: Content/Design by Chris, Code by Claude, Verified by Chris</p>
 </footer>
 
 </body>

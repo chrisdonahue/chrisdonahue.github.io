@@ -10,7 +10,7 @@ Edit a file in `content/` and push to `main`. The site updates by itself in a mi
 |---|---|
 | News | [news.md](content/news.md), one line per item |
 | Papers | [papers.yaml](content/papers.yaml) |
-| Students | [people.yaml](content/people.yaml), one line each, pictures in `people/` |
+| Students | [people.yaml](content/people.yaml), pictures in `people/` |
 | Name, roles, bio, links | [profile.yaml](content/profile.yaml) |
 | Research projects | [spotlights.yaml](content/spotlights.yaml) |
 | Venue names | [venues.yaml](content/venues.yaml) |

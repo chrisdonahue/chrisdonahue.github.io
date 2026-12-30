@@ -18,16 +18,16 @@ fieldset { border: 0; }
 legend, .count { position: absolute; clip-path: inset(50%); }
 b, h1, h2, h3 { font-weight: 600; }
 h1, .name p { font-size: var(--l); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.name p { font-size: calc(var(--l) * .82); margin-top: .22em; }
 h2 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
 h3 { font-size: inherit; text-wrap: balance; }
 .paper h3 { font-size: var(--m); line-height: 1.25; letter-spacing: -.01em; }
+.medal { font-size: .8em; vertical-align: .06em; }                 /* honored; the venue line says how */
 
 button { font: inherit; color: inherit; background: none; border: 0; }
-button, summary, label { cursor: pointer; }
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
-a, summary, .email button, .refs button { color: inherit; text-decoration: underline 1px var(--rule); text-underline-offset: .2em; }
-:is(a, button, summary):hover { text-decoration-color: currentColor; }
+button, label { cursor: pointer; }
+a, .email button, .refs button, .clear { color: inherit; text-decoration: underline 1px var(--rule); text-underline-offset: .2em; }
+:is(a, button):hover { text-decoration-color: currentColor; }
 /* Things to choose between. The chosen one is black, semibold and underlined. */
 label span, .words button, .people button, .pager button { color: var(--gray); }
 :is(label:hover span, .words button:hover, .people button:hover, .pager button:hover) { color: var(--ink); }
@@ -46,11 +46,13 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 .roles { grid-template-columns: var(--left) repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 .roles > :first-child { margin-right: calc(20px - var(--gap)); }
 .roles > :nth-child(2) { margin-left: calc(var(--gap) - 20px); }
-.roles > ul { grid-column: 3 / -1; margin-left: calc((var(--gap) - 20px) * 2 / 3); display: flex; flex-wrap: wrap; gap: 0 20px; }
+.roles > div { grid-column: 3 / -1; margin-left: calc((var(--gap) - 20px) * 2 / 3); }
+.roles ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-.about { align-items: start; }
-.about img { border-radius: 6px; }
-.about > div { max-width: 36em; margin-top: -.4em; }
+/* The picture is exactly as tall as the words: from the top of the first line's capitals to the last line's baseline, .4em in from either end. */
+.about { position: relative; align-items: start; }
+.about img { position: absolute; left: var(--edge); top: .4em; width: auto; height: calc(100% - .8em); aspect-ratio: 1; border-radius: 6px; }
+.about > div { grid-column: 2; max-width: 36em; }
 .about p + p { margin-top: 1em; }
 .about a { white-space: nowrap; }
 .email span { display: inline-block; white-space: pre; }
@@ -59,27 +61,26 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 
 .news li { display: grid; grid-template-columns: 96px 36px minmax(0, 38em); padding-block: 4px; }
 .news time, .tags, .authors, .spot p { color: var(--gray); }
-.news details { display: flex; flex-direction: column; }
-.news summary { align-self: start; margin: 4px 0 0 132px; }
-.news [open] summary { order: 2; }
-.news details:not([open]) summary span + span, .news [open] summary span:first-child { display: none; }
+.news .same { visibility: hidden; }                        /* a month is said once, and again at the top of a page */
+.news li:nth-child(1 of :not([hidden])) time { visibility: visible; }
+.news .pager { --in: 132px; margin-top: 12px; }
 
 .research > div:first-child { align-self: start; }
-.research h2, .filters h2 { margin-bottom: 10px; }
+.research h2, .top, .lab h2 { margin-bottom: 10px; }
 .research label { margin-right: 20px; }
 .research input { position: absolute; opacity: 0; }
 .research ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
 .research:has([value=recent]:checked) .formative, .research:has([value=formative]:checked) .recent { display: none; }
-.spot { display: block; text-decoration: none; }
 .spot p { text-wrap: balance; }
 .spot :is(img, .picture) { aspect-ratio: 8 / 5; border-radius: 6px; margin-bottom: 14px; overflow: hidden; background: #f4f4f3; }
 
 /* Round pictures. --bubble is the size. */
 .bubble {
   display: inline-grid; place-items: center; flex: none; overflow: hidden; width: var(--bubble); height: var(--bubble);
-  border-radius: 50%; background: #ececec; color: #555; font-size: calc(var(--bubble) * .36); font-weight: 400; line-height: 1;
+  border-radius: 50%; isolation: isolate; background: #efefef;
 }
-.bubble img { height: 100%; object-fit: cover; }
+.bubble svg { display: block; width: 100%; fill: #b4b4b4; }                 /* someone without a picture */
+.bubble img { height: 100%; object-fit: cover; mix-blend-mode: multiply; }      /* a white background turns light gray, so it is still a circle */
 
 /* The lab. One line at any width: --space, the distance between staff lines, shrinks until everyone fits. */
 .lab { container-type: inline-size; }
@@ -97,24 +98,43 @@ h1, .name p { margin-left: -.04em; }                     /* big letters sit in a
 .note:hover .who { text-decoration: underline 1px; text-underline-offset: .2em; }
 
 .papers, .paper { scroll-margin-top: 40px; }
+/* The paper a link led to. It stays marked until it has been in sight for a moment. */
+.paper { isolation: isolate; }
+.paper::before { content: ''; position: absolute; z-index: -1; inset: -14px -16px 14px -80px; border-radius: 6px; background: #efefee; opacity: 0; transition: opacity 1s 1.6s; }
+.paper.meant::before { opacity: 1; transition: none; }
 .filters { position: sticky; top: 40px; align-self: start; }
-.words { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 16px; }
+.words { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 16px; padding-right: calc(88px - var(--gap)); }          /* clear of the faces */
 .people { --bubble: 32px; display: grid; justify-items: start; }
 .people button { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
-.papers ul:focus { outline: none; }
-.papers ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 1fr); column-gap: 20px; }
+.top { display: flex; align-items: baseline; gap: 16px; }
+ul:focus, .paper:focus { outline: none; }
+.papers ul { display: grid; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 1fr); column-gap: 20px; }
 .paper { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: first baseline; padding-bottom: 32px; }
 .what, .summary { grid-column: span 2; }
-.led { --bubble: 40px; position: absolute; right: calc(100% + 14px); top: 2px; display: flex; gap: 4px; }
+/* Who worked on it. The first author is always the same size in the same place. Co-leads are as big, and go behind, down and to the right.
+   The others are small and sit on the first author's rim: from the bottom right on around, or with co-leads, from the empty corner above those. */
+.faces { --big: 40px; --down: calc((var(--leads) - 1) * 28px); position: absolute; right: calc(100% + 28px); top: 2px; width: var(--big); }
+.face { --bubble: 21px; --turn: calc(45deg + var(--i) * 57deg); --rim: 22px; position: absolute; height: var(--bubble); border-radius: 50%; left: calc(9.5px + cos(var(--turn)) * var(--rim)); top: calc(9.5px + sin(var(--turn)) * var(--rim)); }
+.faces:has(.lead + .lead) .face { --turn: calc(-27deg - var(--i) * 45deg); --rim: 30px; }
+.faces .face.lead { --bubble: var(--big); left: calc(var(--i) * 14px / max(1, var(--leads) - 1)); top: calc(var(--i) * 28px); }
+.face .bubble { position: relative; z-index: 9; outline: 2px solid #fff; }
+.lead .bubble { z-index: calc(8 - var(--i)); }
+@media (hover: hover) {
+  .face:hover::after {
+    content: attr(data-tip); position: absolute; z-index: 10; right: -6px; bottom: calc(100% + 6px); padding: 1px 8px;      /* never over the title */
+    border-radius: 4px; background: var(--ink); color: #fff; white-space: nowrap; pointer-events: none;
+  }
+}
 .authors span { white-space: nowrap; }
 .authors b { color: var(--ink); font-weight: 400; }
 .venue { font-weight: 600; }
 .refs { display: flex; flex-wrap: wrap; column-gap: 14px; }
 .summary { margin-top: 10px; }
 .where p { text-wrap: balance; }
-.pager button { margin-right: 20px; }
-footer { margin-top: 64px; padding-bottom: 48px; color: var(--gray); }
-footer a { margin-right: 20px; }
+.pager { display: flex; flex-wrap: wrap; column-gap: 28px; margin-left: var(--in, 0); }
+.pager div { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.pager :disabled { opacity: .4; pointer-events: none; }
+footer.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 64px; padding-bottom: 48px; color: var(--gray); }
 
 /* "Not human?" shows this instead of the page. */
 body > pre { max-width: 88ch; padding: 24px 20px; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -136,14 +156,18 @@ body.raw > :not(pre), body:not(.raw) > pre { display: none; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
   .roles > * { margin-inline: 0 !important; }
-  .roles > ul { grid-column: 1 / -1; }
+  .roles > div { grid-column: 1 / -1; }
   .about { grid-template-columns: 176px minmax(0, 1fr); column-gap: 32px; }
+  .about img { position: static; width: 100%; height: auto; }
+  .about > div { margin-top: -.4em; }
   .news h2 { margin-bottom: 12px; }
   .filters { position: static; margin-bottom: 24px; }
+  .words { padding-right: 0; }
   .people { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
   .people button { gap: 8px; }
   .paper { display: block; padding-bottom: 20px; }
-  .led { position: static; float: right; margin-left: 12px; }
+  .paper::before { inset: -10px -12px 10px; }
+  .faces { position: relative; right: 0; float: right; margin: 0 14px 0 24px; height: calc(var(--big) + var(--down)); }
   .where { display: flex; flex-wrap: wrap; column-gap: 12px; }
   .refs { width: 100%; }
   .summary { margin: 0 0 12px; }
@@ -151,19 +175,20 @@ body.raw > :not(pre), body:not(.raw) > pre { display: none; }
 
 /* Fingers need 44px. The words stay where they are. */
 @media (max-width: 960px), (pointer: coarse) {
-  .roles a, .email button, .lab p a, .news summary, footer a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .roles a, .email button, .lab p a, .spot h3 a, .clear, footer a { display: inline-block; padding-block: 10px; margin-block: -10px; }
   .roles li a, .refs :is(a, button), label, .words button, .pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-block: 0; padding: 0; }
-  .roles ul { margin-top: -10px; }
-  .roles li a { justify-content: start; }
+  .roles ul { margin-block: -10px; }
+  .roles li a { justify-content: start; padding-inline: 10px; margin-inline: -10px; }
   .refs { column-gap: 0; margin-inline: -8px; }
   .refs :is(a, button) { padding-inline: 8px; }
-  .words, .pager { gap: 0; margin-inline: -10px; }
+  .words { gap: 0; margin-inline: -10px; }
+  .pager, .pager div { column-gap: 0; }
   .words button, .pager button { padding-inline: 10px; margin: 0; }
   .words { margin-bottom: 8px; }
-  .pager { margin-inline: -18px; }
+  .pager { margin-inline: calc(var(--in, 0px) - 18px) -18px; }
+  .pager div + div { margin-left: 8px; }
   .people button { min-height: 44px; }
-  .research h2, .filters h2 { margin-bottom: 0; }
-  .news summary { margin: -2px 0 -10px 132px; }
+  .research h2, .top { margin-bottom: 0; }
 }
 
 @media (max-width: 640px) {
@@ -172,14 +197,14 @@ body.raw > :not(pre), body:not(.raw) > pre { display: none; }
   .string { margin-block: 72px 48px; }
   .roles { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   .about { grid-template-columns: minmax(0, 1fr); }
+  .about > div { grid-column: 1; margin-top: 0; }
   .about img { width: 150px; margin-bottom: 20px; }
   .news li { grid-template-columns: 36px minmax(0, 1fr); }
   .news time { grid-column: 1 / -1; padding-top: 8px; }
-  .news time:empty { display: none; }
-  .news summary { margin-left: 36px; }
+  .news .pager { --in: 0px; }
+  .news li:not(:nth-child(1 of :not([hidden]))) .same { display: none; }
   .research ul { grid-template-columns: minmax(0, 1fr); }
   .authors { text-wrap: wrap; }
-  footer span { display: block; }
 }
 @media (max-width: 340px) {
   .note { font-size: 11px; }

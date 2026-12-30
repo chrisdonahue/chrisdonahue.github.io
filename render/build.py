@@ -79,7 +79,6 @@ def build():
     if hashlib.sha256((LAYOUT / "js/scramble.js").read_bytes()).hexdigest() != SCRAMBLE:
         raise content.ContentError("layout/js/scramble.js has changed. It has to stay exactly as it is at jeffdonahue.com/scramble.js")
     profile, papers, today = c["profile"], c["papers"], dt.date.today()
-    months_ago = lambda n: (today.year - n["day"].year) * 12 + today.month - n["day"].month
     credits = dict(re.findall(r"^- `([\w-]+)`: (.*)$", (ROOT / "spotlights/sound/README.md").read_text(), re.M))
     for s in (s for era in c["spotlights"].values() for s in era):       # each picture describes itself in its <title>
         svg = ROOT / f"spotlights/{s['animation']}.svg"
@@ -94,7 +93,6 @@ def build():
     about = html.unescape(re.sub(r"<[^>]+>", "", profile["about_html"][0]))                 # the first paragraph, for search results and shared links
     c |= {"site": SITE, "today": today, "description": about, "structured": structured_data(profile, papers, about),
           "staff": staff, "updated": dt.date.fromisoformat(commit or str(today)), "code": "https://github.com/chrisdonahue/chrisdonahue.github.io",
-          "news_recent": [n for n in c["news"] if months_ago(n) < 4], "news_older": [n for n in c["news"] if 4 <= months_ago(n) <= 12],
           "paper_url": lambda id: next(iter(c["by_id"][id]["links"].values()), f"{SITE}/#{id}")}
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(LAYOUT), autoescape=lambda name: "html" in name, undefined=jinja2.StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.filters["md"] = lambda s: Markup(content.md.renderInline(s.strip()))

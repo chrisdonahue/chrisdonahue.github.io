@@ -1,7 +1,7 @@
 // Karplus-Strong, as in CMU 15-322. A delay line one period long is filled with noise and read around and around.
 // Each trip averages neighboring samples, so the highs die first, and scales by a factor that sets the decay time.
 const SIZE = 4096;                                // samples of delay line, a power of two; enough for 50 Hz at 192 kHz
-const LEVEL = .08;                                // loudness (RMS) of the hardest pluck
+const LEVEL = .08;                                // loudness (RMS) of a firm pluck
 const smooth = ms => 1 - Math.exp(-1000 / (ms * sampleRate));     // how far to glide toward a goal in each sample
 const GLIDE = smooth(20), DECLICK = 1 - smooth(1.5);
 
@@ -20,17 +20,18 @@ class PluckedString {
 
   damp() { if (!this.silent) this.tune(this.hz, .12); }           // a finger on the string
 
-  // at: where along the string, 0 to 1. force: 0 to 1. pan: -1 to 1.
-  pluck(hz, at, force, pan) {
+  // at: where along the string, 0 to 1. force: 1 is firm, more is pulled by hand. pan: -1 to 1. bent: how far the pull had raised the pitch.
+  pluck(hz, at, force, pan, bent = 1) {
     this.goal.pan = pan;
     this.tune(hz);
     this.keep = this.goal.keep;                   // the finger that was damping it has let go
-    const n = Math.round(sampleRate / hz), bright = 1 - Math.exp(-2 * Math.PI * (700 + 4000 * force * force) / sampleRate);
+    if (bent > 1) this.delay = sampleRate / (hz * bent) - .5;     // and the pitch falls back
+    const hard = Math.min(1, force), n = Math.round(sampleRate / hz), bright = 1 - Math.exp(-2 * Math.PI * (700 + 4000 * hard * hard) / sampleRate);
     const white = Float32Array.from({ length: n }, () => Math.random() * 2 - 1), noise = new Float32Array(n);
     for (let i = 0, low = 0; i < 2 * n; i++) noise[i % n] = low += bright * (white[i % n] - low);     // twice around, so the ends meet
     // A string plucked at 1/k of its length can't sound every k-th harmonic. Neither can noise minus itself 1/k of a period ago.
     const d = Math.min(n - 1, Math.max(1, Math.round(at * n))), comb = noise.map((x, i) => x - noise[(i + d) % n]);
-    const scale = force * LEVEL / Math.sqrt(comb.reduce((sum, x) => sum + x * x, 0) / n);
+    const scale = Math.min(force, Math.sqrt(force)) * LEVEL / Math.sqrt(comb.reduce((sum, x) => sum + x * x, 0) / n);
     this.burst = comb.map(x => x * scale);
     this.played = 0;
     this.silent = false;

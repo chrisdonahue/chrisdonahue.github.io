@@ -77,7 +77,7 @@ Loader.add_constructor("tag:yaml.org,2002:timestamp", Loader.construct_yaml_time
 def read(name, kind):
     try:
         text = (CONTENT / name).read_text("utf-8")
-        lost = re.search(r"^ {0,2}(?:- )?(title|authors|gist|name|short|tagline|goal|check): (?![\"'|>{\[]).*?\S (#\S.*)", text, re.M)
+        lost = re.search(r"^ {0,2}(?:- )?(title|authors|gist|name|short|tagline|goal|about|bio|check): (?![\"'|>{\[]).*?\S (#\S.*)", text, re.M)
         need(not lost, lost and f"{name}: put this {lost[1]} in quotes, or everything from the # on is lost\n  {lost[0].strip()}")
         data = yaml.load(text, Loader)
     except (yaml.YAMLError, ValueError) as e:
@@ -117,7 +117,6 @@ def load_people():
         need(not s.get("photo") or (CONTENT / "people" / s["photo"]).exists(), f"{where}: no picture at content/people/{s.get('photo')}")
         s["photo"], s["url"], s["filter"] = s.get("photo"), s.get("url"), s.get("filter", False)
         s["key"] = re.sub(r"\W+", "-", s["short"].lower())
-        s["initials"] = "".join(w[0] for w in s["name"].split())
         s["on_staff"] = s["kind"] == "phd" and s["active"]
     need(len({s["key"] for s in people}) == len(people), "people.yaml: two people have the same short name")
     return people
@@ -148,10 +147,10 @@ def load_venues():
 
 
 def shorten(byline):
-    """A very long author list keeps the first author, me and the last. In between go the numbers left out."""
+    """A very long author list keeps the first author, me, everyone in people.yaml and the last. In between go the numbers left out."""
     if len(byline) <= LONG:
         return byline
-    keep = [i for i, a in enumerate(byline) if i in (0, len(byline) - 1) or a["me"]]
+    keep = [i for i, a in enumerate(byline) if i in (0, len(byline) - 1) or a["me"] or a["person"]]
     shown = []
     for i, after in zip(keep, [*keep[1:], None]):
         shown.append(byline[i])
@@ -162,7 +161,7 @@ def shorten(byline):
     return shown
 
 
-def load_papers(people, venues):
+def load_papers(people, venues, me):
     by_name, papers, todo = {s["name"]: s for s in people}, [], []
     ids, ids_arxiv, titles = set(), {}, {}
     for i, p in enumerate(read("papers.yaml", list)):
@@ -214,6 +213,7 @@ def load_papers(people, venues):
         need("†" not in p["authors"] and "..." not in p["authors"], f"{where}: list every author, with ** for equal senior. The page adds the dagger and shortens long lists")
         for a in p["authors"].split(","):
             name, stars = re.fullmatch(r"(.*?)\s*(\**)", " ".join(a.split())).groups()
+            need("*" not in name, f"{where}: in {a.strip()}, the stars go after the whole name, like Lynn Ye*")
             need(len(stars) <= 2, f"{where}: {a.strip()} has too many stars. * is equal first, ** is equal senior")
             p["byline"].append({"name": name, "mark": ["", "*", "†"][len(stars)], "me": name == ME, "person": by_name.get(name)})
         need(any(a["me"] for a in p["byline"]), f"{where}: {ME} isn't among the authors")
@@ -223,7 +223,11 @@ def load_papers(people, venues):
                 todo.append(f"{p['id']}: is {a['name']} the same person as {close[0]} in people.yaml?")
         first_equal = p["byline"][0]["mark"] == "*"
         p["people"] = [a["person"] for a in p["byline"] if a["person"]]
-        p["led_by"] = [a["person"] for i, a in enumerate(p["byline"]) if a["person"] and a["person"]["kind"] != "collaborator" and (i == 0 or first_equal and a["mark"] == "*")]
+        for i, a in enumerate(p["byline"]):
+            a["lead"] = i == 0 or first_equal and a["mark"] == "*"
+        # The faces next to it: whoever led it, with a stand-in for people I have no picture of, and then others I mentored. Collaborators need a picture.
+        p["leads"] = [me if a["me"] else a["person"] or {"name": a["name"], "photo": None, "url": None} for a in p["byline"] if a["lead"]]
+        p["helpers"] = [a["person"] for a in p["byline"] if not a["lead"] and a["person"] and (a["person"]["kind"] != "collaborator" or a["person"]["photo"])]
         p["authors_shown"] = shorten(p["byline"])
 
         need(all(a["name"] for a in p["byline"]), f"{where}: there's an extra comma in authors")
@@ -270,7 +274,7 @@ def load_news(papers, all_ids):
         linked = re.sub(r"\(paper:([\w-]+)\)", r"(#\1)", m[3])
         html = md.renderInline(linked)
         need("](" not in html and all(h.startswith(("#", "http://", "https://")) for h in re.findall(r'href="([^"]*)"', html)), f"news.md line {n}: a link here is broken\n  {line}")
-        items.append({"date": m[1], "day": day, "month": day.strftime("%b %Y"), "type": m[2], "source": m[3], "html": html})
+        items.append({"date": m[1], "month": day.strftime("%b %Y"), "type": m[2], "source": m[3], "html": html})
     items.sort(key=lambda n: n["date"], reverse=True)
     return items, todo
 
@@ -278,10 +282,13 @@ def load_news(papers, all_ids):
 def load():
     """All of content/, checked, with the relationships between files worked out."""
     venues, people = load_venues(), load_people()
-    papers, ids, todo = load_papers(people, venues)
-    news, news_todo = load_news(papers, ids)
     profile, projects = read("profile.yaml", dict), read("spotlights.yaml", list)
-    fields("profile.yaml", profile, ["name", "photo", "goal", "roles", "lab", "about", "links", "email"], ["values", "before"])
+    fields("profile.yaml", profile, ["name", "photo", "goal", "roles", "lab", "about", "bio", "links", "email"], ["values", "before"])
+    for k in ("about", "bio"):
+        need(isinstance(profile[k], str) and profile[k].strip(), f"profile.yaml: {k} is text, like  {k}: |  with the words indented below it")
+        web(f"profile.yaml: {k}", *re.findall(r'href="([^"]*)"', md.render(profile[k])))
+    papers, ids, todo = load_papers(people, venues, {"name": profile["name"], "photo": profile["photo"], "url": None})
+    news, news_todo = load_news(papers, ids)
     for x in profile["roles"]:
         fields("profile.yaml: roles", x, ["title", "where", "unit", "url", "since"])
     for x in profile.get("before") or []:
@@ -289,7 +296,7 @@ def load():
     fields("profile.yaml: lab", profile["lab"], ["name", "long", "url"])
     fields("profile.yaml: email", profile["email"], ["scrambled", "order"])
     for x in profile["links"]:
-        fields("profile.yaml: links", x, ["name", "url"], ["label"])
+        fields("profile.yaml: links", x, ["name", "url"])
     web("profile.yaml", *(x["url"] for x in [*profile["roles"], *profile["links"], profile["lab"]]))
     need((CONTENT / "people" / profile["photo"]).exists(), f"profile.yaml: no picture at content/people/{profile['photo']}")
     by_id = {p["id"]: p for p in papers}
@@ -307,6 +314,5 @@ def load():
     for era, some in spotlights.items():
         need(some, f"spotlights.yaml: there is no {era} project")
     profile["about_html"] = [md.renderInline(x.replace("\n", " ")) for x in profile["about"].strip().split("\n\n")]
-    web("profile.yaml: about", *re.findall(r'href="([^"]*)"', "".join(profile["about_html"])))
     return {"profile": profile, "people": people, "papers": papers, "by_id": by_id, "news": news, "spotlights": spotlights,
             "venues": venues, "tags": TAGS, "types": TYPES, "link_names": LINK_NAMES}, todo + news_todo
