@@ -1,32 +1,116 @@
-# Short name -> how it's written out in BibTeX and AGENTS.md. kind: conference | journal | workshop | thesis | patent
-CHI:         {kind: conference, name: ACM CHI Conference on Human Factors in Computing Systems}
-UIST:        {kind: conference, name: ACM Symposium on User Interface Software and Technology}
-IUI:         {kind: conference, name: ACM Conference on Intelligent User Interfaces}
-ICLR:        {kind: conference, name: International Conference on Learning Representations}
-ICML:        {kind: conference, name: International Conference on Machine Learning}
-NeurIPS:     {kind: conference, name: Advances in Neural Information Processing Systems}
-COLM:        {kind: conference, name: Conference on Language Modeling}
-ACL:         {kind: conference, name: Annual Meeting of the Association for Computational Linguistics}
-ISMIR:       {kind: conference, name: International Society for Music Information Retrieval Conference}
-ICASSP:      {kind: conference, name: "IEEE International Conference on Acoustics, Speech, and Signal Processing"}
-INTERSPEECH: {kind: conference, name: INTERSPEECH}
-TMLR:        {kind: journal,    name: Transactions on Machine Learning Research}
-NAACL:       {kind: conference, name: "Conference of the North American Chapter of the Association for Computational Linguistics"}
-AAAI:        {kind: conference, name: AAAI Conference on Artificial Intelligence}
-ICME:        {kind: conference, name: IEEE International Conference on Multimedia and Expo}
-WASPAA:      {kind: conference, name: IEEE Workshop on Applications of Signal Processing to Audio and Acoustics}
-ICMC:        {kind: conference, name: International Computer Music Conference}
-TASLP:       {kind: journal,    name: "IEEE/ACM Transactions on Audio, Speech, and Language Processing"}
-JASA:        {kind: journal,    name: The Journal of the Acoustical Society of America}
+# Every venue, under the short name the page shows and papers.yaml uses.
+#
+# name:        the full name, for BibTeX and AGENTS.md
+# type:        conference, journal, or workshop
+# acceptance:  by year, filled in by hand as numbers turn up. Nothing shows it yet.
+#
+# XYZ:
+#   name: Conference on XYZ
+#   type: conference
+#   acceptance:
+#     2002: {submissions: 200, accepted: 50}
+#     2001: {rate: 25%}
 
-NeurIPS Workshop: {kind: workshop, name: NeurIPS Workshops}
-ISMIR LBD:        {kind: workshop, name: ISMIR Late-Breaking Demo Session}
-NAACL SRW:        {kind: workshop, name: NAACL Student Research Workshop}
-NAACL Demos:      {kind: workshop, name: NAACL System Demonstrations}
-HCMIR:            {kind: workshop, name: Workshop on Human-Centric Music Information Retrieval}
-RenCon:           {kind: workshop, name: "RenCon, Expressive Performance Rendering Competition"}
+CHI:
+  name: ACM CHI Conference on Human Factors in Computing Systems
+  type: conference
 
-PhD Thesis: {kind: thesis, name: "PhD thesis, University of California San Diego"}
-MA Thesis:  {kind: thesis, name: "Master's thesis, University of California San Diego"}
-BS Thesis:  {kind: thesis, name: "Undergraduate thesis, The University of Texas at Austin"}
-US Patent Application: {kind: patent, name: US Patent Application}
+UIST:
+  name: ACM Symposium on User Interface Software and Technology
+  type: conference
+
+IUI:
+  name: ACM Conference on Intelligent User Interfaces
+  type: conference
+
+ICLR:
+  name: International Conference on Learning Representations
+  type: conference
+
+ICML:
+  name: International Conference on Machine Learning
+  type: conference
+
+NeurIPS:
+  name: Advances in Neural Information Processing Systems
+  type: conference
+
+COLM:
+  name: Conference on Language Modeling
+  type: conference
+
+AAAI:
+  name: AAAI Conference on Artificial Intelligence
+  type: conference
+
+ACL:
+  name: Annual Meeting of the Association for Computational Linguistics
+  type: conference
+
+NAACL:
+  name: Conference of the North American Chapter of the Association for Computational Linguistics
+  type: conference
+
+ISMIR:
+  name: International Society for Music Information Retrieval Conference
+  type: conference
+
+ICASSP:
+  name: IEEE International Conference on Acoustics, Speech, and Signal Processing
+  type: conference
+
+INTERSPEECH:
+  name: INTERSPEECH
+  type: conference
+
+ICME:
+  name: IEEE International Conference on Multimedia and Expo
+  type: conference
+
+WASPAA:
+  name: IEEE Workshop on Applications of Signal Processing to Audio and Acoustics
+  type: conference
+
+ICMC:
+  name: International Computer Music Conference
+  type: conference
+
+TMLR:
+  name: Transactions on Machine Learning Research
+  type: journal
+
+TASLP:
+  name: IEEE/ACM Transactions on Audio, Speech, and Language Processing
+  type: journal
+
+ISMIR LBD:
+  name: ISMIR Late-Breaking Demo Session
+  type: workshop
+
+NAACL SRW:
+  name: NAACL Student Research Workshop
+  type: workshop
+
+NAACL Demos:
+  name: NAACL System Demonstrations
+  type: conference
+
+HCMIR:
+  name: Workshop on Human-Centric Music Information Retrieval
+  type: workshop
+
+NeurIPS Audio Imagination Workshop:
+  name: "NeurIPS Workshop on Audio Imagination: AI-Driven Speech, Music, and Sound Generation"
+  type: workshop
+
+NeurIPS Open-World Agents Workshop:
+  name: NeurIPS Workshop on Open-World Agents
+  type: workshop
+
+NeurIPS Cultures in AI Workshop:
+  name: NeurIPS Workshop on Cultures in AI/AI in Culture
+  type: workshop
+
+NeurIPS ML for Creativity and Design Workshop:
+  name: NeurIPS Workshop on Machine Learning for Creativity and Design
+  type: workshop
