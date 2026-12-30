@@ -1,4 +1,4 @@
-{% set ICON = {"paper": "📜", "preprint": "📜", "award": "🏅", "press": "🗞️", "release": "🌐", "talk": "🎤", "funding": "🎶", "people": "👋", "teaching": "🧑‍🏫", "service": "🛎️", "milestone": "🪑", "book": "🧑‍🏫"} %}
+{% set ICON = {"paper": "📜", "preprint": "📜", "award": "🏅", "press": "🗞️", "release": "🌐", "talk": "🎤", "funding": "🎶", "people": "👋", "teaching": "🧑‍🏫", "service": "🛎️", "milestone": "🪑", "book": "🧑‍🏫", "personal": "❤️"} %}
 {% macro bubble(s) -%}
 <span class="bubble" aria-hidden="true">{% if s.photo %}<img src="people/{{ s.photo }}" alt="" width="96" height="96">{% else %}{{ s.initials }}{% endif %}</span>
 {%- endmacro %}

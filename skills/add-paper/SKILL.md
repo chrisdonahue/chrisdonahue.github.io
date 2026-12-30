@@ -34,7 +34,7 @@ Copy the title, every author in order, and the date of the first version (`<publ
 - `tags`: the main topic first. DSP is for a new way to process or generate audio itself, not for symbolic music or benchmarks.
 - `authors`: everyone, however many. The page shortens long lists.
 - `links`: every paper needs `pdf`, a direct link to the file. For arXiv it is `https://arxiv.org/pdf/` and the id, with no version. Then look for a project page, demo, code, data, model, video, slides, poster or blog post: in the record's `<arxiv:comment>`, in the whole PDF, on the project page, and in the code's README. Open each one before adding it.
-- `submitted`: the final paper deadline from the venue's own call for papers. For a journal, the day it was submitted. Leave it out if you can't find it, and the build will ask for it.
+- `submitted`: the final paper deadline from the venue's own call for papers. For a journal, the day it was submitted. Leave it out if you can't find it. The build asks about the missing ones, except for journals.
 - Spell students exactly as in `content/people.yaml`. If a student prints their name differently on this paper, keep the spelling from `people.yaml` and tell Chris.
 - If a new student wrote it, add them to `people.yaml` too. Ask Chris when they started, whether they get a filter button, and for a picture.
 - If the venue is new, add it to `content/venues.yaml` with its full name and its type: `conference`, `journal` or `workshop`. ISMIR Late-Breaking Demos are a workshop. Ask Chris if it isn't clear. Leave out `acceptance`, which is Chris's to fill in.

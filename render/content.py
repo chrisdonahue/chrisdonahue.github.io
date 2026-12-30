@@ -14,7 +14,7 @@ TYPES = ["conference", "journal", "workshop"]
 KINDS = ["phd", "masters", "visitor", "undergrad", "collaborator"]
 ERAS = ["recent", "formative"]
 LONG = 20                                            # author lists longer than this are shortened on the page
-NEWS_TYPES = "paper preprint award press release talk funding people teaching service milestone book".split()
+NEWS_TYPES = "paper preprint award press release talk funding people teaching service milestone book personal".split()
 NEWS_LINE = re.compile(r"^- (\d{4}-\d{2}(?:-\d{2})?) (\w+): (.+?)\s*(?:<!--\s*(.*?)\s*-->)?$")
 PAPER_KEYS = set("id title authors gist tags preprint published links summary draft check hide".split())
 PERSON_KEYS = set("name short kind active start end url photo filter".split())
@@ -199,7 +199,7 @@ def load_papers(people, venues):
             if "submitted" in pub:
                 need(isinstance(pub["submitted"], dt.date), f"{where}: submitted is a date like 2026-01-28")
                 need(0 <= pub["year"] - pub["submitted"].year <= 3, f"{where}: submitted {pub['submitted']} doesn't fit with {pub['year']}")
-            else:
+            elif venues[pub["venue"]]["type"] != "journal":      # journals rarely say
                 todo.append(f"{p['id']}: no submitted date for {pub['venue']} {pub['year']}")
         p["venue"] = pub["venue"] if pub else "Preprint"
         p["type"] = venues[pub["venue"]]["type"] if pub else "preprint"

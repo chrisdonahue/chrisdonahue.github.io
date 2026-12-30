@@ -56,7 +56,7 @@ Chris asked for "a nice, minimal template, with accents of my personality shinin
 
 GitHub Pages, with Cloudflare for the domain only. Don't move it: chrisdonahue.com/wavegan, /ilm, /sheetsage, /LakhNES, /ddc and others are served from Chris's other repos through Pages. `layout/redirects.txt` keeps old addresses working.
 
-**The first launch.** This branch shares no history with the old site on `main`, so it can't be merged. It replaces `main`, and the old site stays in `pre2027_design`. Merging would also bring back the old `publish.yaml`, which would keep publishing the old site over the new one. Before launching, `/cv.pdf` needs a file in `content/files/`, because the old site serves one. Delete this paragraph afterward.
+**The first launch.** This branch shares no history with the old site on `main`, so it can't be merged. It replaces `main`, and the old site stays in `pre2027_design`. Merging would also bring back the old `publish.yaml`, which would keep publishing the old site over the new one. The old site also serves `/cv.pdf`. Chris is fine with that address breaking until the CV exists. Delete this paragraph afterward.
 
 ## Planned
 
