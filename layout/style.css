@@ -112,10 +112,10 @@ ul:focus, .paper:focus { outline: none; }
 .paper { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: first baseline; padding-bottom: 32px; }
 .what, .summary { grid-column: span 2; }
 /* Who worked on it. The first author is always the same size in the same place. Co-leads are as big, and go behind, down and to the right.
-   The others are small and sit on the first author's rim: from the bottom right on around, or with co-leads, from the empty corner above those. */
+   The others are small and sit on the first author's rim: from the bottom right on around, or with co-leads, from 3 o'clock on up. */
 .faces { --big: 40px; --down: calc((var(--leads) - 1) * 28px); position: absolute; right: calc(100% + 28px); top: 2px; width: var(--big); }
 .face { --bubble: 21px; --turn: calc(45deg + var(--i) * 57deg); --rim: 22px; position: absolute; height: var(--bubble); border-radius: 50%; left: calc(9.5px + cos(var(--turn)) * var(--rim)); top: calc(9.5px + sin(var(--turn)) * var(--rim)); }
-.faces:has(.lead + .lead) .face { --turn: calc(-27deg - var(--i) * 45deg); --rim: 30px; }
+.faces:has(.lead + .lead) .face { --turn: calc(var(--i) * -45deg); --rim: 29px; }
 .faces .face.lead { --bubble: var(--big); left: calc(var(--i) * 14px / max(1, var(--leads) - 1)); top: calc(var(--i) * 28px); }
 .face .bubble { position: relative; z-index: 9; outline: 2px solid #fff; }
 .lead .bubble { z-index: calc(8 - var(--i)); }
