@@ -3,7 +3,7 @@
 import levels from './levels.js';
 import * as sound from './sound.js';
 
-const STICK = 24;                                 // px a passing mouse can pull it before it slips off
+const STICK = 24, SWIPE = 56;                     // px a passing mouse can pull it before it slips off, and a quick one
 const PULL = 72, GIVE = 28;                       // px it follows a hand that holds it, and how much further it stretches after that
 const ROOM = PULL + GIVE + 8;                     // px drawn to either side of it
 const THUMB = 22, TAP = 12;                       // px to either side that a touch can land, and how far a tap bends it at least
@@ -216,7 +216,7 @@ function start(hr) {
         see();
       } else {
         // It sticks until pulled too far. A quick pull gets farther, so it is louder and brighter.
-        const most = Math.min(STICK, .3 * slack, 12 + 6 * speed), slips = far > most;
+        const most = Math.min(hand.still ? STICK : SWIPE, .3 * slack, 12 + 6 * speed + .6 * speed ** 2), slips = far > most;
         s.hold(slips && s.held ? s.at : at, side * Math.min(far, most), false);
         s.rip = 0;
         if (slips) pluck(s); else see();
@@ -264,7 +264,7 @@ function start(hr) {
     if (e.pointerType !== 'touch') mouse = now;
     feel(now, press);
   });
-  addEventListener('scroll', e => mouse && feel({ ...mouse, t: e.timeStamp }), { passive: true });          // the string can come to the mouse, too
+  addEventListener('scroll', e => mouse && feel({ ...mouse, t: e.timeStamp, still: true }), { passive: true });          // the string can come to the mouse, too
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => {
     if (type === 'pointerup') letGo(e); else drop(e);
     if (mouse?.id === e.pointerId) feel(mouse = hand(e));
