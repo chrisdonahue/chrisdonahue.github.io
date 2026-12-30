@@ -5,7 +5,7 @@ One line per item, newest first:  `- DATE TYPE: text`
 This file keeps everything. The page shows the last 12 months, and AGENTS.md shows it all.
 
 - DATE is `2026-10-22`, or `2026-10` if the day doesn't matter.
-- TYPE is one of: paper, award, press, release, talk, funding, people, teaching, service, milestone, book.
+- TYPE is one of: paper, preprint, award, press, release, talk, funding, people, teaching, service, milestone, book.
 - Link to a paper by its id with `[text](paper:its-id)`. The link always follows the best version of the paper.
 
 ---
@@ -14,25 +14,25 @@ This file keeps everything. The page shows the last 12 months, and AGENTS.md sho
 - 2026-12-16 paper: Two papers accepted to ICLR 2027: [Decomposer](paper:decomposer) and [Interaction-as-a-Judge](paper:interaction-as-a-judge).
 - 2026-12-08 release: [Magenta RealTime 3](https://magenta.withgoogle.com/mrt3): open-weights live music accompaniment running on a Macbook.
 - 2026-12-01 book: Draft of new textbook [_Principles of Computer Music_](https://pcm.chrisdonahue.com) completed.
-- 2026-11-25 paper: New preprint on [notating a score while you play the piano](paper:realtime-pm2s).
-- 2026-11-02 paper: New preprint: [PianoBench](paper:pianobench), a benchmark for nuanced musical understanding.
+- 2026-11-25 preprint: New preprint on [notating a score while you play the piano](paper:realtime-pm2s).
+- 2026-11-02 preprint: New preprint: [PianoBench](paper:pianobench), a benchmark for nuanced musical understanding.
 - 2026-10-22 press: CMU covers [MultiVerse](https://www.cs.cmu.edu/news/2026/multiverse-keeps-creative-intent-alive), our tool for steering context-adaptive lyrics.
-- 2026-10-13 paper: New preprint on [Interaction-as-a-Judge](paper:interaction-as-a-judge).
+- 2026-10-13 preprint: New preprint on [Interaction-as-a-Judge](paper:interaction-as-a-judge).
 - 2026-10-08 award: [MIDI-LLM](paper:midi-llm) nominated for best paper at ISMIR 2026.
 - 2026-09-24 press: CFA Magazine on [building AI tools for composers](https://cfa.cmu.edu/node/178) with [Annie Hsieh](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html).
 - 2026-09-22 paper: [Music Quill](paper:music-quill) accepted to the NeurIPS 2026 Creative AI Track.
 - 2026-07-10 paper: [FuSiLi](paper:fusili) and [MIDI-LLM](paper:midi-llm) accepted to ISMIR 2026.
-- 2026-07-09 paper: New preprint on [MulTTiPop](paper:multtipop), a dataset for transcribing pop music.
+- 2026-07-09 preprint: New preprint on [MulTTiPop](paper:multtipop), a dataset for transcribing pop music.
 - 2026-07-08 paper: Work on [developer and LLM biases in code evaluation](paper:code-eval-biases) accepted to COLM 2026.
-- 2026-07-02 paper: New preprint on [Decomposer](paper:decomposer).
-- 2026-07-01 paper: New preprint on [paying musicians when AI learns from them](paper:credit-worth).
+- 2026-07-02 preprint: New preprint on [Decomposer](paper:decomposer).
+- 2026-07-01 preprint: New preprint on [paying musicians when AI learns from them](paper:credit-worth).
 - 2026-06-27 paper: [MultiVerse](paper:multiverse) accepted to UIST 2026.
 - 2026-06-15 release: [TuneJury](https://huggingface.co/spaces/TuneJury/landing) music reward model released, with [preprint](paper:tunejury).
 - 2026-06 award: [Trilobyte](paper:trilobyte) selected for oral presentation at INTERSPEECH 2026.
 - 2026-06-04 release: [Magenta RealTime 2](https://magenta.withgoogle.com/magenta-realtime-2): open-weights live music generation that runs on a laptop.
 - 2026-05 paper: [GameDevBench](paper:gamedevbench) accepted to ICML 2026.
 - 2026-05 paper: Paper on [improving music gen with reward models](paper:t2m-preference-rewards) accepted to ICME 2026.
-- 2026-02-11 paper: New preprint on [GameDevBench](paper:gamedevbench).
+- 2026-02-11 preprint: New preprint on [GameDevBench](paper:gamedevbench).
 - 2026-02 award: [EDIT-Bench](paper:edit-bench) selected for an oral at ICLR 2026.
 - 2026-01 press: CMU on why [humans still lead in musical creativity](https://www.cmu.edu/news/stories/archives/2026/january/as-ai-generated-music-advances-humans-still-lead-in-creativity-cmu-research-finds).
 - 2026-01 paper: [A Design Space for Live Music Agents](paper:live-music-agents) accepted to CHI 2026.
@@ -64,7 +64,7 @@ This file keeps everything. The page shows the last 12 months, and AGENTS.md sho
 - 2025-03 paper: Paper accepted at the NAACL Student Research Workshop 2025.
 - 2025-03 press: [Shoutout from Darkside](https://www.instagram.com/darksidetheband/p/DGoaAIhS4q8/?img_index=1) for helping them train [RAVE](https://github.com/acids-ircam/RAVE) for their album [*Nothing*](https://matadorrecords.com/products/ole2115-nothing).
 - 2025-02 paper: Our work on [VERSA](paper:versa) accepted to NAACL Demo Track 2025.
-- 2025-02 paper: New pre-print on [Copilot Arena](paper:copilot-arena).
+- 2025-02 preprint: New pre-print on [Copilot Arena](paper:copilot-arena).
 - 2025-01 paper: Our work on [AMUSE](paper:amuse) accepted to CHI 2025.
 - 2024-11 press: Blog post on [Copilot Arena](https://blog.lmarena.ai/blog/2024/copilot-arena/).
 - 2024-11 paper: One paper accepted at the [NeurIPS 2024 Open World Agents Workshop](https://sites.google.com/view/open-world-agents/home).
@@ -83,16 +83,16 @@ This file keeps everything. The page shows the last 12 months, and AGENTS.md sho
 - 2024-03 release: Launch of [MusicFX DJ Mode](https://aitestkitchen.withgoogle.com/tools/music-fx), a real-time music audio generation tool developed by my team at Google.
 - 2023-11 press: [SingSong](https://twitter.com/chrisdonahuey/status/1620232090066497536) incorporated into [Google DeepMind's Music AI Tools](https://deepmind.google/discover/blog/transforming-the-future-of-music-creation/).
 - 2023-11 paper: Work presented at [HCMIR Workshop](paper:deepdrake) by [Michael Feffer](https://acmilab.org/people/michael-feffer/).
-- 2023-11 paper: New [preprint on controllable music gen](paper:music-controlnet) led by [Shih-Lun Wu](https://slseanwu.github.io/) (applying to PhD positions!).
+- 2023-11 preprint: New [preprint on controllable music gen](paper:music-controlnet) led by [Shih-Lun Wu](https://slseanwu.github.io/) (applying to PhD positions!).
 - 2023-10 press: Interviewed for [Pitchfork article about MusicLM](https://pitchfork.com/features/overtones/google-text-to-music).
 - 2023-10 talk: Invited talk at [Stanford HAI Conference](https://hai.stanford.edu/events/new-horizons-generative-ai-science-creativity-and-society) ([recording](https://www.youtube.com/watch?v=RlSkLc38hL4&t=10457s), [slides](https://docs.google.com/presentation/d/1pAe-AB2f6g2dqM0vCj3ktIcrqYv_rXtR9YlwaHAWQhI/edit)).
 - 2023-10 teaching: Guest lecture for [CMU LLM Course](https://cmu-llms.org/) ([slides](https://docs.google.com/presentation/d/1AS10aoPDCNjDAaHFYi2yHDm41HF7NyP5r5Vvr7nzp5k/edit)).
 - 2023-10 people: New PhD students: Irmak Bukey and Wayne Chi.
 - 2023-09 milestone: Started as Assistant Professor at CMU.
-- 2023-06 paper: New preprint led by [John Thickstun](https://johnthickstun.com/): [Anticipatory Music Transformer](paper:anticipatory).
+- 2023-06 preprint: New preprint led by [John Thickstun](https://johnthickstun.com/): [Anticipatory Music Transformer](paper:anticipatory).
 - 2023-04 talk: Invited talk at CMU Music Technology Seminar ([slides](https://docs.google.com/presentation/d/19tz0oUQf9fD1VRKFG_NPJWHQZ-OXZzp889bgLxKyu_s/edit#slide=id.p)).
 - 2023-04 teaching: Guest lecture for CMU Electronic Music course ([slides](https://docs.google.com/presentation/d/1nGHcqDFx6ahhTzOSjAFpmn_1symIIoJ1pN4zaMw2uEk/edit#slide=id.p)).
 - 2023-02 talk: Invited talk at AAAI Workshop on Creative AI Generation ([slides](https://docs.google.com/presentation/d/1DO4BcFu64abcS-l5F34fe_4g2U4AkZtpUnY8ifNLzN8/edit#slide=id.p)).
-- 2023-01 paper: New preprint (first author): [SingSong](paper:singsong).
+- 2023-01 preprint: New preprint (first author): [SingSong](paper:singsong).
 - 2022-12 paper: Presentation at [ISMIR Late Breaking Demo](paper:mesa) led by [Michael Feffer](https://acmilab.org/people/michael-feffer/).
 - 2022-11 milestone: [Announced](https://twitter.com/chrisdonahuey/status/1589620034887786496) job search outcome: research scientist at Magenta, faculty at CMU (F23).
