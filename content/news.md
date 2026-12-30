@@ -2,36 +2,97 @@
 
 One line per item, newest first:  `- DATE TYPE: text`
 
+This file keeps everything. The page shows the last 12 months, and AGENTS.md shows it all.
+
 - DATE is `2026-10-22`, or `2026-10` if the day doesn't matter.
-- TYPE is one of: paper, award, press, release, talk, funding, people, teaching, service, milestone.
+- TYPE is one of: paper, award, press, release, talk, funding, people, teaching, service, milestone, book.
 - Link to a paper by its id with `[text](paper:its-id)`. The link always follows the best version of the paper.
-- Anything after `<!--` is a note to self. It never appears on the site, and the build lists it as a to-do. This repo is public, so no secrets.
 
 ---
 
-- 2026-12 paper: Two papers accepted to ICLR 2027: [Decomposer](paper:decomposer) and [Interaction-as-a-Judge](paper:interaction-as-a-judge). <!-- check: month -->
+- 2026-12-18 paper: Paper on agentic video editing accepted to CHI 2027, pre-print forthcoming.
+- 2026-12-16 paper: Two papers accepted to ICLR 2027: [Decomposer](paper:decomposer) and [Interaction-as-a-Judge](paper:interaction-as-a-judge).
+- 2026-12-08 release: [Magenta RealTime 3](https://magenta.withgoogle.com/mrt3): open-weights live music accompaniment running on a Macbook.
+- 2026-12-01 book: Draft of new textbook [_Principles of Computer Music_](https://pcm.chrisdonahue.com) completed.
 - 2026-11-25 paper: New preprint on [notating a score while you play the piano](paper:realtime-pm2s).
-- 2026-11 award: [MIDI-LLM](paper:midi-llm) nominated for best paper at ISMIR 2026. <!-- check: month -->
-- 2026-11-02 paper: New preprint on [PianoBench](paper:pianobench).
+- 2026-11-02 paper: New preprint: [PianoBench](paper:pianobench), a benchmark for nuanced musical understanding.
 - 2026-10-22 press: CMU covers [MultiVerse](https://www.cs.cmu.edu/news/2026/multiverse-keeps-creative-intent-alive), our tool for steering context-adaptive lyrics.
 - 2026-10-13 paper: New preprint on [Interaction-as-a-Judge](paper:interaction-as-a-judge).
-- 2026-09 press: CFA Magazine on [building AI tools for composers](https://cfa.cmu.edu/node/178) with [Annie Hsieh](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html). <!-- check: month; the page only says Fall 2026 -->
-- 2026-09 paper: [Music Quill](paper:music-quill) accepted to the NeurIPS 2026 Creative AI Track. <!-- check: month -->
-- 2026-07 paper: [MultiVerse](paper:multiverse) accepted to UIST 2026. <!-- check: month -->
-- 2026-07 paper: Work on [developer and LLM biases in code evaluation](paper:code-eval-biases) accepted to COLM 2026. <!-- check: month -->
+- 2026-10-08 award: [MIDI-LLM](paper:midi-llm) nominated for best paper at ISMIR 2026.
+- 2026-09-24 press: CFA Magazine on [building AI tools for composers](https://cfa.cmu.edu/node/178) with [Annie Hsieh](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html).
+- 2026-09-22 paper: [Music Quill](paper:music-quill) accepted to the NeurIPS 2026 Creative AI Track.
+- 2026-07-10 paper: [FuSiLi](paper:fusili) and [MIDI-LLM](paper:midi-llm) accepted to ISMIR 2026.
 - 2026-07-09 paper: New preprint on [MulTTiPop](paper:multtipop), a dataset for transcribing pop music.
+- 2026-07-08 paper: Work on [developer and LLM biases in code evaluation](paper:code-eval-biases) accepted to COLM 2026.
 - 2026-07-02 paper: New preprint on [Decomposer](paper:decomposer).
 - 2026-07-01 paper: New preprint on [paying musicians when AI learns from them](paper:credit-worth).
-- 2026-06-15 paper: New preprint on [TuneJury](paper:tunejury).
-- 2026-06 award: [Trilobyte](paper:trilobyte) selected for an oral at INTERSPEECH 2026. <!-- check: month -->
-- 2026-06 paper: [FuSiLi](paper:fusili) and [MIDI-LLM](paper:midi-llm) accepted to ISMIR 2026. <!-- check: month -->
+- 2026-06-27 paper: [MultiVerse](paper:multiverse) accepted to UIST 2026.
+- 2026-06-15 release: [TuneJury](https://huggingface.co/spaces/TuneJury/landing) music reward model released, with [preprint](paper:tunejury).
+- 2026-06 award: [Trilobyte](paper:trilobyte) selected for oral presentation at INTERSPEECH 2026.
 - 2026-06-04 release: [Magenta RealTime 2](https://magenta.withgoogle.com/magenta-realtime-2): open-weights live music generation that runs on a laptop.
-- 2026-05-06 talk: [FoleyBench](paper:foleybench) presented as an oral at ICASSP 2026.
-- 2026-05 paper: [GameDevBench](paper:gamedevbench) accepted to ICML 2026. <!-- check: month -->
+- 2026-05 paper: [GameDevBench](paper:gamedevbench) accepted to ICML 2026.
+- 2026-05 paper: Paper on [improving music gen with reward models](paper:t2m-preference-rewards) accepted to ICME 2026.
 - 2026-02-11 paper: New preprint on [GameDevBench](paper:gamedevbench).
 - 2026-02 award: [EDIT-Bench](paper:edit-bench) selected for an oral at ICLR 2026.
 - 2026-01 press: CMU on why [humans still lead in musical creativity](https://www.cmu.edu/news/stories/archives/2026/january/as-ai-generated-music-advances-humans-still-lead-in-creativity-cmu-research-finds).
 - 2026-01 paper: [A Design Space for Live Music Agents](paper:live-music-agents) accepted to CHI 2026.
-- 2026-01 paper: [FoleyBench](paper:foleybench) and work on [music captioning](paper:music-captioning) accepted to ICASSP 2026.
-- 2025-12 funding: Our multimodal music AI project with [Annie Hsieh](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html) was awarded a [Schmidt Sciences HAVI](https://www.schmidtsciences.org/humanities-and-ai-virtual-institute/) grant.
-- 2025-12 talk: Two invited talks at NeurIPS 2025 workshops: [GenProCC](https://neurips.cc/virtual/2025/loc/san-diego/workshop/109545) and [AI for Music](https://neurips.cc/virtual/2025/loc/san-diego/workshop/109534).
+- 2026-01 award: [FoleyBench](paper:foleybench) selected for oral presentation at ICASSP 2026.
+- 2026-01 paper: Work on [music captioning](paper:music-captioning) accepted to ICASSP 2026.
+- 2026-01 paper: Our work on [EDIT-Bench](paper:edit-bench) accepted at ICLR 2026.
+- 2025-12 paper: Paper on multi-modal translation for music AI was published in [TASLP](paper:u-must).
+- 2025-12 funding: Our project on *multimodal music AI*, co-led by [Dr. Annie Hsieh](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html), was awarded a grant through the [Schmidt HAVI](https://www.schmidtsciences.org/humanities-and-ai-virtual-institute/) program.
+- 2025-12 talk: Two invited talks at NeurIPS 2025 Workshops: [GenProCC](https://genprocc.github.io/) ([recording](https://neurips.cc/virtual/2025/loc/san-diego/workshop/109545)) and [AI4Music](https://aiformusicworkshop.github.io/) ([recording](https://neurips.cc/virtual/2025/loc/san-diego/workshop/109534)).
+- 2025-11 milestone: Reappointed as Assistant Professor at CMU.
+- 2025-10 talk: Invited talk *What music can teach language models*, CMU LTI Colloquium ([recording](https://mediaservices.cmu.edu/media/LTI+Colloquium%3A+Chris+Donahue/1_0q38mj6k)).
+- 2025-09 paper: Two papers ([Music Arena](paper:music-arena), [Live Music Models](paper:live-music-models)) accepted to NeurIPS 2025 Creative AI Track, to be presented in the main conference.
+- 2025-09 paper: [Paper](paper:u-must) accepted to the LLM4Music workshop @ ISMIR 2025.
+- 2025-08 release: My Google research project [SingSong](paper:singsong) featured in the [Pixel Recorder app](https://9to5google.com/2025/08/20/pixel-10-journal-app/).
+- 2025-07 release: [Music Arena](https://music-arena.org) released ([paper](paper:music-arena))!
+- 2025-07 paper: Paper accepted at WASPAA 2025 on [sound morphing](paper:envelope-morphing).
+- 2025-07 paper: Two papers accepted to ISMIR 2025 on [music evaluation](paper:mad-eval) and [real-time adaptation](paper:rise).
+- 2025-06 paper: Two papers accepted at ICML 2025 workshops (R2-FM, DataWorld, pre-prints forthcoming).
+- 2025-06 release: Led the effort of a new open weights real-time music generation model along with my team at Google DeepMind: [Magenta RealTime](https://magenta.withgoogle.com/magenta-realtime).
+- 2025-05 paper: Our paper on [Copilot Arena](paper:copilot-arena) accepted to ICML 2025.
+- 2025-05 press: My PhD student [Wayne Chi](https://www.waynechi.com/) (co-advised w/ [Ameet Talwalkar](https://www.cs.cmu.edu/~atalwalk/)) quoted in [WSJ article](https://www.wsj.com/articles/openai-launches-new-ai-coding-agent-c8dabc60).
+- 2025-04 press: [CMU SCS news article featuring Copilot Arena](https://www.cs.cmu.edu/news/2025/copilot-arena).
+- 2025-04 award: Our paper on [co-design for audio codec LMs](paper:codec-lm-codesign) received the Best Paper Award (top 1) at the NAACL Student Research Workshop 2025.
+- 2025-04 award: My PhD student [Wayne Chi](https://www.waynechi.com/) (co-advised w/ [Ameet Talwalkar](https://www.cs.cmu.edu/~atalwalk/)) has received the NDSEG Fellowship.
+- 2025-03 paper: Paper on Copilot Arena accepted to the [HEAL@CHI](https://heal-workshop.github.io/) workshop.
+- 2025-03 funding: Project proposal w/ [Annie Hsieh (CMU CFA)](https://www.cmu.edu/cfa/music/people/Bios/hsieh_annie.html) funded by the [AIxArts incubator fund at CMU](https://www.cmu.edu/cfa/faculty-and-staff/faculty/aixarts-incubator-fund.html).
+- 2025-03 service: Workshop proposal on [ML for Audio](https://mlforaudioworkshop.github.io) accepted at ICML 2025.
+- 2025-03 award: Our paper on [AMUSE](paper:amuse) recognized with a Best Paper Award (top 1% of submissions) at CHI 2025.
+- 2025-03 paper: Paper accepted at the NAACL Student Research Workshop 2025.
+- 2025-03 press: [Shoutout from Darkside](https://www.instagram.com/darksidetheband/p/DGoaAIhS4q8/?img_index=1) for helping them train [RAVE](https://github.com/acids-ircam/RAVE) for their album [*Nothing*](https://matadorrecords.com/products/ole2115-nothing).
+- 2025-02 paper: Our work on [VERSA](paper:versa) accepted to NAACL Demo Track 2025.
+- 2025-02 paper: New pre-print on [Copilot Arena](paper:copilot-arena).
+- 2025-01 paper: Our work on [AMUSE](paper:amuse) accepted to CHI 2025.
+- 2024-11 press: Blog post on [Copilot Arena](https://blog.lmarena.ai/blog/2024/copilot-arena/).
+- 2024-11 paper: One paper accepted at the [NeurIPS 2024 Open World Agents Workshop](https://sites.google.com/view/open-world-agents/home).
+- 2024-10 talk: Invited talk at [SANE 2024](https://www.saneworkshop.org/sane2024/) ([video](https://youtu.be/K_VimNeSKJ8), [slides](https://drive.google.com/file/d/1wHKwhYpBGkWpIOZ1MT5TOzeVXsqHmtr6/view?usp=drive_link)).
+- 2024-10 release: Launch of [Copilot Arena](https://x.com/lmarena_ai/status/1846604894402498766), a VSCode extension for evaluating LLMs for coding assistance.
+- 2024-10 paper: Three extended abstracts to appear at ISMIR Late Breaking Demos.
+- 2024-10 paper: One paper accepted at the [NeurIPS 2024 Audio Imagination Workshop](https://www.audio-imagination.com/).
+- 2024-08 release: Official launch of [Hookpad Aria](https://www.hooktheory.com/hookpad/aria), a Copilot for songwriters.
+- 2024-06 paper: Our work on [Music-aware Virtual Assistants](paper:music-aware-assistants) accepted at UIST 2024.
+- 2024-06 paper: Two papers accepted to ISMIR 2024.
+- 2024-04 milestone: Named as the [Dannenberg](https://www.cs.cmu.edu/~rbd/) Assistant Professor of Computer Science.
+- 2024-04 service: Serving as Senior Program Committee Co-chair for ISMIR 2024 - record number of submissions (415).
+- 2024-03 release: A Copilot-like tool for musicians featuring the Anticipatory Music Transformer was [launched in beta](https://forum.hooktheory.com/t/introducing-aria-your-new-generative-ai-assistant-in-hookpad/8082).
+- 2024-03 paper: [Music ControlNet](paper:music-controlnet) to appear in TASLP (IEEE/ACM Transactions on Audio, Speech, and Language Processing).
+- 2024-03 paper: [Anticipatory Music Transformer](paper:anticipatory) to appear in TMLR (Transactions on Machine Learning Research).
+- 2024-03 release: Launch of [MusicFX DJ Mode](https://aitestkitchen.withgoogle.com/tools/music-fx), a real-time music audio generation tool developed by my team at Google.
+- 2023-11 press: [SingSong](https://twitter.com/chrisdonahuey/status/1620232090066497536) incorporated into [Google DeepMind's Music AI Tools](https://deepmind.google/discover/blog/transforming-the-future-of-music-creation/).
+- 2023-11 paper: Work presented at [HCMIR Workshop](paper:deepdrake) by [Michael Feffer](https://acmilab.org/people/michael-feffer/).
+- 2023-11 paper: New [preprint on controllable music gen](paper:music-controlnet) led by [Shih-Lun Wu](https://slseanwu.github.io/) (applying to PhD positions!).
+- 2023-10 press: Interviewed for [Pitchfork article about MusicLM](https://pitchfork.com/features/overtones/google-text-to-music).
+- 2023-10 talk: Invited talk at [Stanford HAI Conference](https://hai.stanford.edu/events/new-horizons-generative-ai-science-creativity-and-society) ([recording](https://www.youtube.com/watch?v=RlSkLc38hL4&t=10457s), [slides](https://docs.google.com/presentation/d/1pAe-AB2f6g2dqM0vCj3ktIcrqYv_rXtR9YlwaHAWQhI/edit)).
+- 2023-10 teaching: Guest lecture for [CMU LLM Course](https://cmu-llms.org/) ([slides](https://docs.google.com/presentation/d/1AS10aoPDCNjDAaHFYi2yHDm41HF7NyP5r5Vvr7nzp5k/edit)).
+- 2023-10 people: New PhD students: Irmak Bukey and Wayne Chi.
+- 2023-09 milestone: Started as Assistant Professor at CMU.
+- 2023-06 paper: New preprint led by [John Thickstun](https://johnthickstun.com/): [Anticipatory Music Transformer](paper:anticipatory).
+- 2023-04 talk: Invited talk at CMU Music Technology Seminar ([slides](https://docs.google.com/presentation/d/19tz0oUQf9fD1VRKFG_NPJWHQZ-OXZzp889bgLxKyu_s/edit#slide=id.p)).
+- 2023-04 teaching: Guest lecture for CMU Electronic Music course ([slides](https://docs.google.com/presentation/d/1nGHcqDFx6ahhTzOSjAFpmn_1symIIoJ1pN4zaMw2uEk/edit#slide=id.p)).
+- 2023-02 talk: Invited talk at AAAI Workshop on Creative AI Generation ([slides](https://docs.google.com/presentation/d/1DO4BcFu64abcS-l5F34fe_4g2U4AkZtpUnY8ifNLzN8/edit#slide=id.p)).
+- 2023-01 paper: New preprint (first author): [SingSong](paper:singsong).
+- 2022-12 paper: Presentation at [ISMIR Late Breaking Demo](paper:mesa) led by [Michael Feffer](https://acmilab.org/people/michael-feffer/).
+- 2022-11 milestone: [Announced](https://twitter.com/chrisdonahuey/status/1589620034887786496) job search outcome: research scientist at Magenta, faculty at CMU (F23).
