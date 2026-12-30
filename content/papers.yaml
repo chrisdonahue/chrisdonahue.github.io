@@ -187,7 +187,7 @@
 
 - id: tunejury
   title: "TuneJury: An Open Metric for Improving Music Generation Preference Alignment"
-  authors: Yonghyun Kim, Junwon Lee, Haiwen Xia, Yinghao Ma, Junghyun Koo, Koichi Saito, Yuki Mitsufuji, Chris Donahue
+  authors: Yonghyun Kim, Junwon Lee, Haiwen Xia, Yinghao Ma, Junghyun Koo, Koichi Saito, Zhi Zhong, Yuki Mitsufuji, Chris Donahue  # arXiv leaves out Zhi Zhong by mistake
   gist: An open reward model for musical taste
   tags: [MIR, AI]
   preprint: {arxiv: "2606.17006", date: 2026-06-15}
@@ -354,7 +354,7 @@
   title: Live Music Models
   authors: Antoine Caillon, Brian McWilliams, Cassie Tarakajian, Ian Simon, Ilaria Manco, Jesse Engel, Noah Constant, Yunpeng Li, Timo I. Denk, Alberto Lalama, Andrea Agostinelli, Cheng-Zhi Anna Huang, Ethan Manilow, George Brower, Hakan Erdogan, Heidi Lei, Itai Rolnick, Ivan Grishchenko, Manu Orsini, Matej Kastelic, Mauricio Zuluaga, Mauro Verzetti, Michael Dooley, Ondrej Skopek, Rafael Ferrer, Savvas Petridis, Zalán Borsos, Äaron van den Oord, Douglas Eck, Eli Collins, Jason Baldridge, Tom Hume, Chris Donahue, Kehang Han, Adam Roberts
   gist: Generative music you can perform with
-  tags: [AI, MIR]
+  tags: [AI, MIR, DSP]
   preprint: {arxiv: "2508.04651", date: 2025-08-06}
   published: {venue: NeurIPS, year: 2025, track: Creative AI, submitted: 2025-08-09}
   links:
@@ -710,7 +710,7 @@
   title: "SingSong: Generating Musical Accompaniments from Singing"
   authors: Chris Donahue*, Antoine Caillon*, Adam Roberts*, Ethan Manilow, Philippe Esling, Andrea Agostinelli, Mauro Verzetti, Ian Simon, Olivier Pietquin, Neil Zeghidour, Jesse Engel
   gist: Sing, and the band joins in
-  tags: [MIR, AI]
+  tags: [MIR, AI, DSP]
   preprint: {arxiv: "2301.12662", date: 2023-01-30}
   links:
     pdf: https://arxiv.org/pdf/2301.12662
@@ -890,7 +890,7 @@
   title: Expediting TTS Synthesis with Adversarial Vocoding
   authors: Paarth Neekhara*, Chris Donahue*, Miller Puckette, Shlomo Dubnov, Julian McAuley
   gist: Speech synthesis without the wait
-  tags: [AI]
+  tags: [AI, DSP]
   preprint: {arxiv: "1904.07944", date: 2019-04-16}
   published: {venue: INTERSPEECH, year: 2019, submitted: 2019-03-29, honor: Oral}
   links:
@@ -977,7 +977,7 @@
   title: Exploring Speech Enhancement with Generative Adversarial Networks for Robust Speech Recognition
   authors: Chris Donahue, Bo Li, Rohit Prabhavalkar
   gist: Can a GAN clean up speech for a machine to hear?
-  tags: [AI]
+  tags: [AI, DSP]
   preprint: {arxiv: "1711.05747", date: 2017-11-15}
   published: {venue: ICASSP, year: 2018, submitted: 2017-10-27, honor: Oral}
   links:
@@ -1017,8 +1017,9 @@
   authors: Chris Donahue, Tom Erbe, Miller Puckette
   gist: New ways to blend one sound into another
   tags: [DSP]
-  published: {venue: ICMC, year: 2016}
+  published: {venue: ICMC, year: 2016, submitted: 2016-02-01}  # submitted is a rough guess
   links:
+    pdf: https://quod.lib.umich.edu/cgi/p/pod/dod-idx/extended-convolution-techniques-for-cross-synthesis.pdf?c=icmc;idno=bbp2372.2016.048;format=pdf
     paper: http://hdl.handle.net/2027/spo.bbp2372.2016.048
     demo: https://chrisdonahue.com/ject/
     code: https://github.com/chrisdonahue/ject

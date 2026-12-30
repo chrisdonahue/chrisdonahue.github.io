@@ -99,6 +99,13 @@
   photo: will.jpg
   url: https://www.yichenwilliamhuang.com
 
+- name: Ziyun Liu
+  short: Ziyun
+  kind: masters
+  active: false
+  start: 2024
+  end: 2025
+
 - name: Shih-Lun Wu
   short: Shih-Lun
   kind: masters
@@ -124,6 +131,7 @@
   start: 2020
   end: 2021
   filter: true
+  photo: rodrigo.jpg
 
 - name: Alexander Iyabor
   short: Alexander
@@ -133,6 +141,13 @@
   end: 2020
 
 # "Other junior collaborators" on the CV
+
+- name: Terry Ma
+  short: Terry
+  kind: collaborator
+  active: false
+  start: 2026
+  end: 2026
 
 - name: Yonghyun Kim
   short: Yonghyun

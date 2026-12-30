@@ -5,7 +5,7 @@ One line per item, newest first:  `- DATE TYPE: text`
 This file keeps everything. The page shows the last 12 months, and AGENTS.md shows it all.
 
 - DATE is `2026-10-22`, or `2026-10` if the day doesn't matter.
-- TYPE is one of: paper, preprint, award, press, release, talk, funding, people, teaching, service, milestone, book.
+- TYPE is one of: paper, preprint, award, press, release, talk, funding, people, teaching, service, milestone, book, personal.
 - Link to a paper by its id with `[text](paper:its-id)`. The link always follows the best version of the paper.
 
 ---

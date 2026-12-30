@@ -55,6 +55,8 @@
 - short: ISMIR
   name: International Society for Music Information Retrieval Conference
   type: conference
+  acceptance:
+    2027: {submissions: 452, accepted: 141}
 
 - short: ICASSP
   name: IEEE International Conference on Acoustics, Speech, and Signal Processing
