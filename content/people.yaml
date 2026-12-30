@@ -1,13 +1,14 @@
-# Everyone I have mentored. The order here is the order on the page.
+# Everyone I have mentored, and collaborators whose picture goes next to papers they led. The order here is the order on the page.
 #
 # name:    exactly as it appears on papers. That is the only thing that connects a person to their papers.
 # short:   what the page calls them
-# kind:    phd, masters, visitor, undergrad, or collaborator (a junior collaborator with another advisor)
+# kind:    phd, masters, visitor, undergrad, collaborator_mentee (a junior researcher with another advisor, whom I mentored informally),
+#          or collaborator (anyone else). A collaborator has only a name, kind, photo and url, and is only shown next to papers they led.
 # active:  true while they work with me, false once they've moved on
 # start:   the year we started working together, or a month like 2025-08
 # end:     the same, for when we stopped. Leave it out while they are active.
 # filter:  true gives them a button that filters the papers. Leave it out for no button.
-# photo:   a square picture in content/people/. Leave it out and they get a plain icon. Collaborators without one are only shown next to papers they led.
+# photo:   a square picture in content/people/. Leave it out and they get a plain icon. A collaborator_mentee without one is only shown next to papers they led.
 
 # PhD students
 
@@ -144,14 +145,14 @@
 
 - name: Terry Ma
   short: Terry
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2026
   end: 2026
 
 - name: Yonghyun Kim
   short: Yonghyun
-  kind: collaborator
+  kind: collaborator_mentee
   active: true
   start: 2025
   filter: true
@@ -159,40 +160,47 @@
 
 - name: Zachary Novack
   short: Zachary
-  kind: collaborator
+  kind: collaborator_mentee
   active: true
   start: 2025
 
 - name: Benjamin Stoler
   short: Ben
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2025
   end: 2026
 
 - name: Phillip Long
   short: Phillip
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2025
   end: 2026
 
 - name: Junwei Deng
   short: Junwei
-  kind: collaborator
+  kind: collaborator_mentee
   active: true
   start: 2025
 
+- name: Xirui Jiang
+  short: Xirui
+  kind: collaborator_mentee
+  active: true
+  start: 2025
+  photo: xirui.jpg
+
 - name: Valerie Chen
   short: Valerie
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2024
   end: 2026
 
 - name: Michael Feffer
   short: Michael F
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2022
   end: 2026
@@ -200,7 +208,34 @@
 
 - name: Michael Freeman
   short: Michael
-  kind: collaborator
+  kind: collaborator_mentee
   active: false
   start: 2024
   end: 2025
+
+# Collaborators, only shown next to papers they led
+
+- name: John Thickstun
+  kind: collaborator
+  photo: john.jpg
+  url: https://johnthickstun.com/
+
+- name: Mina Lee
+  kind: collaborator
+  photo: mina.jpg
+  url: https://minalee-research.github.io/
+
+- name: Hao-Wen Dong
+  kind: collaborator
+  photo: hao-wen.jpg
+  url: https://hermandong.com/
+
+- name: Karan Goel
+  kind: collaborator
+  photo: karan.jpg
+  url: https://krandiash.github.io/
+
+- name: Percy Liang
+  kind: collaborator
+  photo: percy.jpg
+  url: https://cs.stanford.edu/~pliang/
