@@ -47,7 +47,7 @@ Chris asked for "a nice, minimal template, with accents of my personality shinin
 
 **Links to papers.** They lead to the top of the Papers section, not to the paper itself, which would land in the middle of a list. The filters are cleared, the right page opens, and the paper is marked in gray until it has been seen.
 
-**The string.** The line under Chris's name is a real plucked string. Nothing on the page should hint at it, and until someone plays it, it must look exactly like a plain rule. It needs clear space above and below, and all of that space can be grabbed. A mouse that crosses it plucks it, also when the page scrolls the string past the mouse. The faster the mouse, the farther it pulls and the louder it sounds, up to about half of a full pull, and always clean. It slips off a slow mouse after about 6px, so small, quick wiggles pluck too. Pressed, it can be pulled much farther. It is silent until it is let go (Chris tried a hum and a creak, and wanted neither). Let go from all the way out, or nearly, it always rips: loud and saturated, but never clipped. People let go while already moving back, so what counts is how far they had it a moment before. Halfway out and below, it is clean. After a dozen plucks without a long pause it grows a node that splits it 3:2. The node can be dragged, and stops at common intervals. Later: a fretboard with several strings and a small network choosing chords. The code is in `layout/js/string/`, where the sound, the drawing and the list of levels are separate. The sound is made live, unlike the animations'.
+**The string.** The line under Chris's name is a real plucked string. Nothing on the page should hint at it, and until someone plays it, it must look exactly like a plain rule. It needs clear space above and below, and all of that space can be grabbed. A mouse that crosses it plucks it, also when the page scrolls the string past the mouse. The faster the mouse, the farther it pulls and the louder it sounds, up to about half of a full pull, and always clean. It slips off a slow mouse after about 6px, so small, quick wiggles pluck too. Pressed, it can be pulled much farther. It is silent until it is let go (Chris tried a hum and a creak, and wanted neither). Let go from all the way out, or nearly, it always rips: loud and saturated, but never clipped. People let go while already moving back, so what counts is how far they had it a moment before. Halfway out and below, it is clean. After a dozen plucks without a long pause it grows a node that splits it 3:2. The node can be dragged, and stops at common intervals. The code is in `layout/js/string/`, where the sound, the drawing and the list of levels are separate. The sound is made live, unlike the animations'.
 
 **The scrambler.** `layout/js/scramble.js` was written by Chris's brother in 2011 and is there as a tribute. It must stay byte for byte what jeffdonahue.com/scramble.js serves, and the build fails if it doesn't. `email.js` adapts it from outside.
 
@@ -61,12 +61,10 @@ Chris asked for "a nice, minimal template, with accents of my personality shinin
 
 GitHub Pages, with Cloudflare for the domain only. Don't move it: chrisdonahue.com/wavegan, /ilm, /sheetsage, /LakhNES, /ddc and others are served from Chris's other repos through Pages. `layout/redirects.txt` keeps old addresses working.
 
-**The first launch.** This branch shares no history with the old site on `main`, so it can't be merged. It replaces `main`, and the old site stays in `pre2027_design`. Merging would also bring back the old `publish.yaml`, which would keep publishing the old site over the new one. The old site also serves `/cv.pdf`. Chris is fine with that address breaking until the CV exists. Delete this paragraph afterward.
-
 ## Planned
 
 - **A CV**, as a third view of the same content. It needs private facts such as funding and mentoring, which will live in a private submodule at `content/private/`. Only the CV job should be given access, through a read-only deploy key, so the website job can never leak it.
-- The next levels of the string.
+- The next level of the string, where a small neural network guesses which notes someone might want to play next. It is on the `string2` branch, which isn't finished.
 
 ## Before you say it's done
 
