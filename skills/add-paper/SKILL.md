@@ -49,7 +49,7 @@ Copy the title, every author in order, and the date of the first version (`<publ
 - `summary`: two short sentences, from the abstract. What it does, then the finding or idea that makes it worth reading. Numbers only if the abstract states them.
 - Add `draft: true`. Chris removes it.
 
-New entries go at the top of their year.
+Papers go newest first, by the preprint date or the submitted date, whichever is earlier. The site sorts them by itself, so the file only has to be close. Put a new entry where it belongs.
 
 ## 3. News
 

@@ -199,11 +199,13 @@ def load_papers(people, venues):
             if "submitted" in pub:
                 need(isinstance(pub["submitted"], dt.date), f"{where}: submitted is a date like 2026-01-28")
                 need(0 <= pub["year"] - pub["submitted"].year <= 3, f"{where}: submitted {pub['submitted']} doesn't fit with {pub['year']}")
-            elif venues[pub["venue"]]["type"] != "journal":      # journals rarely say
+            elif venues[pub["venue"]]["type"] != "journal" or not pre:      # journals rarely say, but every paper needs a date to sort by
                 todo.append(f"{p['id']}: no submitted date for {pub['venue']} {pub['year']}")
         p["venue"] = pub["venue"] if pub else "Preprint"
         p["type"] = venues[pub["venue"]]["type"] if pub else "preprint"
         p["year"] = pub["year"] if pub else pre["date"].year
+        dates = [pre and pre["date"], pub and pub.get("submitted")]
+        p["first"] = min((d for d in dates if d), default=dt.date(p["year"], 1, 1))      # when the world, or a reviewer, first saw it
         p["honor"], p["track"] = (pub or {}).get("honor"), (pub or {}).get("track")
         p["gist"] = p.get("gist") or p["title"]
         p["summary"] = (p.get("summary") or "").strip()
@@ -237,7 +239,7 @@ def load_papers(people, venues):
             links = {"pdf": pdf, "arxiv": f"https://arxiv.org/abs/{pre['arxiv']}"} | links
         p["links"] = links                           # in the order they have in the file
         papers.append(p)
-    papers.sort(key=lambda p: -p["year"])            # stable, so the file's order holds within a year
+    papers.sort(key=lambda p: p["first"], reverse=True)              # on the same day, the file's order holds
     return papers, ids, todo
 
 
