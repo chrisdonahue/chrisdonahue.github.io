@@ -8,7 +8,8 @@ const PULL = 72, GIVE = 28;                       // px it follows a hand that h
 const ROOM = PULL + GIVE + 8;                     // px drawn to either side of it
 const THUMB = 22, TAP = 12;                       // px to either side that a touch can land, and how far a tap bends it at least
 const JUMP = 400, PAUSE = 4000;                   // px in one step that is a jump, not a movement, and ms without a pluck that end the game
-const WILD = 400, BACK = 200;                     // ms that a string let go from all the way out can't be caught by a mouse passing over, and ms a hand may be on its way back when it lets go
+const FREE = 150, WILD = 400;                     // ms that a string a hand let go of can't be caught by a mouse passing over, and one let go from all the way out
+const BACK = 200;                                 // ms a hand may be on its way back when it lets go
 const PITCH = 158400;                             // Hz times px of string: 110 Hz at 1440, 406 at 390
 const WAVES = 96, POINTS = 512;                   // standing waves in the motion, points in the drawing
 const SIN = Float32Array.from({ length: 2 * POINTS }, (_, i) => Math.sin(Math.PI * i / POINTS));
@@ -21,8 +22,8 @@ class Segment {
   re = new Float32Array(WAVES + 1);
   im = new Float32Array(WAVES + 1);
   held = false; firm = false; at = .5;            // held by a finger, or firmly by a hand, and where along the string (0 to 1)
-  rip = 0; ripped = -Infinity;                    // 0 to 1: whether a hand has pulled it as far as it goes. And when it last let go of one like that
-  most = null; edge = 0;                          // the farthest a hand had it just now, {aim, rip, t}, and how near to an end the hand can slide
+  rip = 0; free = -Infinity;                      // 0 to 1: whether a hand has pulled it as far as it goes. And until when no passing mouse can catch it
+  lately = []; edge = 0;                          // where a hand had it just now, {aim, rip, t}, and how near to an end the hand can slide
   finger = 0; aim = 0; pull = 0;                  // how far off the line the string is there (px), how far it should be, and how much of that the finger adds
   constructor(string, from, to) { Object.assign(this, { string, from, to }); }
 
@@ -193,16 +194,16 @@ function start(hr) {
       if (!s.held) {
         // A fast pointer is on one side in one event and the other in the next, so find where it went through.
         if (crosses && !press) at = along(before.x + (hand.x - before.x) * y0 / (y0 - y));
-        const since = performance.now() - s.ripped, wide = since < 2 * WILD ? PULL + GIVE : 0;             // while it swings that far it can be grabbed that far out
-        if (!hand.firm && since < WILD) return;
-        const lands = press ? hand.thumb || Math.abs(y) <= Math.max(white, wide) : crosses || Math.abs(y) <= box.height / 2;
+        const free = s.free - performance.now(), wide = free > -WILD ? PULL + GIVE : 0;                    // while it swings that far it can be grabbed that far out
+        if (!hand.firm && free > 0) return;
+        const near = box.height / 2, lands = press ? hand.thumb || Math.abs(y) <= Math.max(white, wide) : crosses || Math.abs(y) <= near && Math.abs(y0) > near;
         if (!lands || !(at >= 0 && at <= 1)) return;
         s.by = hand.id;
         s.grip = s.aim = s.rip = 0;
-        s.most = null;
+        s.lately = [];
         sound.tell(i, 'damp');
       } else if (s.by !== hand.id) return;
-      if (press || !s.firm) s.edge = Math.min(PULL / length, clamp(at, 0, 1), clamp(1 - at, 0, 1));
+      if (press || !s.firm) s.edge = Math.max(hand.firm ? 4 / length : 0, Math.min(PULL / length, at, 1 - at));
       at = clamp(at, s.edge, 1 - s.edge);                        // near an end it has no give, so a hand doesn't slide there
       if (press) s.grip = Math.max(0, TAP - Math.abs(y)) * (y < 0 ? -1 : 1);          // even a tap dead on the line bends it
 
@@ -210,13 +211,13 @@ function start(hr) {
       if (hand.firm) {
         const most = Math.min(PULL, .5 * slack), more = most * GIVE / PULL;
         const aim = far <= most ? far : most + more * (1 - Math.exp((most - far) / more));
-        if (!(s.most?.t > hand.t - BACK && Math.abs(s.most.aim) > Math.abs(s.aim))) s.most = { aim: s.aim, rip: s.rip, t: hand.t };         // it was there until now
+        s.lately = [...s.lately.filter(was => was.t > hand.t - BACK), { aim: Math.abs(s.aim), rip: s.rip, t: hand.t }];                     // it was there until now
         s.hold(at, side * aim, true);
         s.rip = Math.min(clamp((aim / (most + more) - .45) / .25, 0, 1), clamp((far - 30) / 30, 0, 1));          // the ends give little, but a tap there is still a tap
         see();
       } else {
         // It sticks until pulled too far. A quick pull gets farther, so it is louder and brighter.
-        const most = Math.min(hand.still ? STICK : SWIPE, .3 * slack, 12 + 6 * speed + .6 * speed ** 2), slips = far > most;
+        const most = Math.min(hand.still ? STICK : SWIPE, .3 * slack, 6 + 3 * speed + 1.4 * speed ** 2), slips = far > most;
         s.hold(slips && s.held ? s.at : at, side * Math.min(far, most), false);
         s.rip = 0;
         if (slips) pluck(s); else see();
@@ -225,14 +226,17 @@ function start(hr) {
   }
 
   function pluck(s) {
-    if (s.firm && Math.abs(s.most.aim) > Math.abs(s.aim)) Object.assign(s, { aim: s.most.aim, rip: s.most.rip });          // let go on the way back
+    if (s.firm) for (const was of s.lately) {     // maybe let go on the way back
+      if (was.aim > Math.abs(s.aim)) s.aim = was.aim * (Math.sign(s.aim) || 1);
+      s.rip = Math.max(s.rip, was.rip);
+    }
     const { firm, aim, rip } = s, bent = firm ? bend(s) : 1, force = Math.abs(aim) / STICK, now = performance.now();
     s.release();
     s.rip = 0;
-    if (rip) s.ripped = now;
+    if (firm) s.free = now + (rip ? WILD : FREE);
     clock = 0;                                    // so the next frame shows it just as it was let go
     see();
-    if (force <= .04) return;
+    if (force <= .04 && !rip) return;
     plucks = (now - last < PAUSE ? plucks : 0) + (firm ? 2 : 1);
     last = now;
     if (plucks >= level.plucks && !segments.some(s => s.held)) grow(force, rip); else ring(s, force, bent, rip);
@@ -297,7 +301,7 @@ function start(hr) {
       const start = s.from && at(s.from), end = s.to < 1 ? at(s.to) : 0;
       s.become(x => at(s.from + (s.to - s.from) * x) - start - (end - start) * x);
       ring(s, Math.min(1, force), 1, rip);
-      if (rip) s.ripped = last;
+      if (rip) s.free = last + WILD;
     }
   }
 
@@ -316,7 +320,7 @@ function start(hr) {
     if (!calm.matches) dot.animate({ scale: [0, 1] }, { duration: 300, easing: 'cubic-bezier(.3, 1.8, .5, 1)' });
 
     let grab = null, heard = node.at;
-    const hear = () => { if (heard !== (heard = node.at)) { strike(left, 9); strike(right, -9); } };        // both sides, so you know the interval
+    const hear = () => { if (heard !== (heard = node.at)) for (const [s, px] of [[left, 9], [right, -9]]) if (!s.held) strike(s, px); };          // both sides, so you know the interval
     const loose = e => { if (grab !== null) { e.stopPropagation(); grab = null; hear(); } };
     dot.addEventListener('pointerdown', e => {
       if (e.button) return;                       // the main button, or a touch
