@@ -8,6 +8,7 @@ const PULL = 72, GIVE = 28;                       // px it follows a hand that h
 const ROOM = PULL + GIVE + 8;                     // px drawn to either side of it
 const THUMB = 22, TAP = 12;                       // px to either side that a touch can land, and how far a tap bends it at least
 const JUMP = 400, PAUSE = 4000;                   // px in one step that is a jump, not a movement, and ms without a pluck that end the game
+const WILD = 400;                                 // ms that a string let go from all the way out can't be caught by a mouse passing over
 const PITCH = 158400;                             // Hz times px of string: 110 Hz at 1440, 406 at 390
 const WAVES = 96, POINTS = 512;                   // standing waves in the motion, points in the drawing
 const SIN = Float32Array.from({ length: 2 * POINTS }, (_, i) => Math.sin(Math.PI * i / POINTS));
@@ -20,6 +21,7 @@ class Segment {
   re = new Float32Array(WAVES + 1);
   im = new Float32Array(WAVES + 1);
   held = false; firm = false; at = .5;            // held by a finger, or firmly by a hand, and where along the string (0 to 1)
+  rip = 0; ripped = -Infinity;                    // 0 to 1: whether a hand has pulled it as far as it goes. And when it last let go of one like that
   finger = 0; aim = 0; pull = 0;                  // how far off the line the string is there (px), how far it should be, and how much of that the finger adds
   constructor(string, from, to) { Object.assign(this, { string, from, to }); }
 
@@ -190,6 +192,7 @@ function start(hr) {
       if (!s.held) {
         // A fast pointer is on one side in one event and the other in the next, so find where it went through.
         if (crosses) at = along(before.x + (hand.x - before.x) * y0 / (y0 - y));
+        if (!press && performance.now() - s.ripped < WILD) return;
         const lands = press ? hand.thumb || Math.abs(y) <= white : crosses || Math.abs(y) <= box.height / 2;
         if (!lands || !(at >= 0 && at <= 1)) return;
         s.by = hand.id;
@@ -203,27 +206,31 @@ function start(hr) {
       if (hand.firm) {
         const most = Math.min(PULL, .5 * slack), more = most * GIVE / PULL;
         s.hold(at, side * (far <= most ? far : most + more * (1 - Math.exp((most - far) / more))), true);
+        s.rip = clamp((Math.abs(s.aim) / Math.max(40, most + more) - .55) / .25, 0, 1);         // the ends give little, but a tap there is still a tap
         see();
       } else {
         // It sticks until pulled too far. A quick pull gets farther, so it is louder and brighter.
         const most = Math.min(STICK, .3 * slack, 12 + 6 * speed), slips = far > most;
         s.hold(slips && s.held ? s.at : at, side * Math.min(far, most), false);
+        s.rip = 0;
         if (slips) pluck(s); else see();
       }
     });
   }
 
   function pluck(s) {
-    const { firm, aim } = s, bent = firm ? bend(s) : 1, force = Math.abs(aim) / STICK, now = performance.now();
+    const { firm, aim, rip } = s, bent = firm ? bend(s) : 1, force = Math.abs(aim) / STICK, now = performance.now();
     s.release();
+    s.rip = 0;
+    if (rip) s.ripped = now;
     clock = 0;                                    // so the next frame shows it just as it was let go
     see();
     if (force <= .04) return;
     plucks = (now - last < PAUSE ? plucks : 0) + (firm ? 2 : 1);
     last = now;
-    if (plucks >= level.plucks && !segments.some(s => s.held)) grow(force); else ring(s, force, bent);
+    if (plucks >= level.plucks && !segments.some(s => s.held)) grow(force, rip); else ring(s, force, bent, rip);
   }
-  const ring = (s, force, bent) => sound.tell(segments.indexOf(s), 'pluck', pitch(s), s.at, force, pan(s), bent);
+  const ring = (s, force, bent, rip) => sound.tell(segments.indexOf(s), 'pluck', pitch(s), s.at, force, pan(s), bent, rip);
 
   function strike(s, px) { s.hold(.4, px, false); pluck(s); }                 // by itself
 
@@ -263,14 +270,15 @@ function start(hr) {
   // Nodes
 
   // The next level takes over in mid-swing: each part keeps the shape the string had there, and the nodes pull their places to the line.
-  function grow(force) {
+  function grow(force, rip) {
     const old = segments[0].heights(), at = x => old[Math.round(x * POINTS)];
     enter(levels[levels.indexOf(level) + 1]);
     for (const string of strings) for (const node of string.nodes) { node.y = at(node.at); add(string, node); }
     for (const s of segments) {
       const start = s.from && at(s.from), end = s.to < 1 ? at(s.to) : 0;
       s.become(x => at(s.from + (s.to - s.from) * x) - start - (end - start) * x);
-      ring(s, Math.min(1, force));
+      ring(s, Math.min(1, force), 1, rip);
+      if (rip) s.ripped = last;
     }
   }
 

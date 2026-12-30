@@ -33,7 +33,7 @@ async function open() {
   return node.port;
 }
 
-// tell(string, 'pluck', hz, at, force, pan, bent), tell(string, 'tune', hz) or tell(string, 'damp')
+// tell(string, 'pluck', hz, at, force, pan, bent, rip), tell(string, 'tune', hz) or tell(string, 'damp')
 export async function tell(...message) {
   const asked = performance.now(), [to] = await Promise.all([port, ready]);
   if (allowed && performance.now() - asked < 300) to?.postMessage(message);           // the first tap waits for the audio to open, but not forever
