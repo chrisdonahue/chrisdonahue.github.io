@@ -7,7 +7,8 @@ svg { --len: 8.5s }
 svg.play #wave-real { animation: sing var(--len) linear }
 svg.play #beak { animation: beak var(--len) step-end }
 svg.play #verdict-real { animation: verdict-real var(--len) ease-out }
-/* A generator tries four times. Each time the whole second of sound comes at once, and is judged. Only the last is heard. */
+/* A generator tries four times. Each time the whole second of sound comes at once, and is judged.
+   The first three are drawn. The last is a real output, and the only one heard. */
 svg.play .wave { transform-origin: 0 276px }
 svg.play #try-1 { animation: try-1 var(--len) cubic-bezier(.2,.7,.2,1) }
 svg.play #try-2 { animation: try-2 var(--len) cubic-bezier(.2,.7,.2,1) }

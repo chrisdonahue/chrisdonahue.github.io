@@ -12,13 +12,13 @@ def track():
 
     voices = [    # balance in dB, and its turn in front: from when it gets its color until the next one does
         ("decomposer-1", 0, .4611, .5926),
-        ("decomposer-2", -4, .5926, .7242),
-        ("decomposer-3", 1.5, .7242, .8295),
+        ("decomposer-2", -4, .5926, .7505),
+        ("decomposer-3", 1.5, .7505, .8821),       # the bass waits for its own first note
     ]
     mix = np.zeros(SAMPLES)
     for name, balance, turn, end in voices:
         # In the second pass a voice is 4 dB down, or 3 dB up during its turn. Each move takes the 1% before.
-        level = balance + np.interp(time, [.4511, .4611, .8195, .8295], [0, -4, -4, 0])
+        level = balance + np.interp(time, [.4511, .4611, .8721, .8821], [0, -4, -4, 0])
         level += np.interp(time, [turn - .01, turn, end - .01, end], [0, 7, 7, 0])
         voice = read(name, 1)[:, 0]
         mix[music:music + len(voice)] += voice * 10 ** (level[music:music + len(voice)] / 20)

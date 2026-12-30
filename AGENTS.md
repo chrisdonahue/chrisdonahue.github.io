@@ -8,7 +8,7 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 
 | Folder | What | Who edits it |
 |---|---|---|
-| `content/` | The facts | Chris, by hand. You, only when asked, and you never commit it. |
+| `content/` | The facts | Chris, by hand. You, only when asked, and you never stage or commit it. |
 | `layout/` | Templates, styles, scripts | You |
 | `spotlights/` | The research animations. They know nothing about the site, so they survive redesigns | You |
 | `render/` | `content.py` reads and checks the content, `build.py` writes `dist/` | You |
@@ -18,7 +18,7 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 
 ## Rules for content
 
-- **Never commit anything in `content/`.** Chris always does that, after reading the diff. Make the change, `git add` it if you like, say what changed, and stop there. When you commit other work, name its files, so nothing staged from `content/` slips in.
+- **Never stage or commit anything in `content/`.** Chris reviews every change there with `git diff`, then stages and commits it by hand. Make the change, say what changed, and stop there. When you commit other work, name its files. No `git add .`, no `git commit -a`.
 - As a rule of thumb, `content/` holds general information that could be viewed in different ways: a website, a CV, a page for agents. It should have as little as possible to do with how this website is laid out. If a value only makes sense on the page, like where someone sits on the staff, work it out in `render/` or `layout/`.
 - **This repo is public, including its history, comments and drafts.** Unannounced papers, private gifts, grant amounts, phone numbers and Chris's plain email address never go in it, not even in a comment. If a request involves something that might not be public yet, ask.
 - **Never invent a fact.** Titles, authors, dates and venues come from arXiv, the publisher or Chris, never from memory. If you can't confirm something, leave it out or add `check: what is unclear`. The build lists every open question.
@@ -63,4 +63,4 @@ GitHub Pages, with Cloudflare for the domain only. Don't move it: chrisdonahue.c
 
 ## Before you say it's done
 
-Build it, then look at it, at about 1440px and 390px wide. If you touched the string, the animations or the scrambler, use them. Commit when asked, and never `content/`. A push to `main` publishes, so ask first.
+Build it, then look at it, at about 1440px and 390px wide. If you touched the string, the animations or the scrambler, use them. Commit when asked, and never stage or commit `content/`. A push to `main` publishes, so ask first.

@@ -68,6 +68,14 @@ PhD students:
 {% endif %}
 
 {% endfor %}
+## Sound credits
+
+Most of the research animations on the human page have a sound.
+
+{% for s in (spotlights.recent + spotlights.formative) if s.credit %}
+- {{ s.name }}: {{ s.credit }}
+{% endfor %}
+
 ---
 
 Design by Chris, code by Claude, reviewed by Chris. The code is at {{ code }}.

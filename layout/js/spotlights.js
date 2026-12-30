@@ -43,10 +43,12 @@ async function play(card) {
 }
 
 // Its sound, if it has one, joins wherever the story is. The story's own currentTime is as old as the last frame, so ask the clock.
-function listen() {
-  const story = current?.svg?.classList.contains('play') && current.svg.getAnimations({ subtree: true })[0];
-  if (story && !document.hidden) hear(current.dataset.sound, () => (performance.now() - (story.startTime ?? performance.now())) / 1000);
-  else hush();
+async function listen() {
+  hush();
+  const card = current, story = card?.svg?.classList.contains('play') && card.svg.getAnimations({ subtree: true })[0];
+  if (!story) return;
+  await story.ready.catch(() => {});                           // until then it has no start time
+  if (card === current && story.startTime !== null && !document.hidden) hear(card.dataset.sound, () => (performance.now() - story.startTime) / 1000);
 }
 document.addEventListener('visibilitychange', listen);
 

@@ -24,10 +24,10 @@ A project is an entry in `content/spotlights.yaml` plus an animated picture in `
 
 Optional, and only when the research has a sound of its own: a clip from the dataset, the output of the model, the notes in the picture. Never a stock effect. Without one the picture is silent, like the one for infilling.
 
-- Add `spotlights/sound/name.py` with a `track()` function, and its credit to `make.py`. Running `make.py` writes `spotlights/name.mp3`, exactly as long as the picture.
+- Add `spotlights/sound/name.py` with a `track()` function, and its credit to `spotlights/sound/README.md`. Running `make.py` writes `spotlights/name.mp3`, exactly as long as the picture.
 - Recorded clips go in `spotlights/sound/clips/`, cut to the seconds used. Write down where each one comes from and its license in `spotlights/sound/README.md`. If the license isn't clear, ask Chris before committing it.
 - You can't hear it. Measure the timing and the loudness, then ask Chris to listen.
 
 ## Checking it
 
-Step through it frame by frame, then run `uv run render/build.py --serve`, click the page once so the browser allows sound, and hover over it. On a phone it plays when scrolled to. Leave `content/spotlights.yaml` for Chris to commit.
+Step through it frame by frame, then run `uv run render/build.py --serve`, click the page once so the browser allows sound, and hover over it. On a phone it plays when scrolled to. Leave `content/spotlights.yaml` unstaged, for Chris to review and commit.

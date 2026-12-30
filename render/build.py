@@ -80,6 +80,7 @@ def build():
         raise content.ContentError("layout/js/scramble.js has changed. It has to stay exactly as it is at jeffdonahue.com/scramble.js")
     profile, papers, today = c["profile"], c["papers"], dt.date.today()
     months_ago = lambda n: (today.year - n["day"].year) * 12 + today.month - n["day"].month
+    credits = dict(re.findall(r"^- `([\w-]+)`: (.*)$", (ROOT / "spotlights/sound/README.md").read_text(), re.M))
     for s in (s for era in c["spotlights"].values() for s in era):       # each picture describes itself in its <title>
         svg = ROOT / f"spotlights/{s['animation']}.svg"
         content.need(svg.exists(), f"spotlights.yaml: {s['name']}: there is no spotlights/{s['animation']}.svg")
@@ -87,6 +88,7 @@ def build():
         content.need(title, f"spotlights/{s['animation']}.svg needs a <title> that describes it")
         s["alt"] = html.unescape(title[1].strip())
         s["sound"] = f"spotlights/{s['animation']}.mp3" if svg.with_suffix(".mp3").exists() else None
+        s["credit"] = credits.get(s["animation"]) if s["sound"] else None
     staff = [s | {"step": TUNE[i % len(TUNE)]} for i, s in enumerate(s for s in c["people"] if s["on_staff"])]
     commit = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     about = html.unescape(re.sub(r"<[^>]+>", "", profile["about_html"][0]))                 # the first paragraph, for search results and shared links

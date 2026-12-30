@@ -19,13 +19,7 @@ import numpy as np
 sys.dont_write_bytecode = True
 HERE = Path(__file__).parent
 RATE = 48000
-CREDITS = {
-    "arena": "Clips from the Music Arena dataset, CC BY 4.0, shortened",
-    "decomposer": "Rendered with Strudel",
-    "interaction": "Synthesized in code",
-    "piano-genie": "Rendered with Strudel. Salamander Grand Piano by Alexander Holm, CC BY 3.0",
-    "wavegan": "Real bird recorded by Peter Boesman, xeno-canto, CC BY-NC-ND 4.0. Generated bird by WaveGAN",
-}
+CREDITS = dict(re.findall(r"^- `([\w-]+)`: (.*)$", (HERE / "README.md").read_text(), re.M))
 
 
 def make(name):

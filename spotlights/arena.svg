@@ -55,7 +55,7 @@
   }
   @keyframes picked { 0% { opacity: 1 } 4.2%, 68.2% { opacity: 0 } 70.3%, 100% { opacity: 1 } }
 
-  /* From 25:75, its score for these two clips, to 50:50 and back. Same easing on both sides keeps the gap between them. */
+  /* From 25:75, its score for the full 30-second clips, to 50:50 and back. Same easing on both sides keeps the gap between them. */
   @keyframes share-a { 0% { transform: none } 5%, 75% { transform: scaleX(2.00722) } 85%, 100% { transform: none } }
   @keyframes share-b { 0% { transform: none } 5%, 75% { transform: scaleX(.66587) } 85%, 100% { transform: none } }
   @keyframes agrees { 0% { opacity: 1 } 4.2%, 76% { opacity: 0 } 80%, 100% { opacity: 1 } }
@@ -64,7 +64,7 @@
 <rect x="0" y="0" width="640" height="400" fill="#f4f4f3"/>
 <g id="clip-a"><rect x="40" y="42" width="270" height="198" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="3"/><text x="66" y="88" font-size="40" fill="#6d6d69" font-weight="700">A</text>
   <use class="gray" href="#bars-a" stroke="#d3d3cf"/>
-  <g class="wave a" stroke="#6d6d69"><path id="bars-a" d="M73 144.1v35.8M90 146.75v30.5M107 149.15v25.7M124 138.3v47.4M141 139.95v44.1M158 144.65v34.7M175 139.85v44.3M192 136.8v50.4M209 138.25v47.5M226 133.15v57.7M243 130.35v63.3M260 128.05v67.9M277 141.4v41.2" stroke-width="8" stroke-linecap="round"/></g>
+  <g class="wave a" stroke="#6d6d69"><path id="bars-a" d="M73 141.57v40.85M90 144.6v34.81M107 147.34v29.33M124 134.95v54.09M141 136.84v50.33M158 142.2v39.6M175 136.72v50.55M192 133.24v57.52M209 134.9v54.21M226 129.08v65.85M243 125.88v72.24M260 123.26v77.49M277 138.49v47.02" stroke-width="8" stroke-linecap="round"/></g>
   <path class="head a" d="M62 102v120" stroke="#222222" stroke-width="3" stroke-linecap="round"/></g>
 <g id="clip-b">
   <g class="gray"><rect x="330" y="42" width="270" height="198" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="3"/><text x="356" y="88" font-size="40" fill="#6d6d69" font-weight="700">B</text><use href="#bars-b" stroke="#d3d3cf"/><g class="wave b" stroke="#6d6d69"><use href="#bars-b"/></g></g>

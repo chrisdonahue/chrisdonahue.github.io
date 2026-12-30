@@ -62,4 +62,4 @@ Offer one line for `content/news.md`, and add it if Chris wants it. See the `add
 uv run render/build.py
 ```
 
-Then show Chris the entry, and say what you couldn't confirm. Don't commit it. Chris commits everything in `content/`.
+Then show Chris the entry, and say what you couldn't confirm. Don't stage or commit it. Chris reviews and commits everything in `content/`.
