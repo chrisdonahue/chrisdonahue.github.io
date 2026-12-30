@@ -14,7 +14,7 @@ One set of facts, several views. `content/` is meant to outlive any design: it s
 | `render/` | `content.py` reads and checks the content, `build.py` writes `dist/` | You |
 | `skills/` | How to add papers, news and animations. `.claude/skills` points here | You |
 
-`uv run render/build.py` builds `dist/`. Add `--serve` to watch and rebuild. A push to `main` builds and deploys through `.github/workflows/website.yml`. `monthly.yml` runs it on the first of each month too, because News covers the last 12 months. GitHub switches that one off after 60 days without activity and emails Chris a button to turn it back on. The Python packages are pinned in `render/build.py.lock`; update them with `uv lock --script render/build.py --upgrade`.
+`uv run render/build.py` builds `dist/`. Add `--serve` to watch and rebuild. A push to `main` builds and deploys through `.github/workflows/website.yml`. Nothing rebuilds it on a schedule, by Chris's choice: News is cut to the last 12 months when the site is built, so it can go stale between pushes, and that's fine. The Python packages are pinned in `render/build.py.lock`; update them with `uv lock --script render/build.py --upgrade`.
 
 ## Rules for content
 
