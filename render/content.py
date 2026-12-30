@@ -11,7 +11,7 @@ CONTENT = Path(__file__).parent.parent / "content"
 ME = "Chris Donahue"
 TAGS = ["MIR", "AI", "HCI", "DSP", "Society"]
 TYPES = ["conference", "journal", "workshop"]
-KINDS = ["phd", "masters", "visitor", "undergrad", "collaborator"]
+KINDS = ["phd", "masters", "visitor", "undergrad", "collaborator_mentee", "collaborator"]
 ERAS = ["recent", "formative"]
 LONG = 20                                            # author lists longer than this are shortened on the page
 NEWS_TYPES = "paper preprint award press release talk funding people teaching service milestone book personal".split()
@@ -103,7 +103,10 @@ def load_people():
     people = read("people.yaml", list)
     for i, s in enumerate(people):
         where = f"people.yaml: {isinstance(s, dict) and s.get('name') or f'entry {i + 1}'}"
-        fields(where, s, ["name", "short", "kind", "active", "start"], PERSON_KEYS)
+        mentee = not isinstance(s, dict) or s.get("kind") != "collaborator"
+        fields(where, s, ["name", "kind", *(["short", "active", "start"] if mentee else [])], PERSON_KEYS if mentee else ["photo", "url"])
+        s.setdefault("short", s["name"])
+        s.setdefault("active", False)
         for k in ("name", "short", "photo"):
             need(isinstance(s.get(k) or "", str), f"{where}: put the {k} in quotes")
         web(where, s.get("url"))
@@ -113,11 +116,12 @@ def load_people():
         for k in ("start", "end"):
             need(re.fullmatch(r"20\d\d(-(0[1-9]|1[0-2]))?", str(s.get(k, 2000))), f"{where}: {k} is a year, or a month like 2025-08")
         need(not (s["active"] and "end" in s), f"{where}: has an end, so active should be false")
-        need(str(s["start"]) <= str(s.get("end", 9999)) or str(s["start"])[:4] == str(s["end"]), f"{where}: ends before it starts")
+        need(str(s.get("start", 2000)) <= str(s.get("end", 9999)) or str(s["start"])[:4] == str(s["end"]), f"{where}: ends before it starts")
         need(not s.get("photo") or (CONTENT / "people" / s["photo"]).exists(), f"{where}: no picture at content/people/{s.get('photo')}")
         s["photo"], s["url"], s["filter"] = s.get("photo"), s.get("url"), s.get("filter", False)
         s["key"] = re.sub(r"\W+", "-", s["short"].lower())
-        s["on_staff"] = s["kind"] == "phd" and s["active"]
+        s["on_staff"], s["mentee"] = s["kind"] == "phd" and s["active"], mentee
+    need(len({s["name"] for s in people}) == len(people), "people.yaml: the same name is here twice")
     need(len({s["key"] for s in people}) == len(people), "people.yaml: two people have the same short name")
     return people
 
@@ -147,10 +151,10 @@ def load_venues():
 
 
 def shorten(byline):
-    """A very long author list keeps the first author, me, everyone in people.yaml and the last. In between go the numbers left out."""
+    """A very long author list keeps whoever led it, me, people I mentored and the last. In between go the numbers left out."""
     if len(byline) <= LONG:
         return byline
-    keep = [i for i, a in enumerate(byline) if i in (0, len(byline) - 1) or a["me"] or a["person"]]
+    keep = [i for i, a in enumerate(byline) if i == len(byline) - 1 or a["lead"] or a["me"] or a["person"] and a["person"]["mentee"]]
     shown = []
     for i, after in zip(keep, [*keep[1:], None]):
         shown.append(byline[i])
@@ -225,9 +229,9 @@ def load_papers(people, venues, me):
         p["people"] = [a["person"] for a in p["byline"] if a["person"]]
         for i, a in enumerate(p["byline"]):
             a["lead"] = i == 0 or first_equal and a["mark"] == "*"
-        # The faces next to it: whoever led it, with a stand-in for people I have no picture of, and then others I mentored. Collaborators need a picture.
+        # The faces next to it: whoever led it, with a stand-in for people I have no picture of, and then others I mentored. Of those, a collaborator_mentee needs a picture.
         p["leads"] = [me if a["me"] else a["person"] or {"name": a["name"], "photo": None, "url": None} for a in p["byline"] if a["lead"]]
-        p["helpers"] = [a["person"] for a in p["byline"] if not a["lead"] and a["person"] and (a["person"]["kind"] != "collaborator" or a["person"]["photo"])]
+        p["helpers"] = [a["person"] for a in p["byline"] if not a["lead"] and a["person"] and a["person"]["mentee"] and (a["person"]["kind"] != "collaborator_mentee" or a["person"]["photo"])]
         p["authors_shown"] = shorten(p["byline"])
 
         need(all(a["name"] for a in p["byline"]), f"{where}: there's an extra comma in authors")
