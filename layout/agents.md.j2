@@ -3,7 +3,7 @@
 
 [Human? Go here instead!]({{ site }})
 
-This is an agentic view of {{ profile.name }}'s personal website. You are viewing the same content humans see, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}. Nothing is left out except names from very long author lists, which papers.bib has in full: {{ site }}/papers.bib. In author lists, * marks equal first authors and † equal senior authors.
+This is an agentic view of {{ profile.name }}'s personal website. You are viewing the same content humans see, minus the parts that move. It is generated from the same files, so it is complete and current as of {{ today }}.
 
 > {{ profile.goal }}
 
@@ -54,6 +54,8 @@ PhD students:
 {% endfor %}
 
 ## Papers
+
+Nothing is left out except names from very long author lists, which papers.bib has in full: {{ site }}/papers.bib. In author lists, * marks equal first authors and † equal senior authors.
 
 {% for p in papers %}
 ### {{ p.title }}
